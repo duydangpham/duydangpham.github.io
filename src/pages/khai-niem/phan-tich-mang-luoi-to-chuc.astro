@@ -5,19 +5,19 @@ const canonicalUrl = '/khai-niem/phan-tich-mang-luoi-to-chuc/';
 
 const title = 'Phân tích mạng lưới tổ chức (ONA)';
 const description =
-  'Khám phá bản đồ Phân tích mạng lưới tổ chức tương tác và những câu hỏi ONA có thể trả lời cho lãnh đạo, nhân sự, vận hành và chuyển đổi số.';
+  'Phân tích mạng lưới tổ chức (ONA) lập bản đồ quan hệ, niềm tin và ảnh hưởng để hỗ trợ quản trị nhân sự và quản lý thay đổi.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'DefinedTerm',
   name: 'Organisational Network Analysis',
   description:
-    'Organisational Network Analysis maps the informal network of relationships, trust, and influence beneath an org chart to reveal how decisions, knowledge, and change actually move through an organisation.',
+    'Organisational Network Analysis maps relationships such as advice, trust and collaboration to inform people management and organisational change. Digital transformation and AI adoption are examples of its application.',
   url: `https://drduydangpham.com${canonicalUrl}`,
   sameAs: ['https://en.wikipedia.org/wiki/Organizational_network_analysis'],
   inDefinedTermSet: {
     '@type': 'DefinedTermSet',
-    name: 'ONA and AI Strategy Concepts',
+    name: 'Organisational Network Analysis and Its Applications',
     url: 'https://drduydangpham.com/khai-niem/',
   },
   author: {
@@ -31,7 +31,7 @@ const roleQuestionSets = [
     label: 'CEO / Tổng giám đốc',
     questions: [
       'Sáng kiến gần nhất có bảo trợ, ngân sách và kế hoạch chi tiết. Vì sao việc áp dụng vẫn chững lại ở một vài bộ phận?',
-      'Người bạn giao dẫn dắt chương trình AI có năng lực và nhiệt huyết. Nhưng đồng nghiệp có thật sự tin họ không?',
+      'Ai được đồng nghiệp tin cậy để dẫn dắt một thay đổi như tái cơ cấu hoặc triển khai quy trình mới?',
       'Nếu ba lãnh đạo phi chính thức có ảnh hưởng nhất rời đi ngày mai, phần nào của tổ chức sẽ mất kết nối?',
       'Chiến lược đã đúng. Mạng lưới con người có đủ đồng thuận để đưa nó đi tới cùng không?',
     ],
@@ -382,11 +382,12 @@ const layerMeta = {
     <section class="ona-hook">
       <div class="ona-hook__intro">
         <div class="ona-hook__copy">
-          <p class="ona-eyebrow">Khái niệm · Network intelligence</p>
-          <h1>Mỗi tổ chức có hai cấu trúc. Bạn mới chỉ đang quản lý một.</h1>
+          <p class="ona-eyebrow">Phân tích mạng lưới tổ chức (ONA)</p>
+          <h1>ONA là bản X-ray của tổ chức</h1>
           <p class="ona-hook__sub">
-            Sơ đồ tổ chức cho thấy tuyến báo cáo. Phân tích mạng lưới tổ chức cho thấy
-            công việc, niềm tin và ảnh hưởng thực sự đang dịch chuyển như thế nào.
+            ONA lập bản đồ cách mọi người tìm lời khuyên, tin cậy và phối hợp với nhau.
+            Dữ liệu này giúp lãnh đạo và đội ngũ nhân sự quyết định nên hỗ trợ nhóm nào
+            và ai có thể dẫn dắt thay đổi.
           </p>
           <div class="ona-hook__actions">
             <a class="btn btn--primary" href="#ona-lab">Khám phá mạng lưới</a>
@@ -396,7 +397,7 @@ const layerMeta = {
         <div class="ona-hook__signal" aria-label="Ba lớp thông tin ONA">
           <span><strong>01</strong> Ai được tìm đến?</span>
           <span><strong>02</strong> Ai được tin tưởng?</span>
-          <span><strong>03</strong> Ai kết nối các silo?</span>
+          <span><strong>03</strong> Ai kết nối các phòng ban?</span>
         </div>
       </div>
 
@@ -458,14 +459,14 @@ const layerMeta = {
         được đưa ra ở đâu, tri thức đi theo đường nào và mọi người tin ai không?
       </p>
       <p class="ona-pause__answer">
-        ONA biến những quan hệ vô hình đó thành một bản đồ có thể đọc, đo lường và hành động.
+        ONA lập bản đồ các mối quan hệ để phân tích cách mọi người trao đổi và phối hợp.
       </p>
     </section>
 
     <section id="ona-questions" class="ona-role-section section-shell">
       <div class="ona-section-intro">
         <p class="ona-eyebrow">Góc nhìn lãnh đạo</p>
-        <h2>Mạng lưới của bạn đang nói điều gì?</h2>
+        <h2>ONA giúp bạn trả lời câu hỏi nào?</h2>
         <p>Chọn vai trò của bạn để xem những câu hỏi ONA có thể trả lời.</p>
       </div>
 
@@ -508,16 +509,15 @@ const layerMeta = {
 
     <section class="ona-reveal section-shell">
       <p class="ona-eyebrow">ONA hoạt động như thế nào?</p>
-      <h2>Biến cấu trúc phi chính thức thành bằng chứng có thể hành động.</h2>
+      <h2>Ứng dụng kết quả phân tích mạng lưới</h2>
       <div class="ona-reveal__copy">
         <p>
-          ONA lập bản đồ mạng lưới quan hệ, niềm tin và ảnh hưởng nằm phía sau sơ đồ tổ chức.
-          Nhân viên được hỏi họ tìm đến ai để xin lời khuyên, tin tưởng ai, cộng tác với ai và
-          ai hỗ trợ họ tiếp cận công cụ mới. Những câu trả lời trở thành một đồ thị có hướng,
-          làm lộ rõ các cầu nối, silo, lãnh đạo phi chính thức và điểm nghẽn tri thức.
+          Khảo sát ONA hỏi nhân viên họ tìm đến ai để xin lời khuyên, tin cậy ai và cộng tác với ai.
+          Mỗi loại quan hệ tạo thành một lớp bản đồ, cho thấy người kết nối các nhóm,
+          lãnh đạo phi chính thức và những nơi thông tin ít được chia sẻ.
         </p>
         <p class="ona-reveal__kicker">
-          Kết quả không chỉ là một báo cáo. Đó là một bản đồ — và khi có bản đồ, bạn có thể hành động.
+          Kết quả giúp xác định người cố vấn cho nhân viên mới, củng cố kết nối khi tái cơ cấu hoặc chọn người hỗ trợ một sáng kiến như triển khai hệ thống số hay AI.
         </p>
       </div>
     </section>
@@ -540,7 +540,7 @@ const layerMeta = {
         <article class="ona-next-card ona-next-card--primary">
           <h3>Ứng dụng cùng NetIQ</h3>
           <p>
-            NetIQ ứng dụng ONA cho các tổ chức tại Việt Nam và Đông Nam Á.
+            NetIQ ứng dụng ONA trong quản trị nhân sự và quản lý thay đổi tại Việt Nam và Đông Nam Á.
           </p>
           <a href="https://netiq.vn" target="_blank" rel="noopener noreferrer">Khám phá netiq.vn →</a>
         </article>

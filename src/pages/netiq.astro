@@ -4,29 +4,29 @@ import { netiqSchema } from '../data/schema-organization';
 
 const title = 'NetIQ';
 const description =
-  "NetIQ is Vietnam's specialist in Organisational Network Analysis, helping organisations navigate change initiatives across AI adoption, digital transformation, leadership, and beyond. Founded by Dr. Duy Dang-Pham and grounded in peer-reviewed research.";
+  'NetIQ provides Organisational Network Analysis for people management and organisational change in Vietnam and Southeast Asia.';
 const canonicalUrl = '/netiq/';
 
 const services = [
   {
     icon: '⬡',
-    name: 'ONA Consulting & Diagnostics',
-    summary: "Map your organisation's real relationship networks",
+    name: 'Organisational Network Analysis',
+    summary: "Map how colleagues share knowledge, seek advice and work together.",
   },
   {
     icon: '◈',
-    name: 'AI Champion Program Design',
-    summary: 'Identify and empower your internal AI advocates',
+    name: 'AI Champion Programme Design',
+    summary: 'Identify colleagues who can help their teams adopt AI.',
   },
   {
     icon: '◲',
     name: 'AI Strategy Training for Executives',
-    summary: 'Build leadership fluency in AI across three stages',
+    summary: 'Build leadership fluency in AI across three stages.',
   },
   {
     icon: '◉',
     name: 'Research & Advisory Services',
-    summary: 'Independent research support and strategic advisory',
+    summary: 'Independent research and advice for strategic decisions.',
   },
 ];
 ---
@@ -42,22 +42,12 @@ const services = [
   <section class="netiq-hero">
     <div class="container netiq-hero__inner">
       <div class="netiq-hero__text">
-        <p class="netiq-hero__eyebrow">Consulting · Training · Advisory</p>
+        <p class="netiq-hero__eyebrow">Consulting · Training</p>
         <h1 class="netiq-hero__title">NetIQ</h1>
         <p class="netiq-hero__sub">
-          Vietnam's specialist in Organisational Network Analysis for change-driven organisations
+          Organisational Network Analysis for people management and change
         </p>
-        <p class="netiq-hero__body">
-          Behind every change initiative — whether it is an AI rollout, a leadership
-          restructure, a DEI programme, or a post-merger integration — there is a
-          human network that will determine whether it succeeds or fails.
-          Organisational Network Analysis makes that network visible. NetIQ was founded
-          by Dr. Duy Dang-Pham to bring the rigour of academic network science to
-          Vietnamese and Southeast Asian organisations navigating exactly that
-          challenge. Our deepest expertise lies in AI adoption, digital transformation,
-          and information security — but ONA works wherever relationships, trust, and
-          informal influence shape whether change takes hold.
-        </p>
+        <p class="netiq-hero__body">Founded by Dr. Duy Dang-Pham, NetIQ helps organisations identify trusted advisers, informal leaders and gaps in collaboration. We apply ONA to onboarding, restructuring and cross-team collaboration. Digital transformation and AI adoption are examples of change initiatives we support.</p>
         <div class="netiq-hero__actions">
           <a
             class="btn btn--white"
@@ -107,12 +97,7 @@ const services = [
     <!-- ── Services ── -->
     <section class="section-block" id="services">
       <h2>Services</h2>
-      <p class="section-lead">
-        ONA has been applied to leadership effectiveness, communication flow, DEI
-        initiatives, knowledge management, and change management broadly. The services
-        below represent our core practice areas — anchored in Dr. Dang-Pham's research
-        expertise.
-      </p>
+      <p class="section-lead">Our work spans leadership, communication, inclusion and knowledge sharing.</p>
       <div class="services-grid">
         {services.map((s) => (
           <article class="service-card">
@@ -122,12 +107,8 @@ const services = [
           </article>
         ))}
       </div>
-      <p class="section-lead services-note">
-        Full service details, engagement formats, and case studies are available at
-        netiq.vn
-      </p>
       <a
-        class="btn btn--outline"
+        class="btn btn--outline services-link"
         href="https://netiq.vn"
         target="_blank"
         rel="noopener noreferrer"
@@ -143,36 +124,25 @@ const services = [
         <div class="why-item">
           <strong>Academic rigour</strong>
           <p>
-            Our methods have been tested, challenged, and refined across 70+
-            peer-reviewed publications — not assembled from a proprietary playbook.
-            When we tell you something about your organisation's network, the science
-            supports it.
+            Our work draws on Dr. Dang-Pham’s research in organisational networks, information security and digital transformation.
           </p>
         </div>
         <div class="why-item">
           <strong>Broad application, deep expertise</strong>
           <p>
-            ONA can be applied wherever human networks shape organisational outcomes —
-            leadership, communication, DEI, knowledge management, and change
-            management of any kind. Our deepest research expertise lies in AI adoption,
-            digital transformation, and information security, but the diagnostic
-            methodology is universal.
+            We use the same network methods to study different relationships, from advice and trust to cross-team collaboration.
           </p>
         </div>
         <div class="why-item">
           <strong>One team, start to finish</strong>
           <p>
-            You don't manage multiple vendors or translate findings into action
-            yourself. We take you from scoping question to implemented programme in a
-            single continuous engagement — with one team accountable throughout.
+            One team scopes the project, analyses the findings and supports implementation.
           </p>
         </div>
         <div class="why-item">
           <strong>Actionable outputs</strong>
           <p>
-            Every engagement closes with specific, prioritised actions your leadership
-            team can begin implementing within weeks — not a report that answers one
-            question and raises three more.
+            We provide a prioritised set of actions for your leadership team.
           </p>
         </div>
       </div>
@@ -180,15 +150,9 @@ const services = [
 
     <!-- ── CTA ── -->
     <section class="netiq-cta">
-      <h2>Ready to work with NetIQ?</h2>
+      <h2>Discuss a project with NetIQ</h2>
       <p>
-        If your organisation is navigating a change initiative — whether that is AI
-        adoption, a structural reorganisation, a cultural transformation, or something
-        else entirely — ONA can show you what is actually happening in the networks
-        that will determine your outcome. For service details, engagement formats, and
-        enquiries, head to the NetIQ website. If you'd like to reach Dr. Dang-Pham
-        directly about research collaboration or speaking, use the contact page on
-        this site.
+        Visit NetIQ for service details, case studies and project enquiries. For research or speaking invitations, <a href="/lien-he/">contact Dr. Dang-Pham</a>.
       </p>
       <a
         class="cta-btn"
@@ -196,7 +160,7 @@ const services = [
         target="_blank"
         rel="noopener noreferrer"
       >
-        Go to netiq.vn →
+        Contact NetIQ →
       </a>
     </section>
 
@@ -352,9 +316,8 @@ const services = [
   font-weight: 600;
 }
 
-.services-note {
+.services-link {
   margin-top: var(--space-lg);
-  margin-bottom: var(--space-md);
 }
 
 .why-grid {

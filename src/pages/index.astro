@@ -5,30 +5,30 @@ import { hasProfilePortrait, profilePortraitSrc } from '../utils/portrait';
 
 const title = 'Trang chủ';
 const description =
-  'Tiến sĩ Duy Đặng kết nối đào tạo, chia sẻ, tư vấn, giải pháp, Ambrosia và nghiên cứu ứng dụng.';
+  'Website của Tiến sĩ Duy Đặng về đào tạo, tư vấn NetIQ, sự kiện Ambrosia và nghiên cứu ứng dụng.';
 const canonicalUrl = '/';
 
 const pillars = [
   {
     eyebrow: 'Đào tạo / Chia sẻ',
     summary:
-      'Giảng đường, buổi nói chuyện công chúng, chương trình đào tạo doanh nghiệp — cùng một cách tiếp cận: hiểu sâu trước, hành động sau.',
+      'Giảng dạy, diễn thuyết và đào tạo doanh nghiệp về AI, chuyển đổi số và an ninh thông tin.',
     href: '/dao-tao',
-    cta: 'Vào lớp học',
+    cta: 'Xem chương trình đào tạo',
     tone: 'scholar',
   },
   {
     eyebrow: 'Tư vấn / Giải pháp',
     summary:
-      'NetIQ giúp lãnh đạo nhìn thấy mạng lưới vô hình trong tổ chức — và biến nó thành chiến lược AI, quy trình, phần mềm.',
+      'NetIQ dùng phân tích mạng lưới tổ chức (ONA) để tư vấn quản trị nhân sự và triển khai thay đổi.',
     href: '/tu-van',
-    cta: 'Hợp tác cùng NetIQ',
+    cta: 'Xem dịch vụ NetIQ',
     tone: 'network',
   },
   {
     eyebrow: 'Sự kiện / Thưởng thức',
     summary:
-      'Những cuộc gặp trang trọng ban ngày. Sau 6 giờ tối, nhịp chậm lại cho rượu ngon và trò chuyện sâu.',
+      'Không gian hội họp, tiệc riêng và gặp gỡ khách hàng tại Ambrosia.',
     href: '/su-kien',
     cta: 'Ghé Ambrosia',
     tone: 'venue',
@@ -36,7 +36,7 @@ const pillars = [
   {
     eyebrow: 'Nghiên cứu',
     summary:
-      'Công bố học thuật, nghiên cứu thị trường, phân tích dữ liệu — tôi biến câu hỏi phức tạp thành hiểu biết dùng được.',
+      'Nghiên cứu và phân tích dữ liệu về cách tổ chức ứng dụng công nghệ.',
     href: '/nghien-cuu',
     cta: 'Đọc nghiên cứu',
     tone: 'research',
@@ -48,41 +48,41 @@ const supportingLinks = [
     label: 'Định hướng nghiên cứu',
     href: '/nghien-cuu',
     kicker: 'Nền tảng học thuật',
-    text: 'Câu hỏi tôi theo đuổi: hệ thống thông tin, mạng lưới tổ chức, AI, chuyển đổi số.',
+    text: 'Hệ thống thông tin, mạng lưới tổ chức, AI và chuyển đổi số.',
   },
   {
     label: 'Công bố khoa học',
     href: '/cong-bo-khoa-hoc',
     kicker: 'Công trình nghiên cứu',
-    text: 'Những gì tôi viết ra, được giới học thuật đọc và phản biện.',
+    text: 'Bài báo, chương sách và các công bố đã qua bình duyệt.',
   },
 ];
 
 const ecosystemTiles = [
   {
-    title: 'Tri thức được chia sẻ',
-    text: 'Lớp học, seminar, và các chương trình đào tạo tạo ra một ngôn ngữ chung — để người tham dự nhìn vấn đề rõ hơn.',
+    title: 'Đào tạo gắn với thực hành',
+    text: 'Người học áp dụng các khái niệm vào tình huống thực tế trong công việc.',
     image: '/images/home/ecosystem-training-720x480.jpg',
     alt: 'Một buổi chia sẻ và đào tạo về AI',
     tone: 'scholar',
   },
   {
-    title: 'Vấn đề được biến thành giải pháp',
-    text: 'Tư vấn và phần mềm giúp tổ chức chuyển insight thành quyết định, quy trình, và nền tảng vận hành.',
+    title: 'Từ phân tích đến triển khai',
+    text: 'NetIQ lập bản đồ quan hệ để tìm người có ảnh hưởng, điểm nghẽn phối hợp và nhóm cần hỗ trợ khi thay đổi.',
     image: '/images/home/ecosystem-consulting-720x480.jpg',
     alt: 'Một chương trình tư vấn và chuyển đổi số',
     tone: 'network',
   },
   {
-    title: 'Những cuộc gặp có không gian',
-    text: 'Ambrosia là phần vật lý của hệ sinh thái — nơi những cuộc trò chuyện quan trọng có một căn phòng xứng đáng.',
+    title: 'Gặp gỡ tại Ambrosia',
+    text: 'Phòng họp riêng, không gian hội thảo và bàn tiệc ở trung tâm Sài Gòn.',
     image: '/images/home/ecosystem-ambrosia-720x480.jpg',
     alt: 'Không gian Ambrosia cho những cuộc gặp trang trọng',
     tone: 'venue',
   },
   {
-    title: 'Câu hỏi quay lại thành nghiên cứu',
-    text: 'Những gì quan sát được trong lớp học, tổ chức, và đời sống trở thành câu hỏi mới — để kiểm chứng bằng nghiên cứu.',
+    title: 'Nghiên cứu từ thực tiễn',
+    text: 'Tôi dùng dữ liệu để kiểm chứng những câu hỏi nảy sinh trong giảng dạy và tư vấn.',
     image: '/images/home/ecosystem-research-720x480.jpg',
     alt: 'Các hướng nghiên cứu về hệ thống thông tin và tổ chức',
     tone: 'research',
@@ -100,21 +100,17 @@ const ecosystemTiles = [
   <section class="home-hero">
     <div class="container home-hero__inner">
       <div class="home-hero__content">
-        <h1>Mỗi cánh cửa dẫn tới một câu chuyện. Đây là nơi những câu chuyện của tôi bắt đầu.</h1>
+        <h1>Tiến sĩ Duy Đặng</h1>
         <p class="home-hero__lead">
-          <span>Tôi chia sẻ kiến thức.</span>
-          <span>Tôi tư vấn và xây dựng giải pháp.</span>
-          <span>Tôi mở một không gian để gặp gỡ.</span>
-          <span>Tôi biến câu hỏi đời thực thành nghiên cứu.</span>
-          <span>Bốn việc khác nhau, cùng một niềm tin: hiểu nhau hơn để quyết định tốt hơn.</span>
+          Tôi giảng dạy và nghiên cứu về hệ thống thông tin, đồng sáng lập NetIQ và phát triển không gian sự kiện Ambrosia.
         </p>
         <div class="home-hero__actions">
-        <a class="btn btn--primary" href="/lien-he/">Bắt đầu câu chuyện</a>
+        <a class="btn btn--primary" href="/lien-he/">Liên hệ</a>
         <a class="btn btn--secondary" href="/gioi-thieu/">Về Tiến sĩ Duy Đặng</a>
           <a class="btn btn--secondary" href="/goc-nhin/">Góc nhìn</a>
         </div>
 
-        <div class="pillar-grid pillar-grid--hero" id="pillars" aria-label="Four business pillars">
+        <div class="pillar-grid pillar-grid--hero" id="pillars" aria-label="Các lĩnh vực hoạt động">
           {pillars.map((pillar) => (
             <a class={`pillar-card pillar-card--${pillar.tone}`} href={pillar.href}>
               <h3>{pillar.eyebrow}</h3>
@@ -130,7 +126,7 @@ const ecosystemTiles = [
           <img
             class="home-hero__portrait"
             src={profilePortraitSrc}
-            alt="Portrait of Dr. Duy Dang-Pham"
+            alt="Chân dung Tiến sĩ Duy Đặng"
             width="560"
             height="700"
             loading="eager"
@@ -146,15 +142,13 @@ const ecosystemTiles = [
     <div class="container home-ecosystem__inner">
       <div class="home-ecosystem__copy">
         <p class="home-eyebrow">Một hệ sinh thái</p>
-        <h2>Bốn cánh cửa, cùng một cách nhìn con người.</h2>
+        <h2>Từ giảng dạy đến thực tiễn</h2>
         <p>
-          Đào tạo, tư vấn, Ambrosia, và nghiên cứu không phải bốn việc tách rời —
-          chúng xoay quanh một niềm tin: khi con người hiểu nhau hơn, họ học sâu hơn,
-          quyết định sáng hơn, gặp nhau tử tế hơn, và đặt ra những câu hỏi tốt hơn.
+          Các dự án tư vấn và lớp học đặt ra những câu hỏi mới cho nghiên cứu của tôi.
         </p>
       </div>
 
-      <div class="ecosystem-stories" aria-label="Homepage ecosystem visual stories">
+      <div class="ecosystem-stories" aria-label="Các hoạt động nổi bật">
         {ecosystemTiles.map((item, index) => (
           <article
             class:list={[
@@ -180,7 +174,6 @@ const ecosystemTiles = [
           </article>
         ))}
       </div>
-      <p class="ecosystem-loop">Và vòng lặp lại bắt đầu.</p>
     </div>
   </section>
 
@@ -188,15 +181,13 @@ const ecosystemTiles = [
     <div class="container home-context__inner">
       <div class="home-context__intro">
         <p class="home-eyebrow">Nền tảng nghiên cứu</p>
-        <h2>Nghiên cứu, mang ra khỏi trang giấy.</h2>
+        <h2>Con người và công nghệ trong tổ chức</h2>
         <p>
-          Tôi nghiên cứu cách con người và công nghệ kết nối trong tổ chức. Câu hỏi đó
-          không nằm yên trong tạp chí khoa học — nó quay lại lớp học, bàn tư vấn, và cả
-          Ambrosia.
+          Tôi nghiên cứu cách đồng nghiệp chia sẻ kiến thức, ứng dụng AI và thực hành an ninh thông tin.
         </p>
       </div>
 
-      <div class="support-grid" aria-label="Supporting site areas">
+      <div class="support-grid" aria-label="Tài nguyên nghiên cứu">
         {supportingLinks.map((item, index) => (
           <a class="support-card" href={item.href}>
             <span class="support-card__index">{String(index + 1).padStart(2, '0')}</span>
@@ -285,16 +276,6 @@ const ecosystemTiles = [
   font-size: clamp(1rem, 1.55vw, 1.15rem);
   font-weight: 520;
   line-height: 1.55;
-}
-
-.home-hero__lead span {
-  display: block;
-}
-
-.home-hero__lead span:last-child {
-  margin-top: 0.45rem;
-  color: var(--color-text-primary);
-  font-weight: 650;
 }
 
 .home-hero__actions {
@@ -551,16 +532,6 @@ const ecosystemTiles = [
 .ecosystem-story--research {
   --story-bg: rgb(20 24 33 / 0.06);
   --story-glow: rgb(116 43 57 / 0.2);
-}
-
-.ecosystem-loop {
-  margin: 0.15rem 0 0;
-  color: var(--color-primary-dark);
-  font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
-  font-style: italic;
-  line-height: 1.25;
-  text-align: center;
 }
 
 .home-context {

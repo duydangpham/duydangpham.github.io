@@ -46,7 +46,7 @@ export function createConceptPageSchema(
     ...(input.sameAs ? { sameAs: input.sameAs } : {}),
     inDefinedTermSet: {
       '@type': 'DefinedTermSet',
-      name: 'ONA and AI Strategy Concepts',
+      name: 'Organisational Network Analysis and Its Applications',
       url: 'https://drduydangpham.com/khai-niem/',
     },
     author: { '@id': 'https://drduydangpham.com/#person' },

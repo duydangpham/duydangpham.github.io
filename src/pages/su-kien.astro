@@ -47,19 +47,19 @@ const venueRooms = [
 const eventUseCases = [
   {
     title: 'Họp kinh doanh',
-    text: 'Không gian đủ riêng tư để bàn chuyện quan trọng, nhưng vẫn đủ ấm để cuộc gặp không bị khô cứng.',
+    text: 'Phòng riêng cho họp nhóm, họp lãnh đạo và trao đổi với đối tác.',
   },
   {
     title: 'Tiếp đón khách hàng',
-    text: 'Một bữa tối, một ly rượu, một căn phòng đẹp: cách tiếp đón khách hàng có gu và có chủ ý.',
+    text: 'Bữa tối và tiệc cocktail cho khách hàng, đối tác.',
   },
   {
     title: 'Sự kiện doanh nghiệp',
-    text: 'Từ workshop, toạ đàm đến networking, Ambrosia cho phép sự kiện doanh nghiệp có nhịp trang trọng hơn.',
+    text: 'Không gian cho hội thảo, tọa đàm và gặp gỡ đối tác.',
   },
   {
     title: 'Ẩm thực tuyển chọn',
-    text: 'Ẩm thực Việt-Âu hiện đại, teabreak tinh tế và thực đơn phù hợp với từng mục đích gặp gỡ.',
+    text: 'Món Việt và Âu hiện đại, tiệc trà và thực đơn theo sự kiện.',
   },
 ];
 
@@ -106,12 +106,8 @@ const galleryImages = [
     <section class="ambrosia-hero">
       <div class="ambrosia-hero__copy">
         <p class="ambrosia-eyebrow">Sự kiện / Ambrosia</p>
-        <h1>Không gian cho những cuộc gặp cần nhiều hơn một căn phòng đẹp.</h1>
-        <p class="ambrosia-hero__lead">
-          Ambrosia là một không gian sự kiện và bistro cao cấp giữa trung tâm Sài Gòn
-          — nơi cho những buổi tiệc doanh nghiệp, cuộc họp quan trọng, bữa tối cùng
-          khách hàng, và những buổi gặp mặt trang nhã của những người có gu.
-        </p>
+        <h1>Hội họp và tiệc riêng tại Ambrosia</h1>
+        <p class="ambrosia-hero__lead">Không gian sự kiện và bistro ở trung tâm Sài Gòn, phục vụ hội thảo, tiệc doanh nghiệp và bữa tối cùng khách hàng.</p>
         <div class="ambrosia-actions">
           <button class="btn btn--primary" type="button" data-event-booking-open>
             Đặt lịch sự kiện
@@ -141,7 +137,7 @@ const galleryImages = [
     <section class="ambrosia-section ambrosia-section--intro">
       <div>
         <p class="ambrosia-eyebrow">Tại sao Ambrosia</p>
-        <h2>Trang nhã, riêng tư, và đủ chỉn chu cho các cuộc gặp quan trọng.</h2>
+        <h2>Các loại sự kiện tại Ambrosia</h2>
       </div>
       <div class="event-grid">
         {eventUseCases.map((item) => (
@@ -157,12 +153,10 @@ const galleryImages = [
       <div class="section-header section-header--inline">
         <div>
           <p class="ambrosia-eyebrow">Không gian sự kiện</p>
-          <h2>Bốn không gian, bốn quy mô gặp gỡ.</h2>
+          <h2>Bốn không gian để lựa chọn</h2>
         </div>
         <p>
-          Từ phòng họp nhỏ cho lãnh đạo đến không gian lớn cho hội thảo và networking,
-          Ambrosia có nhiều cấu hình phù hợp cho sự kiện doanh nghiệp, gặp gỡ khách hàng
-          và các buổi tiệc riêng cần sự trang trọng.
+          Chọn theo sức chứa và cách bố trí, từ phòng họp nhỏ đến không gian hội thảo.
         </p>
       </div>
 
@@ -185,14 +179,10 @@ const galleryImages = [
     <section class="ambrosia-section ambrosia-section--split">
       <div>
         <p class="ambrosia-eyebrow">Ẩm thực / Thực đơn</p>
-        <h2>Một sự kiện tốt cũng cần một thực đơn biết kể chuyện.</h2>
+        <h2>Thực đơn cho từng sự kiện</h2>
       </div>
       <div>
-        <p class="ambrosia-copy">
-          Ambrosia kết hợp không gian hội họp với trải nghiệm ẩm thực được chăm chút:
-          món ăn Việt-Âu hiện đại, teabreak tinh tế, cocktail, rượu và các lựa chọn thực đơn
-          phù hợp với mục đích của từng buổi gặp.
-        </p>
+        <p class="ambrosia-copy">Ambrosia phục vụ món Việt và Âu hiện đại, tiệc trà, cocktail và rượu. Đội ngũ có thể đề xuất thực đơn theo hình thức sự kiện.</p>
         <div class="taste-cloud" aria-label="Ambrosia dining highlights">
           {tasteNotes.map((note) => <span>{note}</span>)}
         </div>
@@ -203,7 +193,7 @@ const galleryImages = [
       <div class="section-header">
         <div>
           <p class="ambrosia-eyebrow">Hình ảnh Ambrosia</p>
-          <h2>Nhịp ánh sáng, bàn tiệc và những chi tiết tạo nên gu.</h2>
+          <h2>Không gian, bàn tiệc và món ăn</h2>
         </div>
       </div>
 
@@ -218,8 +208,8 @@ const galleryImages = [
     </section>
 
     <section class="ambrosia-cta">
-      <p class="ambrosia-eyebrow">Dẫn về Ambrosia</p>
-      <h2>Nếu cuộc gặp cần một căn phòng đẹp, một thực đơn ngon, và một không khí đúng chất, hãy để Ambrosia chuẩn bị.</h2>
+      <p class="ambrosia-eyebrow">Liên hệ đặt lịch</p>
+      <h2>Lên kế hoạch sự kiện cùng Ambrosia</h2>
       <div class="ambrosia-actions">
         <button class="btn btn--primary" type="button" data-event-booking-open>
           Đặt lịch sự kiện
@@ -242,8 +232,8 @@ const galleryImages = [
 
       <div class="booking-dialog__intro">
         <p class="ambrosia-eyebrow">Đặt lịch sự kiện</p>
-        <h2 id="booking-dialog-title">Hãy kể Ambrosia biết bạn đang chuẩn bị điều gì.</h2>
-        <p>Để lại thông tin liên hệ, đội ngũ Ambrosia sẽ phản hồi để cùng bạn lên kế hoạch phù hợp.</p>
+        <h2 id="booking-dialog-title">Thông tin sự kiện của bạn</h2>
+        <p>Để lại thông tin để Ambrosia liên hệ và tư vấn.</p>
       </div>
 
       <form class="booking-form" action={eventFormEndpoint} method="POST" data-booking-form novalidate>

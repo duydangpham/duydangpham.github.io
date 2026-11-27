@@ -3,14 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = 'Thưởng thức';
 const description =
-  'Ambrosia evening lounge is an intellectual social space for whisky, cocktails, conversation, and slower evenings from 6pm onward.';
+  'Ambrosia phục vụ whisky và cocktail trong không gian lounge từ 18 giờ.';
 const canonicalUrl = '/thuong-thuc/';
 
 const loungeNotes = [
-  'Whisky and cocktail-led evenings',
-  'A relaxed setting after formal meetings and dinners',
-  'Conversation-first atmosphere',
-  'An intellectual social space with a slower rhythm',
+  'Whisky và cocktail',
+  'Gặp gỡ sau giờ làm',
+  'Không gian trò chuyện',
 ];
 ---
 
@@ -24,39 +23,29 @@ const loungeNotes = [
     <header class="lounge-hero">
       <div class="lounge-hero__copy">
         <p class="lounge-hero__eyebrow">Thưởng thức</p>
-        <h1>An evening lounge for whisky, cocktails, and intelligent conversation.</h1>
-        <p class="lounge-hero__lead">
-          From 6pm onward, Ambrosia shifts into an open lounge: a quieter, richer space
-          for people who want good drinks and conversations with texture.
-        </p>
-        <a class="btn btn--primary" href="/lien-he/">Ask about the lounge</a>
+        <h1>Lounge buổi tối tại Ambrosia</h1>
+        <p class="lounge-hero__lead">Ambrosia phục vụ whisky và cocktail từ 18 giờ trong không gian yên tĩnh để trò chuyện.</p>
+        <a class="btn btn--primary" href="/lien-he/">Hỏi về lounge</a>
       </div>
-      <div class="lounge-hero__visual" aria-label="Ambrosia lounge atmosphere">
+      <div class="lounge-hero__visual" aria-label="Không gian lounge Ambrosia">
         <div class="lounge-glass"></div>
       </div>
     </header>
 
     <section class="lounge-section lounge-section--split">
       <div>
-        <p class="lounge-section__eyebrow">After 6pm</p>
-        <h2>Less noise. Better drinks. Deeper conversations.</h2>
+        <p class="lounge-section__eyebrow">Từ 18 giờ</p>
+        <h2>Một nơi để gặp gỡ sau giờ làm</h2>
       </div>
       <div class="lounge-copy">
-        <p>
-          Thưởng thức is the Ambrosia evening mode: open, social, and refined. It is a
-          lounge for people who want hospitality to feel thoughtful rather than loud.
-        </p>
-        <p>
-          The concept pairs whisky, cocktails, and relaxed service with an intellectual
-          atmosphere: a place to end the day with people, ideas, and taste.
-        </p>
+        <p>Ghé lounge sau cuộc họp hoặc bữa tối để tiếp tục trò chuyện cùng đồng nghiệp và bạn bè.</p>
       </div>
     </section>
 
     <section class="lounge-section">
       <div class="lounge-section__intro">
-        <p class="lounge-section__eyebrow">The mood</p>
-        <h2>A social space with an editorial soul.</h2>
+        <p class="lounge-section__eyebrow">Tại lounge</p>
+        <h2>Đồ uống và không gian</h2>
       </div>
       <div class="lounge-grid">
         {loungeNotes.map((note) => <article>{note}</article>)}

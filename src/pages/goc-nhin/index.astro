@@ -25,12 +25,8 @@ const featuredTopics = allTags.length > 0
     <header class="insights-hero">
       <div class="insights-hero__copy">
         <p class="insights-eyebrow">Góc nhìn</p>
-        <h1>Những bài viết để nhìn tổ chức rõ hơn.</h1>
-        <p class="insights-hero__lead">
-          Các bài viết dài hơn về phân tích mạng lưới tổ chức, chiến lược AI,
-          AI champion, an ninh thông tin và chuyển đổi số, dựa trên nghiên cứu
-          và công việc thực tế tại Việt Nam và Đông Nam Á.
-        </p>
+        <h1>Góc nhìn về công nghệ và tổ chức</h1>
+        <p class="insights-hero__lead">Ghi chú từ nghiên cứu và thực tiễn về mạng lưới tổ chức, ứng dụng AI, an ninh thông tin và chuyển đổi số tại Việt Nam và Đông Nam Á.</p>
         <div class="insights-actions">
           <a class="btn btn--primary" href="/cong-bo-khoa-hoc">Xem công bố khoa học</a>
           <a class="btn btn--secondary" href="/nghien-cuu">Hướng nghiên cứu</a>
@@ -41,8 +37,7 @@ const featuredTopics = allTags.length > 0
         <span>Bài viết hiện có</span>
         <strong>{posts.length.toString().padStart(2, '0')}</strong>
         <p>
-          Một nơi cho các ghi chú có chiều sâu hơn: vừa đủ học thuật để chắc, vừa đủ gần thực tế
-          để dùng được.
+          Bài viết dựa trên nghiên cứu và kinh nghiệm tư vấn.
         </p>
       </aside>
     </header>
@@ -50,7 +45,7 @@ const featuredTopics = allTags.length > 0
     <section class="insights-section insights-section--topics">
       <div>
         <p class="insights-eyebrow">Chủ đề</p>
-        <h2>Những câu hỏi quay lại nhiều lần.</h2>
+        <h2>Các chủ đề chính</h2>
       </div>
       <div class="topic-strip" aria-label="Chủ đề Góc nhìn">
         {featuredTopics.map((tag) => <span>{tag}</span>)}
@@ -62,12 +57,8 @@ const featuredTopics = allTags.length > 0
         <div class="section-header section-header--inline">
           <div>
             <p class="insights-eyebrow">Bài viết mới</p>
-            <h2>Các ghi chú, phân tích và bài viết dài.</h2>
+            <h2>Ghi chú và phân tích</h2>
           </div>
-          <p>
-            Mỗi bài viết là một cách thử trả lời câu hỏi: điều gì đang thật sự diễn ra
-            bên dưới chiến lược, công nghệ và cấu trúc chính thức?
-          </p>
         </div>
 
         <ol class={`post-grid ${posts.length === 1 ? 'post-grid--single' : ''}`}>
@@ -106,7 +97,7 @@ const featuredTopics = allTags.length > 0
     ) : (
       <section class="insights-empty">
         <p class="insights-eyebrow">Sắp có bài viết</p>
-        <h2>Một vài ghi chú đang được viết tiếp.</h2>
+        <h2>Các bài viết đang được chuẩn bị</h2>
         <p>
           Tôi đang chuẩn bị một loạt bài về ONA, thiết kế chương trình AI champion,
           quản trị an ninh thông tin và chuyển đổi số trong doanh nghiệp Việt Nam.

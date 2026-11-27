@@ -12,7 +12,7 @@ export const personSchema: Record<string, unknown> = {
   honorificPrefix: 'Dr.',
   jobTitle: 'Associate Head of Department (Research & Innovation)',
   description:
-    'Senior Lecturer in Management Information Systems at RMIT University Vietnam and Co-founder & CEO of NetIQ, a consulting firm specializing in Organizational Network Analysis and AI strategy. Fulbright Scholar-in-Residence 2024. Author of 70+ peer-reviewed publications on information security, digital transformation, and social network analysis.',
+    'Senior Lecturer in Management Information Systems at RMIT University Vietnam and Co-founder & CEO of NetIQ, a consulting firm specializing in Organizational Network Analysis for people management and organizational change. Fulbright Scholar-in-Residence 2024. Author of 70+ peer-reviewed publications on information security, digital transformation, and social network analysis.',
   url: 'https://drduydangpham.com',
   image: 'https://drduydangpham.com/assets/img/duydangpham_2026.JPG',
   sameAs: [

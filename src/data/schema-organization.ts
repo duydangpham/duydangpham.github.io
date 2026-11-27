@@ -4,13 +4,15 @@ export const netiqSchema: Record<string, unknown> = {
   '@id': 'https://drduydangpham.com/#netiq',
   name: 'NetIQ',
   description:
-    'Vietnamese consulting and training firm specializing in Organizational Network Analysis (ONA), AI strategy, and research advisory services. NetIQ helps organizations identify AI champions, map influence networks, and design AI adoption programs using network science methods.',
+    'Vietnamese consulting and training firm specializing in Organizational Network Analysis (ONA) for people management and organizational change. NetIQ maps informal influence, trust and collaboration to inform decisions about onboarding, cross-team coordination and restructuring. Digital transformation and AI adoption are examples of change initiatives it supports.',
   url: 'https://netiq.vn',
   founder: { '@id': 'https://drduydangpham.com/#person' },
   foundingLocation: { '@type': 'Country', name: 'Vietnam' },
   areaServed: ['Vietnam', 'Southeast Asia'],
   knowsAbout: [
     'Organizational Network Analysis',
+    'People Management',
+    'Organizational Change Management',
     'AI Champion Identification',
     'AI Strategy Consulting',
     'Network Science',
@@ -34,7 +36,7 @@ export const netiqSchema: Record<string, unknown> = {
           '@type': 'Service',
           name: 'Organizational Network Analysis',
           description:
-            'Mapping and analyzing organizational networks using multiplex network methods including Work Advice, AI Support, Trust, Information, and Collaboration networks.',
+            'Mapping advice, trust, information sharing and collaboration to support people management and organizational change. Additional network layers, such as AI support, can be analyzed for specific initiatives.',
         },
       },
       {

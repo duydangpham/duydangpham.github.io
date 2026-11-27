@@ -31,7 +31,7 @@ const en = {
   footer: {
     quickLinks: 'Liên kết nhanh',
     connect: 'Kết nối',
-    oneLineTitle: 'Chia sẻ kiến thức. Xây giải pháp. Mở cửa gặp gỡ. Đặt câu hỏi mới.',
+    oneLineTitle: 'Đào tạo, tư vấn, sự kiện và nghiên cứu.',
     googleScholar: 'Google Scholar',
     orcid: 'ORCID',
     linkedIn: 'LinkedIn',
