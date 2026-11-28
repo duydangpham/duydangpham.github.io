@@ -4,7 +4,7 @@ import { personSchema } from '../data/schema-person';
 
 const title = 'Đào tạo / Chia sẻ';
 const description =
-  'Đào tạo, giảng dạy đại học, chia sẻ học thuật và đào tạo AI cho doanh nghiệp của Tiến sĩ Duy Đặng.';
+  'Tiến sĩ Duy Đặng giảng dạy, diễn thuyết và đào tạo doanh nghiệp về AI, tự động hóa, an ninh thông tin và quản trị tổ chức.';
 const canonicalUrl = '/dao-tao/';
 
 const heroImages = {
@@ -17,7 +17,7 @@ const academicHomes = [
   {
     name: 'RMIT Vietnam',
     role: 'Senior Lecturer · Associate Head of Department',
-    text: 'Giảng dạy hệ thống thông tin, chuyển đổi số, và năng lực ra quyết định trong một tổ chức đang số hoá.',
+    text: 'Giảng dạy hệ thống thông tin, phân tích tổ chức và ra quyết định dựa trên dữ liệu.',
     meta: 'Đại học · Sau đại học · Nghiên cứu',
     imageLabel: 'Ảnh lớp học / campus RMIT',
     image: '/images/dao-tao/academic-rmit-720x480.jpg',
@@ -25,7 +25,7 @@ const academicHomes = [
   {
     name: 'Western Sydney University Vietnam',
     role: 'Visiting Lecturer · MBA',
-    text: 'Đồng hành cùng các nhà quản lý qua đổi mới công nghệ số, chiến lược AI, và cách tổ chức thích nghi với thay đổi.',
+    text: 'Giảng dạy MBA về đổi mới công nghệ số, chiến lược AI và quản lý thay đổi.',
     meta: 'MBA · Executive learning',
     imageLabel: 'Ảnh lớp MBA / workshop',
     image: '/images/dao-tao/academic-western-sydney-720x480.jpg',
@@ -33,7 +33,7 @@ const academicHomes = [
   {
     name: 'FPT School of Business',
     role: 'Giảng viên khách mời / chia sẻ chuyên đề',
-    text: 'Những buổi chia sẻ chuyên đề về AI, chuyển đổi số, và năng lực lãnh đạo trong một môi trường công nghệ thay đổi nhanh.',
+    text: 'Chia sẻ chuyên đề về AI, chuyển đổi số và lãnh đạo.',
     meta: 'Business school · Seminar',
     imageLabel: 'Ảnh seminar / panel',
     image: '/images/dao-tao/academic-fpt-school-of-business-720x480.jpg',
@@ -41,7 +41,7 @@ const academicHomes = [
   {
     name: 'Gonzaga University',
     role: 'Fulbright Scholar-in-Residence 2024',
-    text: 'Một mùa học thuật tại Hoa Kỳ, kết nối sinh viên và giảng viên qua các chủ đề AI strategy, ONA, và chuyển đổi số.',
+    text: 'Trao đổi học thuật về chiến lược AI, phân tích mạng lưới tổ chức và chuyển đổi số.',
     meta: 'Fulbright · Spokane, USA',
     imageLabel: 'Ảnh Fulbright / Gonzaga',
     image: '/images/dao-tao/academic-gonzaga-720x480.jpg',
@@ -51,18 +51,18 @@ const academicHomes = [
 const trainingTracks = [
   {
     title: 'AI cho lãnh đạo',
-    text: 'Giúp lãnh đạo chọn ưu tiên và xây dựng năng lực ứng dụng AI.',
-    tag: 'Strategy',
+    text: 'Chọn bài toán ưu tiên, đánh giá mức độ sẵn sàng và xác định cách đo kết quả.',
+    tag: 'Chiến lược',
   },
   {
-    title: 'Generative AI trong công việc',
-    text: 'Thực hành viết prompt, thiết kế quy trình và xây dựng quy định sử dụng AI.',
-    tag: 'Applied AI',
+    title: 'AI và tự động hóa quy trình',
+    text: 'Thực hành với tình huống công việc, từ viết prompt đến thiết kế quy trình tự động và thử nghiệm AI agent.',
+    tag: 'Thực hành',
   },
   {
-    title: 'AI Champion và thay đổi tổ chức',
-    text: 'Chọn người dẫn dắt và hỗ trợ đồng nghiệp ứng dụng AI.',
-    tag: 'Change',
+    title: 'Dẫn dắt thay đổi trong tổ chức',
+    text: 'Dùng phân tích mạng lưới tổ chức (ONA) để nhận diện người được đồng nghiệp tin cậy và xây dựng mạng lưới hỗ trợ. Chương trình AI Champion là một ví dụ.',
+    tag: 'Quản lý thay đổi',
     links: [
       {
         label: 'AI Champion',
@@ -75,9 +75,9 @@ const trainingTracks = [
     ],
   },
   {
-    title: 'An ninh thông tin & chuyển đổi số',
-    text: 'Kết nối tư duy bảo mật, quản trị rủi ro và năng lực số trong bối cảnh doanh nghiệp Việt Nam.',
-    tag: 'Security',
+    title: 'An ninh thông tin và quản trị rủi ro số',
+    text: 'Nhận diện rủi ro dữ liệu và xây dựng nguyên tắc sử dụng công nghệ phù hợp với công việc.',
+    tag: 'Bảo mật',
   },
 ];
 
@@ -87,11 +87,11 @@ const gallerySlots = [
     image: '/images/dao-tao/gallery-classroom-720x540.jpg',
   },
   {
-    label: 'Panel / public seminar',
+    label: 'Tọa đàm và hội thảo',
     image: '/images/dao-tao/gallery-panel-public-seminar-720x540.jpg',
   },
   {
-    label: 'Executive workshop',
+    label: 'Workshop dành cho lãnh đạo',
     image: '/images/dao-tao/gallery-executive-workshop-720x540.jpg',
   },
   {
@@ -120,11 +120,11 @@ const gallerySlots = [
     <header class="training-hero">
       <div class="training-hero__copy">
         <p class="training-eyebrow">Đào tạo / Chia sẻ</p>
-        <h1>Giảng dạy và đào tạo về công nghệ trong tổ chức</h1>
-        <p class="training-hero__lead">Tôi giảng dạy tại đại học, diễn thuyết và đào tạo doanh nghiệp về AI, chuyển đổi số và an ninh thông tin.</p>
+        <h1>Đào tạo về AI, công nghệ và quản trị tổ chức</h1>
+        <p class="training-hero__lead">Tôi giảng dạy tại đại học, chia sẻ tại hội thảo và thiết kế chương trình cho doanh nghiệp dựa trên những bài toán đội ngũ đang gặp.</p>
         <div class="training-hero__actions">
-          <a class="btn btn--primary" href="/lien-he/">Trao đổi chương trình đào tạo</a>
-          <a class="btn btn--secondary" href="#academic">Xem các trường đã giảng dạy</a>
+          <a class="btn btn--primary" href="/lien-he/">Trao đổi nhu cầu đào tạo</a>
+          <a class="btn btn--secondary" href="#chu-de-dao-tao">Xem chủ đề đào tạo</a>
         </div>
       </div>
 
@@ -146,35 +146,52 @@ const gallerySlots = [
 
     <section class="training-section training-section--intro">
       <div>
-        <p class="training-eyebrow">Hình thức</p>
-        <h2>Giảng dạy, diễn thuyết và đào tạo</h2>
+        <h2>Các hình thức đào tạo và chia sẻ</h2>
       </div>
       <div class="format-grid">
         <article>
-          <span>01</span>
           <h3>Giảng dạy đại học</h3>
-          <p>Các lớp học chính quy, MBA, nghiên cứu và học thuật ứng dụng.</p>
+          <p>Giảng dạy bậc đại học, MBA và hướng dẫn nghiên cứu.</p>
         </article>
         <article>
-          <span>02</span>
-          <h3>Chia sẻ công chúng</h3>
-          <p>Tọa đàm, hội thảo và diễn thuyết chuyên đề.</p>
+          <h3>Diễn thuyết và tọa đàm</h3>
+          <p>Chia sẻ chuyên đề tại hội thảo, tọa đàm và sự kiện doanh nghiệp.</p>
         </article>
         <article>
-          <span>03</span>
           <h3>Đào tạo doanh nghiệp</h3>
-          <p>Chương trình AI và kỹ năng số theo nhu cầu doanh nghiệp.</p>
+          <p>Workshop cho lãnh đạo và đội ngũ, với bài tập theo quy trình thực tế.</p>
         </article>
       </div>
     </section>
 
+    <section class="training-section training-section--split" id="chu-de-dao-tao">
+      <div>
+        <h2>Chủ đề đào tạo doanh nghiệp</h2>
+      </div>
+      <p class="split-copy">Nội dung và bài tập được điều chỉnh theo vai trò người học, quy trình hiện tại và mục tiêu của doanh nghiệp.</p>
+    </section>
+
+    <section class="training-track-grid" aria-label="Các chủ đề đào tạo doanh nghiệp">
+      {trainingTracks.map((track) => (
+        <article class="training-track">
+          <span>{track.tag}</span>
+          <h3>{track.title}</h3>
+          <p>{track.text}</p>
+          {track.links && (
+            <div class="training-track__links">
+              {track.links.map((link) => <a href={link.href}>{link.label} →</a>)}
+            </div>
+          )}
+        </article>
+      ))}
+    </section>
+
     <section class="training-section" id="academic">
       <div class="section-header">
-        <p class="training-eyebrow">Đã và đang giảng dạy tại</p>
-        <h2>Các trường đại học và cơ sở đào tạo</h2>
+        <h2>Kinh nghiệm giảng dạy</h2>
       </div>
 
-      <div class="academic-carousel" aria-label="Academic teaching institutions">
+      <div class="academic-carousel" aria-label="Các trường và cơ sở đào tạo">
         {academicHomes.map((item) => (
           <article class="academic-card">
             <div class="academic-card__image">
@@ -191,29 +208,6 @@ const gallerySlots = [
       </div>
     </section>
 
-    <section class="training-section training-section--split">
-      <div>
-        <p class="training-eyebrow">Đào tạo AI cho doanh nghiệp</p>
-        <h2>Ứng dụng AI trong công việc</h2>
-      </div>
-      <p class="split-copy">Chương trình được thiết kế theo nhu cầu của lãnh đạo và đội ngũ, từ xây dựng lộ trình đến thực hành AI trong quy trình hằng ngày.</p>
-    </section>
-
-    <section class="training-track-grid" aria-label="Enterprise AI training topics">
-      {trainingTracks.map((track) => (
-        <article class="training-track">
-          <span>{track.tag}</span>
-          <h3>{track.title}</h3>
-          <p>{track.text}</p>
-          {track.links && (
-            <div class="training-track__links">
-              {track.links.map((link) => <a href={link.href}>{link.label} →</a>)}
-            </div>
-          )}
-        </article>
-      ))}
-    </section>
-
     <section class="training-section teaching-section">
       <div class="section-header section-header--inline">
         <div>
@@ -221,16 +215,14 @@ const gallerySlots = [
           <h2>Học phần và đề tài hướng dẫn tại RMIT</h2>
         </div>
         <p>
-          Việc giảng dạy của tôi trải rộng từ bậc đại học đến sau đại học, qua ba trường thuộc
-          RMIT University, với định hướng ứng dụng và lấy con người làm trung tâm.
+          Tôi giảng dạy từ bậc đại học đến MBA và hướng dẫn nghiên cứu sau đại học tại RMIT.
         </p>
       </div>
       <div class="teaching-copy">
         <p>
           Tại The Business School (2021–hiện tại), tôi giảng dạy <strong>Technology Futures</strong>
-          (MBA), <strong>Business Information Systems</strong> và <strong>Organisational Analysis</strong>
-          — trang bị cho sinh viên các khung lý thuyết để định hướng chuyển đổi số, đánh giá công nghệ
-          mới và ra quyết định dựa trên dữ liệu.
+          (MBA), <strong>Business Information Systems</strong> và <strong>Organisational Analysis</strong>.
+          Người học thực hành đánh giá công nghệ và phân tích dữ liệu để ra quyết định.
         </p>
         <p>
           Trước đó, tại School of Science, Engineering &amp; Technology (2018–2021), tôi giảng dạy
@@ -240,9 +232,9 @@ const gallerySlots = [
           với các học phần logistics và quản trị chuỗi cung ứng.
         </p>
         <p>
-          Tôi đã hướng dẫn <strong>mười một nghiên cứu sinh tiến sĩ</strong> thuộc các chương trình
-          Management, Business và Computer Science — trong đó năm người hoàn thành giai đoạn
-          2022–2026 — cùng nhiều dự án capstone hợp tác với doanh nghiệp và tổ chức nghiên cứu.
+          Tôi đã hướng dẫn <strong>11 nghiên cứu sinh tiến sĩ</strong> trong các chương trình Management,
+          Business và Computer Science. Năm người hoàn thành trong giai đoạn 2022–2026. Tôi cũng hướng dẫn
+          các dự án capstone hợp tác với doanh nghiệp và tổ chức nghiên cứu.
         </p>
       </div>
     </section>
@@ -256,10 +248,9 @@ const gallerySlots = [
       </div>
 
       <div class="gallery-strip" aria-label="Thư viện hình ảnh đào tạo">
-        {gallerySlots.map((slot, index) => (
+        {gallerySlots.map((slot) => (
           <div class="gallery-slot">
             <img src={slot.image} alt={slot.label} loading="lazy" />
-            <span>{String(index + 1).padStart(2, '0')}</span>
             <strong>{slot.label}</strong>
           </div>
         ))}
@@ -267,9 +258,9 @@ const gallerySlots = [
     </section>
 
     <section class="training-cta">
-      <p class="training-eyebrow">Cùng thiết kế một buổi học</p>
-      <h2>Trao đổi về nhu cầu đào tạo của bạn</h2>
-          <a class="btn btn--primary" href="/lien-he/">Bắt đầu trao đổi</a>
+      <h2>Trao đổi về đào tạo hoặc diễn thuyết</h2>
+      <p>Cho tôi biết đối tượng tham dự, mục tiêu và thời gian dự kiến để cùng chọn nội dung phù hợp.</p>
+      <a class="btn btn--primary" href="/lien-he/">Liên hệ về chương trình</a>
     </section>
   </div>
 </BaseLayout>
@@ -406,19 +397,6 @@ const gallerySlots = [
     linear-gradient(145deg, rgb(116 43 57 / 0.09), rgb(255 255 255 / 0.7));
 }
 
-.gallery-slot span {
-  position: relative;
-  z-index: 3;
-  width: fit-content;
-  margin-bottom: 0.35rem;
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .photo-slot strong,
 .gallery-slot strong {
   position: relative;
@@ -493,7 +471,6 @@ const gallerySlots = [
   flex-direction: column;
 }
 
-.format-grid span,
 .training-track span,
 .academic-card__meta {
   color: var(--color-primary);

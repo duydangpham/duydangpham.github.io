@@ -3,10 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = 'Sự kiện / Ambrosia';
 const description =
-  'Ambrosia là không gian sự kiện và bistro cao cấp giữa trung tâm Sài Gòn, dành cho những buổi gặp trang nhã và quan trọng.';
+  'Ambrosia có bốn không gian họp, hội thảo và tiệc riêng tại trung tâm Sài Gòn, với các lựa chọn sức chứa từ 8 đến 100 khách.';
 const canonicalUrl = '/su-kien/';
 
-const ambrosiaUrl = 'https://ambrosia.vn/';
 const eventFormEndpoint = 'https://formspree.io/f/mzdndygb';
 const ambrosiaVenueUrl = 'https://ambrosia.vn/venue/';
 const ambrosiaCuisineUrl = 'https://ambrosia.vn/cuisine/';
@@ -27,13 +26,13 @@ const venueRooms = [
   {
     name: 'Ruby',
     capacity: '20-25 khách',
-    fit: 'Toạ đàm, đào tạo, tiệc tối trang trọng, lễ kỷ niệm',
+    fit: 'Tọa đàm, đào tạo, tiệc tối và lễ kỷ niệm',
     image: '/images/su-kien/room-ruby-720x480.jpg',
   },
   {
     name: 'Sapphire',
     capacity: '40-50 khách',
-    fit: 'Hội thảo chuyên đề, ra mắt sản phẩm, networking, cocktail',
+    fit: 'Hội thảo, ra mắt sản phẩm, gặp gỡ đối tác và tiệc cocktail',
     image: '/images/su-kien/room-sapphire-720x480.jpg',
   },
   {
@@ -46,30 +45,21 @@ const venueRooms = [
 
 const eventUseCases = [
   {
-    title: 'Họp kinh doanh',
-    text: 'Phòng riêng cho họp nhóm, họp lãnh đạo và trao đổi với đối tác.',
+    title: 'Họp và đào tạo',
+    text: 'Phòng riêng cho họp nhóm, họp lãnh đạo hoặc đào tạo nội bộ.',
   },
   {
-    title: 'Tiếp đón khách hàng',
-    text: 'Bữa tối và tiệc cocktail cho khách hàng, đối tác.',
+    title: 'Tiếp khách và đối tác',
+    text: 'Bữa tối tiếp khách hoặc tiệc cocktail.',
   },
   {
-    title: 'Sự kiện doanh nghiệp',
-    text: 'Không gian cho hội thảo, tọa đàm và gặp gỡ đối tác.',
+    title: 'Hội thảo và ra mắt',
+    text: 'Không gian cho tọa đàm, ra mắt sản phẩm hoặc họp báo.',
   },
   {
-    title: 'Ẩm thực tuyển chọn',
-    text: 'Món Việt và Âu hiện đại, tiệc trà và thực đơn theo sự kiện.',
+    title: 'Tiệc riêng',
+    text: 'Bữa tối riêng, lễ kỷ niệm hoặc tiệc tri ân.',
   },
-];
-
-const tasteNotes = [
-  'High-dining bistro',
-  'Thực đơn theo mùa',
-  'Teabreak tinh tế',
-  'Cocktail & wine pairing',
-  'Không gian riêng tư',
-  'Phong cách đón tiếp có gu',
 ];
 
 const galleryImages = [
@@ -106,14 +96,14 @@ const galleryImages = [
     <section class="ambrosia-hero">
       <div class="ambrosia-hero__copy">
         <p class="ambrosia-eyebrow">Sự kiện / Ambrosia</p>
-        <h1>Hội họp và tiệc riêng tại Ambrosia</h1>
-        <p class="ambrosia-hero__lead">Không gian sự kiện và bistro ở trung tâm Sài Gòn, phục vụ hội thảo, tiệc doanh nghiệp và bữa tối cùng khách hàng.</p>
+        <h1>Không gian họp, hội thảo và tiệc riêng tại Ambrosia</h1>
+        <p class="ambrosia-hero__lead">Bốn không gian ở trung tâm Sài Gòn, sức chứa từ 8 đến 100 khách. Ambrosia phục vụ tiệc trà, bữa tối và cocktail theo từng dịp.</p>
         <div class="ambrosia-actions">
           <button class="btn btn--primary" type="button" data-event-booking-open>
-            Đặt lịch sự kiện
+            Hỏi lịch sự kiện
           </button>
-          <a class="btn btn--secondary" href={ambrosiaUrl} target="_blank" rel="noopener noreferrer">
-            Vào trang Ambrosia
+          <a class="btn btn--secondary" href="#khong-gian">
+            Xem phòng và sức chứa
           </a>
         </div>
       </div>
@@ -136,8 +126,7 @@ const galleryImages = [
 
     <section class="ambrosia-section ambrosia-section--intro">
       <div>
-        <p class="ambrosia-eyebrow">Tại sao Ambrosia</p>
-        <h2>Các loại sự kiện tại Ambrosia</h2>
+        <h2>Bạn đang tổ chức sự kiện gì?</h2>
       </div>
       <div class="event-grid">
         {eventUseCases.map((item) => (
@@ -149,18 +138,12 @@ const galleryImages = [
       </div>
     </section>
 
-    <section class="ambrosia-section">
-      <div class="section-header section-header--inline">
-        <div>
-          <p class="ambrosia-eyebrow">Không gian sự kiện</p>
-          <h2>Bốn không gian để lựa chọn</h2>
-        </div>
-        <p>
-          Chọn theo sức chứa và cách bố trí, từ phòng họp nhỏ đến không gian hội thảo.
-        </p>
+    <section class="ambrosia-section" id="khong-gian">
+      <div class="section-header">
+        <h2>Không gian và sức chứa</h2>
       </div>
 
-      <div class="room-carousel" aria-label="Ambrosia venue spaces">
+      <div class="room-carousel" aria-label="Các phòng sự kiện tại Ambrosia">
         {venueRooms.map((room) => (
           <article class="room-card">
             <div class="room-card__image">
@@ -178,22 +161,18 @@ const galleryImages = [
 
     <section class="ambrosia-section ambrosia-section--split">
       <div>
-        <p class="ambrosia-eyebrow">Ẩm thực / Thực đơn</p>
-        <h2>Thực đơn cho từng sự kiện</h2>
+        <h2>Thực đơn theo dịp</h2>
       </div>
       <div>
-        <p class="ambrosia-copy">Ambrosia phục vụ món Việt và Âu hiện đại, tiệc trà, cocktail và rượu. Đội ngũ có thể đề xuất thực đơn theo hình thức sự kiện.</p>
-        <div class="taste-cloud" aria-label="Ambrosia dining highlights">
-          {tasteNotes.map((note) => <span>{note}</span>)}
-        </div>
+        <p class="ambrosia-copy">Chọn tiệc trà cho hội thảo, cocktail cho buổi đón khách hoặc bữa tối với món Việt và Âu theo mùa.</p>
+        <a class="btn btn--secondary" href={ambrosiaCuisineUrl} target="_blank" rel="noopener noreferrer">Khám phá ẩm thực Ambrosia</a>
       </div>
     </section>
 
     <section class="ambrosia-gallery">
       <div class="section-header">
         <div>
-          <p class="ambrosia-eyebrow">Hình ảnh Ambrosia</p>
-          <h2>Không gian, bàn tiệc và món ăn</h2>
+          <h2>Hình ảnh không gian và bàn tiệc</h2>
         </div>
       </div>
 
@@ -208,17 +187,14 @@ const galleryImages = [
     </section>
 
     <section class="ambrosia-cta">
-      <p class="ambrosia-eyebrow">Liên hệ đặt lịch</p>
-      <h2>Lên kế hoạch sự kiện cùng Ambrosia</h2>
+      <h2>Trao đổi về sự kiện của bạn</h2>
+      <p>Gửi loại sự kiện, ngày dự kiến và số khách để Ambrosia kiểm tra lịch và gợi ý không gian.</p>
       <div class="ambrosia-actions">
         <button class="btn btn--primary" type="button" data-event-booking-open>
-          Đặt lịch sự kiện
+          Hỏi lịch sự kiện
         </button>
         <a class="btn btn--secondary" href={ambrosiaVenueUrl} target="_blank" rel="noopener noreferrer">
-          Xem không gian
-        </a>
-        <a class="btn btn--secondary" href={ambrosiaCuisineUrl} target="_blank" rel="noopener noreferrer">
-          Xem ẩm thực
+          Xem chi tiết các phòng
         </a>
       </div>
     </section>
@@ -226,14 +202,13 @@ const galleryImages = [
 
   <dialog class="booking-dialog" data-booking-dialog aria-labelledby="booking-dialog-title">
     <div class="booking-dialog__panel">
-      <button class="booking-dialog__close" type="button" data-booking-close aria-label="Đóng form đặt lịch">
+      <button class="booking-dialog__close" type="button" data-booking-close aria-label="Đóng biểu mẫu hỏi lịch">
         <span aria-hidden="true">×</span>
       </button>
 
       <div class="booking-dialog__intro">
-        <p class="ambrosia-eyebrow">Đặt lịch sự kiện</p>
-        <h2 id="booking-dialog-title">Thông tin sự kiện của bạn</h2>
-        <p>Để lại thông tin để Ambrosia liên hệ và tư vấn.</p>
+        <h2 id="booking-dialog-title">Hỏi lịch sự kiện tại Ambrosia</h2>
+        <p>Đội ngũ Ambrosia sẽ liên hệ để xác nhận lịch và trao đổi các phương án.</p>
       </div>
 
       <form class="booking-form" action={eventFormEndpoint} method="POST" data-booking-form novalidate>
@@ -241,7 +216,7 @@ const galleryImages = [
         <input class="booking-form__honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <label class="booking-field">
-          <span>Bạn muốn được gọi là gì? <em aria-hidden="true">*</em></span>
+          <span>Tên của bạn <em aria-hidden="true">*</em></span>
           <input type="text" name="preferred_name" autocomplete="name" required placeholder="Tên hoặc cách xưng hô" />
         </label>
 
@@ -256,12 +231,12 @@ const galleryImages = [
             <input type="email" name="email" autocomplete="email" placeholder="name@example.com" />
           </label>
         </div>
-        <p class="booking-form__hint">Vui lòng cung cấp ít nhất số điện thoại hoặc email.</p>
+        <p class="booking-form__hint">Nhập số điện thoại hoặc email để Ambrosia liên hệ.</p>
         <p class="booking-form__error" data-contact-error hidden>Hãy nhập số điện thoại hoặc email để Ambrosia có thể liên hệ với bạn.</p>
 
         <label class="booking-field">
           <span>Yêu cầu <small>(không bắt buộc)</small></span>
-          <textarea name="request" rows="4" placeholder="Loại sự kiện, số lượng khách, thời gian dự kiến hoặc điều bạn đang cần…"></textarea>
+          <textarea name="request" rows="4" placeholder="Ví dụ: Hội thảo 40 khách, chiều 20/12, có tiệc trà"></textarea>
         </label>
 
         <p class="booking-form__privacy">Thông tin này chỉ được dùng để phản hồi yêu cầu đặt lịch của bạn.</p>
@@ -276,7 +251,7 @@ const galleryImages = [
       <div class="booking-success" data-booking-success hidden>
         <span aria-hidden="true">✓</span>
         <h3>Cảm ơn bạn.</h3>
-        <p>Yêu cầu đã được gửi đến đội ngũ Ambrosia. Chúng tôi sẽ liên hệ lại qua thông tin bạn vừa cung cấp.</p>
+        <p>Ambrosia đã nhận yêu cầu và sẽ liên hệ để trao đổi chi tiết.</p>
         <button class="btn btn--primary" type="button" data-booking-close>Hoàn tất</button>
       </div>
     </div>
@@ -710,17 +685,9 @@ const galleryImages = [
   margin-bottom: 1rem;
 }
 
-.section-header--inline {
-  display: grid;
-  gap: 1rem;
-  max-width: none;
-  align-items: end;
-}
-
-.section-header--inline p:last-child,
 .ambrosia-copy {
   max-width: 44rem;
-  margin-bottom: 0;
+  margin-bottom: 1rem;
   color: rgb(250 247 234 / 0.74);
   line-height: 1.7;
 }
@@ -800,23 +767,6 @@ const galleryImages = [
   line-height: 1.6;
 }
 
-.taste-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1rem;
-}
-
-.taste-cloud span {
-  padding: 0.62rem 0.8rem;
-  border: 1px solid rgb(253 215 154 / 0.2);
-  border-radius: var(--radius-pill);
-  background: rgb(250 247 234 / 0.08);
-  color: var(--ambrosia-cream);
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
 .gallery-grid {
   display: grid;
   grid-auto-rows: 18rem;
@@ -851,10 +801,6 @@ const galleryImages = [
 
   .event-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .section-header--inline {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
 
   .gallery-grid {
