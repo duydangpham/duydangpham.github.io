@@ -104,12 +104,10 @@ const methods = [
     </header>
 
     <section class="research-section">
-      <div class="section-header section-header--inline">
-        <div>
-          <p class="research-eyebrow">Bốn hướng nghiên cứu</p>
-          <h2>Các chủ đề nghiên cứu</h2>
-        </div>
-        <p>
+      <div class="section-header">
+        <p class="research-eyebrow">Bốn hướng nghiên cứu</p>
+        <h2>Các chủ đề nghiên cứu</h2>
+        <p class="research-lead">
           Tôi tìm hiểu cách quan hệ và niềm tin giữa đồng nghiệp ảnh hưởng đến việc ứng dụng công nghệ.
         </p>
       </div>
@@ -328,17 +326,9 @@ const methods = [
   margin-bottom: 1rem;
 }
 
-.section-header--inline {
-  display: grid;
-  gap: 1rem;
-  max-width: none;
-  align-items: end;
-}
-
-.section-header--inline p:last-child,
-.research-copy {
+.research-lead {
   max-width: 44rem;
-  margin-bottom: 0;
+  margin: 0.55rem 0 0;
   color: var(--color-text-secondary);
   line-height: 1.7;
 }
@@ -475,10 +465,6 @@ const methods = [
   .research-section--split {
     grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
     align-items: center;
-  }
-
-  .section-header--inline {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
 
   .archetype-grid {

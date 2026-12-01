@@ -403,11 +403,9 @@ const layerMeta = {
 
       <div id="ona-lab" class="ona-lab">
         <div class="ona-lab__heading">
-          <div>
-            <p class="ona-eyebrow">Phòng thí nghiệm tương tác</p>
-            <h2>Nhìn tổ chức qua từng lớp quan hệ.</h2>
-          </div>
-          <p>Chọn một lớp, chạm vào một vai trò và quan sát cấu trúc thay đổi.</p>
+          <p class="ona-eyebrow">Phòng thí nghiệm tương tác</p>
+          <h2>Nhìn tổ chức qua từng lớp quan hệ.</h2>
+          <p class="ona-lab__lead">Chọn một lớp, chạm vào một vai trò và quan sát cấu trúc thay đổi.</p>
         </div>
         <div class="ona-lab__toolbar">
           <div class="ona-lab__layer-group">
@@ -1382,23 +1380,20 @@ const layerMeta = {
 }
 
 .ona-lab__heading {
-  display: grid;
-  gap: 0.8rem 2rem;
-  align-items: end;
   margin-bottom: clamp(1.2rem, 3vw, 2rem);
   padding-bottom: clamp(1rem, 2vw, 1.5rem);
   border-bottom: 1px solid var(--color-border);
 }
 
 .ona-lab__heading h2 {
-  max-width: 18ch;
+  max-width: 30ch;
   margin: 0;
   font-size: clamp(1.8rem, 4vw, 3rem);
 }
 
-.ona-lab__heading > p {
+.ona-lab__lead {
   max-width: 37rem;
-  margin: 0;
+  margin: 0.55rem 0 0;
   color: var(--color-text-secondary);
 }
 
@@ -1762,10 +1757,6 @@ const layerMeta = {
 
   .ona-hook__signal {
     align-self: end;
-  }
-
-  .ona-lab__heading {
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.72fr);
   }
 
   .ona-lab__body {

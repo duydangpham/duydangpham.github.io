@@ -1319,18 +1319,12 @@ const championArchetypes = [
   color: #fff;
 }
 
-.verification-panel__header {
-  display: grid;
-  gap: 1rem;
-  align-items: end;
-}
-
 .verification-panel__header .consulting-eyebrow {
   color: var(--color-accent-light);
 }
 
 .verification-panel__header h3 {
-  max-width: 17ch;
+  max-width: 28ch;
   margin: 0;
   color: #fff;
   font-size: clamp(1.8rem, 4vw, 3.4rem);
@@ -1339,7 +1333,7 @@ const championArchetypes = [
 
 .verification-panel__header > p {
   max-width: 34rem;
-  margin: 0;
+  margin: 0.55rem 0 0;
   color: rgb(255 255 255 / 0.72);
   line-height: 1.65;
 }
@@ -1659,10 +1653,6 @@ const championArchetypes = [
 
   .case-summary__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .verification-panel__header {
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.7fr);
   }
 
   .verification-panel__body {

@@ -164,26 +164,26 @@ const gallerySlots = [
       </div>
     </section>
 
-    <section class="training-section training-section--split" id="chu-de-dao-tao">
-      <div>
-        <h2>Chủ đề đào tạo doanh nghiệp</h2>
+    <section class="training-section" id="chu-de-dao-tao" aria-labelledby="training-topics-heading">
+      <div class="section-header">
+        <h2 id="training-topics-heading">Chủ đề đào tạo doanh nghiệp</h2>
+        <p class="section-lead">Nội dung và bài tập được điều chỉnh theo vai trò người học, quy trình hiện tại và mục tiêu của doanh nghiệp.</p>
       </div>
-      <p class="split-copy">Nội dung và bài tập được điều chỉnh theo vai trò người học, quy trình hiện tại và mục tiêu của doanh nghiệp.</p>
-    </section>
 
-    <section class="training-track-grid" aria-label="Các chủ đề đào tạo doanh nghiệp">
-      {trainingTracks.map((track) => (
-        <article class="training-track">
-          <span>{track.tag}</span>
-          <h3>{track.title}</h3>
-          <p>{track.text}</p>
-          {track.links && (
-            <div class="training-track__links">
-              {track.links.map((link) => <a href={link.href}>{link.label} →</a>)}
-            </div>
-          )}
-        </article>
-      ))}
+      <div class="training-track-grid">
+        {trainingTracks.map((track) => (
+          <article class="training-track">
+            <span>{track.tag}</span>
+            <h3>{track.title}</h3>
+            <p>{track.text}</p>
+            {track.links && (
+              <div class="training-track__links">
+                {track.links.map((link) => <a href={link.href}>{link.label} →</a>)}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
     </section>
 
     <section class="training-section" id="academic">
@@ -209,24 +209,22 @@ const gallerySlots = [
     </section>
 
     <section class="training-section teaching-section">
-      <div class="section-header section-header--inline">
-        <div>
-          <p class="training-eyebrow">Giảng dạy &amp; hướng dẫn nghiên cứu</p>
-          <h2>Học phần và đề tài hướng dẫn tại RMIT</h2>
-        </div>
-        <p>
+      <div class="section-header">
+        <p class="training-eyebrow">Giảng dạy &amp; hướng dẫn nghiên cứu</p>
+        <h2>Học phần và đề tài hướng dẫn tại RMIT</h2>
+        <p class="section-lead">
           Tôi giảng dạy từ bậc đại học đến MBA và hướng dẫn nghiên cứu sau đại học tại RMIT.
         </p>
       </div>
       <div class="teaching-copy">
         <p>
-          Tại The Business School (2021–hiện tại), tôi giảng dạy <strong>Technology Futures</strong>
-          (MBA), <strong>Business Information Systems</strong> và <strong>Organisational Analysis</strong>.
+          Tại The Business School (2021–hiện tại), tôi giảng dạy <strong>Technology Futures</strong> (MBA),{' '}
+          <strong>Business Information Systems</strong> và <strong>Organisational Analysis</strong>.
           Người học thực hành đánh giá công nghệ và phân tích dữ liệu để ra quyết định.
         </p>
         <p>
-          Trước đó, tại School of Science, Engineering &amp; Technology (2018–2021), tôi giảng dạy
-          <strong>Machine Learning</strong>, <strong>Data Structures &amp; Algorithms</strong>,
+          Trước đó, tại School of Science, Engineering &amp; Technology (2018–2021), tôi giảng dạy{' '}
+          <strong>Machine Learning</strong>, <strong>Data Structures &amp; Algorithms</strong>,{' '}
           <strong>User-centred Design</strong> và <strong>Technology Leadership</strong>. Sự nghiệp
           giảng dạy bắt đầu tại School of Business IT &amp; Logistics, RMIT Melbourne (2014–2017),
           với các học phần logistics và quản trị chuỗi cung ứng.
@@ -240,11 +238,9 @@ const gallerySlots = [
     </section>
 
     <section class="training-section">
-      <div class="section-header section-header--inline">
-        <div>
-          <p class="training-eyebrow">Thư viện hình ảnh</p>
-          <h2>Lớp học, hội thảo và buổi thực hành</h2>
-        </div>
+      <div class="section-header">
+        <p class="training-eyebrow">Thư viện hình ảnh</p>
+        <h2>Lớp học, hội thảo và buổi thực hành</h2>
       </div>
 
       <div class="gallery-strip" aria-label="Thư viện hình ảnh đào tạo">
@@ -412,8 +408,7 @@ const gallerySlots = [
   padding: clamp(1.15rem, 2.6vw, 1.8rem);
 }
 
-.training-section--intro,
-.training-section--split {
+.training-section--intro {
   display: grid;
   gap: 1rem;
 }
@@ -430,17 +425,13 @@ const gallerySlots = [
   margin-bottom: 1rem;
 }
 
-.section-header--inline {
-  display: grid;
-  gap: 1rem;
-  max-width: none;
-  align-items: end;
+.section-header h2 {
+  max-width: 28ch;
 }
 
-.section-header--inline p:last-child,
-.split-copy {
+.section-lead {
   max-width: 42rem;
-  margin-bottom: 0;
+  margin: 0.55rem 0 0;
   color: var(--color-text-secondary);
   line-height: 1.7;
 }
@@ -612,18 +603,13 @@ const gallerySlots = [
     grid-template-columns: minmax(0, 1fr) minmax(360px, 0.76fr);
   }
 
-  .training-section--intro,
-  .training-section--split {
+  .training-section--intro {
     grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
     align-items: center;
   }
 
   .format-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .section-header--inline {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
 }
 

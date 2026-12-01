@@ -160,11 +160,9 @@ const jsonLd = createConceptPageSchema({
 
     <section id="archetypes" class="champion-section archetype-section">
       <div class="champion-section__heading">
-        <div>
-          <p class="champion-eyebrow">Ba hình mẫu bổ trợ nhau</p>
-          <h2>Ba vai trò của AI Champion</h2>
-        </div>
-        <p>Mỗi hình mẫu giải quyết một điểm nghẽn khác nhau trong mạng lưới áp dụng AI.</p>
+        <p class="champion-eyebrow">Ba hình mẫu bổ trợ nhau</p>
+        <h2>Ba vai trò của AI Champion</h2>
+        <p class="champion-section__lead">Mỗi hình mẫu giải quyết một điểm nghẽn khác nhau trong mạng lưới áp dụng AI.</p>
       </div>
 
       <div class="archetype-grid">
@@ -188,11 +186,9 @@ const jsonLd = createConceptPageSchema({
 
     <section id="program" class="champion-section program-section">
       <div class="champion-section__heading">
-        <div>
-          <p class="champion-eyebrow">Xây dựng chương trình</p>
-          <h2>Năm bước thiết kế chương trình AI Champion</h2>
-        </div>
-        <p>Dùng dữ liệu mạng lưới để chọn Champion và đo mức độ ứng dụng AI.</p>
+        <p class="champion-eyebrow">Xây dựng chương trình</p>
+        <h2>Năm bước thiết kế chương trình AI Champion</h2>
+        <p class="champion-section__lead">Dùng dữ liệu mạng lưới để chọn Champion và đo mức độ ứng dụng AI.</p>
       </div>
 
       <ol class="program-roadmap">
@@ -436,7 +432,6 @@ const jsonLd = createConceptPageSchema({
 }
 
 .champion-problem,
-.champion-section__heading,
 .champion-related {
   display: grid;
   gap: 1rem clamp(2rem, 5vw, 5rem);
@@ -450,20 +445,26 @@ const jsonLd = createConceptPageSchema({
 }
 
 .champion-problem__copy,
-.champion-section__heading > p {
+.champion-section__lead {
   max-width: 45rem;
   color: var(--color-text-secondary);
   line-height: 1.75;
 }
 
-.champion-problem__copy p:last-child,
-.champion-section__heading > p {
+.champion-problem__copy p:last-child {
   margin-bottom: 0;
 }
 
+.champion-section__lead {
+  margin: 0.55rem 0 0;
+}
+
 .champion-section__heading {
-  align-items: end;
   margin-bottom: clamp(1.2rem, 3vw, 2rem);
+}
+
+.champion-section__heading h2 {
+  max-width: 28ch;
 }
 
 .archetype-grid {
@@ -656,7 +657,6 @@ const jsonLd = createConceptPageSchema({
 
 @media (min-width: 780px) {
   .champion-problem,
-  .champion-section__heading,
   .champion-related {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }

@@ -32,14 +32,10 @@ const loungeNotes = [
       </div>
     </header>
 
-    <section class="lounge-section lounge-section--split">
-      <div>
-        <p class="lounge-section__eyebrow">Từ 18 giờ</p>
-        <h2>Một nơi để gặp gỡ sau giờ làm</h2>
-      </div>
-      <div class="lounge-copy">
-        <p>Ghé lounge sau cuộc họp hoặc bữa tối để tiếp tục trò chuyện cùng đồng nghiệp và bạn bè.</p>
-      </div>
+    <section class="lounge-section">
+      <p class="lounge-section__eyebrow">Từ 18 giờ</p>
+      <h2>Một nơi để gặp gỡ sau giờ làm</h2>
+      <p class="lounge-lead">Ghé lounge sau cuộc họp hoặc bữa tối để tiếp tục trò chuyện cùng đồng nghiệp và bạn bè.</p>
     </section>
 
     <section class="lounge-section">
@@ -157,7 +153,7 @@ const loungeNotes = [
 }
 
 .lounge-section h2 {
-  max-width: 14ch;
+  max-width: 24ch;
   margin-bottom: 0;
   font-size: clamp(1.8rem, 3.8vw, 3rem);
 }
@@ -167,13 +163,14 @@ const loungeNotes = [
   margin-bottom: 1.2rem;
 }
 
-.lounge-section--split,
 .lounge-grid {
   display: grid;
   gap: 1rem;
 }
 
-.lounge-copy p {
+.lounge-lead {
+  max-width: 44rem;
+  margin: 0.55rem 0 0;
   color: var(--color-text-secondary);
   line-height: 1.72;
 }
@@ -188,8 +185,7 @@ const loungeNotes = [
 }
 
 @media (min-width: 840px) {
-  .lounge-hero,
-  .lounge-section--split {
+  .lounge-hero {
     grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
   }
 
