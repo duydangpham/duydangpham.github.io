@@ -4,7 +4,7 @@ export const onaSeriesPath = '/khai-niem/ona/';
 export const onaSeriesTitle = 'Khái niệm ONA ở ba cấp độ';
 
 export const onaLevels = [
-  { id: 'network', label: 'Toàn mạng', english: 'Network', question: 'Các mối quan hệ phân bố thế nào trong toàn bộ tổ chức?' },
+  { id: 'network', label: 'Toàn mạng lưới', english: 'Network', question: 'Các mối quan hệ phân bố thế nào trong toàn bộ tổ chức?' },
   { id: 'subgroup', label: 'Cặp và nhóm nhỏ', english: 'Dyads, triads và cliques', question: 'Ai làm việc trực tiếp với ai, và những nhóm nào gắn kết?' },
   { id: 'node', label: 'Cá nhân', english: 'Node', question: 'Vị trí của một người giúp họ hỗ trợ thay đổi theo cách nào?' },
 ] as const;

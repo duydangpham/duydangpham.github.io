@@ -49,4 +49,4 @@ Khi dùng closeness, cần ghi rõ đang đo khoảng cách từ một người 
 
 Một người có thể phù hợp với cả hai vai trò. Nếu giao cả hai cho một người, hãy kiểm tra khối lượng việc hiện tại của họ; tổ chức cũng có thể chia hai vai trò cho hai người để giảm tải.
 
-Đọc thêm [Betweenness Centrality](/khai-niem/do-trung-tam-trung-gian/) để hiểu sâu hơn về vị trí cầu nối, và [Centralization](/khai-niem/ona/muc-do-tap-trung-mang-luoi/) để xem các điểm trung tâm phân bố ra sao trong toàn mạng.
+Đọc thêm [Betweenness Centrality](/khai-niem/do-trung-tam-trung-gian/) để hiểu sâu hơn về vị trí cầu nối, và [Centralization](/khai-niem/ona/muc-do-tap-trung-mang-luoi/) để xem các điểm trung tâm phân bố ra sao trong toàn mạng lưới.

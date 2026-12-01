@@ -16,13 +16,13 @@ Trong phân tích mạng lưới tổ chức (ONA), **clique** là nhóm mà m�
 Hai thuật ngữ liên quan:
 
 - **Maximal clique:** clique không thể thêm ai vào mà vẫn giữ được điều kiện "ai cũng nối với ai".
-- **Maximum clique:** clique lớn nhất trong toàn mạng.
+- **Maximum clique:** clique lớn nhất trong toàn mạng lưới.
 
 Một người có thể cùng lúc thuộc nhiều clique. [Tham khảo khái niệm clique và nhóm con](https://faculty.ucr.edu/~hanneman/nettext/C11_Cliques.html)
 
 ## Community: nhóm được phát hiện từ dữ liệu
 
-**Community (cộng đồng)** được tìm ra bằng thuật toán, dựa trên mẫu kết nối của toàn mạng. Nhiều phương pháp tìm những nhóm có kết nối bên trong dày hơn mức có thể xảy ra một cách ngẫu nhiên. Một số phương pháp khác dựa trên việc thông tin lan truyền trong mạng có xu hướng quanh quẩn lâu trong nhóm nào.
+**Community (cộng đồng)** được tìm ra bằng thuật toán, dựa trên mẫu kết nối của toàn mạng lưới. Nhiều phương pháp tìm những nhóm có kết nối bên trong dày hơn mức có thể xảy ra một cách ngẫu nhiên. Một số phương pháp khác dựa trên việc thông tin lan truyền trong mạng có xu hướng quanh quẩn lâu trong nhóm nào.
 
 Vì vậy, community không đòi hỏi ai cũng phải nối với ai. Hai người cùng một community có thể chưa từng làm việc trực tiếp, miễn là họ cùng nằm trong một cụm kết nối dày. Kết quả cũng có thể thay đổi khi dùng dữ liệu khác hoặc thuật toán khác. Khi báo cáo, cần ghi rõ đang phân tích loại quan hệ nào và dùng phương pháp nào để chia nhóm. [Tham khảo các phương pháp phát hiện community](https://networkx.org/documentation/stable/reference/algorithms/community.html)
 
