@@ -15,12 +15,16 @@ image: /images/ona-series/11-centrality.webp
 
 ## Bốn chỉ số thường dùng
 
+<div class="ona-centrality-table" role="region" aria-label="Bảng so sánh bốn chỉ số trung tâm" tabindex="0">
+
 | Chỉ số | Đo điều gì | Câu hỏi khi triển khai hệ thống mới |
 | --- | --- | --- |
 | **Degree** | Số người có quan hệ trực tiếp với người này. Khi quan hệ có chiều, tách thành *in-degree* (số người tìm đến mình) và *out-degree* (số người mình tìm đến). | Ai được nhiều đồng nghiệp tìm đến để nhờ hỗ trợ nhất? |
 | **Betweenness** | Mức độ người này nằm trên những con đường ngắn nhất nối các cặp người khác. Điểm cao gợi ý vai trò cầu nối trong mạng đang đo. | Ai đang nối nơi tiếp nhận vấn đề với nơi xử lý? |
 | **Closeness** | Khoảng cách từ người này tới những người khác (hoặc từ người khác tới họ), tính bằng số bước trung gian. | Với các mối quan hệ hiện có, ai có thể tiếp cận nhiều người qua ít bước nhất? |
 | **Eigenvector** | Điểm cao khi người này kết nối với những người cũng có điểm cao. Chỉ số này coi trọng việc gắn với những người có vị trí mạnh hơn là số lượng quan hệ. Với quan hệ có chiều, cần kiểm tra chiều nào được dùng để tính. | Ai gắn với nhóm đầu mối đang kết nối chặt với nhau? |
+
+</div>
 
 ## Cùng số kết nối, vai trò khác nhau
 
