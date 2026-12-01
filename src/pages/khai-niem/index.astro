@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { concepts } from '../../data/resources';
+import { onaSeriesPath } from '../../utils/ona';
 
 const title = 'Khái niệm';
 const description =
@@ -38,6 +39,12 @@ const jsonLd = {
         Tìm hiểu ONA, vai trò AI Champion và các chỉ số dùng để phân tích quan hệ trong tổ chức.
       </p>
     </header>
+
+    <a class="concept-card concept-card--series" href={onaSeriesPath}>
+      <span>Series ONA</span>
+      <h2>Khái niệm ONA ở ba cấp độ</h2>
+      <p>Tra cứu chỉ số toàn mạng, quan hệ trong nhóm nhỏ và vị trí của từng người qua một tình huống chuyển đổi số.</p>
+    </a>
 
     <section class="concepts-grid" aria-label="Danh sách khái niệm">
       {concepts.map((concept) => (
@@ -125,6 +132,14 @@ const jsonLd = {
   margin: 0;
   color: var(--color-text-secondary);
   line-height: 1.65;
+}
+
+.concept-card--series {
+  min-height: auto;
+}
+
+.concept-card--series h2 {
+  max-width: none;
 }
 
 .concept-card:hover {

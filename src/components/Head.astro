@@ -3,9 +3,10 @@ interface Props {
   title: string;
   description: string;
   canonicalUrl: string;
-  lang?: 'en';
+  lang?: 'en' | 'vi';
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   ogImage?: string;
+  ogType?: 'website' | 'article';
 }
 
 const {
@@ -13,7 +14,9 @@ const {
   description,
   canonicalUrl,
   jsonLd,
+  lang = 'en',
   ogImage = '/images/og-default.jpg',
+  ogType = 'website',
 } = Astro.props;
 
 const GA_MEASUREMENT_ID = 'G-C8WPJ7CPWS';
@@ -37,10 +40,10 @@ const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={resolvedOgImage} />
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="en_US" />
+<meta property="og:type" content={ogType} />
+<meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
 
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content={ogType === 'article' ? 'summary' : 'summary_large_image'} />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={resolvedOgImage} />

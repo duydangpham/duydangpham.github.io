@@ -9,11 +9,12 @@ import en from '../i18n/en';
 interface Props {
   title: string;
   description: string;
-  lang?: 'en';
+  lang?: 'en' | 'vi';
   canonicalUrl: string;
   alternateUrl?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   ogImage?: string;
+  ogType?: 'website' | 'article';
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   canonicalUrl,
   jsonLd,
   ogImage,
+  ogType,
 } = Astro.props;
 
 const ui = en;
@@ -50,6 +52,7 @@ const currentPath = new URL(canonicalAbsolute).pathname;
       lang={lang}
       jsonLd={jsonLd}
       ogImage={ogImage}
+      ogType={ogType}
     />
     <link
       rel="preload"

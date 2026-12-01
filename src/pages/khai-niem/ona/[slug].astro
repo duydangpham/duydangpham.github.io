@@ -1,0 +1,90 @@
+---
+import '../../../styles/ona-series.css';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getOnaArticles, getOnaArticlePath, getOnaBreadcrumbSchema, onaLevels, onaSeriesPath } from '../../../utils/ona';
+
+export async function getStaticPaths() {
+  const articles = await getOnaArticles();
+
+  return articles.map((article, index) => ({
+    params: { slug: article.id },
+    props: {
+      article,
+      previous: articles[index - 1],
+      next: articles[index + 1],
+    },
+  }));
+}
+
+type Article = CollectionEntry<'ona'>;
+
+interface Props {
+  article: Article;
+  previous?: Article;
+  next?: Article;
+}
+
+const { article, previous, next } = Astro.props;
+const { title, description, level, published, image } = article.data;
+const { Content } = await render(article);
+const canonicalUrl = getOnaArticlePath(article.id);
+const levelLabel = onaLevels.find((item) => item.id === level)?.label;
+const site = Astro.site ?? Astro.url;
+const publishedIso = published.toISOString().slice(0, 10);
+const publishedLabel = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeZone: 'UTC' }).format(published);
+const author = 'Duy Dang-Pham';
+const authorPath = '/gioi-thieu/';
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': new URL(`${canonicalUrl}#article`, site).href,
+  headline: title,
+  description,
+  inLanguage: 'vi',
+  datePublished: publishedIso,
+  image: new URL(image, site).href,
+  author: {
+    '@type': 'Person',
+    '@id': new URL('/#person', site).href,
+    name: author,
+    url: new URL(authorPath, site).href,
+  },
+  articleSection: levelLabel,
+  mainEntityOfPage: new URL(canonicalUrl, site).href,
+  isPartOf: { '@id': new URL(onaSeriesPath, site).href },
+};
+const jsonLd = [articleSchema, getOnaBreadcrumbSchema(site, { title, path: canonicalUrl })];
+---
+
+<BaseLayout title={title} description={description} lang="vi" canonicalUrl={canonicalUrl} jsonLd={jsonLd} ogType="article" ogImage={image}>
+  <div class="container ona-series ona-series-reading">
+    <a class="ona-series-back" href={onaSeriesPath}>Tất cả bài trong series ONA</a>
+
+    <article class="ona-series-panel ona-series-article">
+      <header>
+        <a class="ona-series-label" href={`${onaSeriesPath}#${level}`}>{levelLabel}</a>
+        <h1>{title}</h1>
+        <p class="ona-series-byline"><a href={authorPath}>{author}</a> · <time datetime={publishedIso}>{publishedLabel}</time></p>
+      </header>
+      <div class="ona-series-prose">
+        <Content />
+      </div>
+    </article>
+
+    <nav class="ona-series-pagination" aria-label="Đọc tiếp trong series ONA">
+      {previous && (
+        <div class="ona-series-panel">
+          <p class="ona-series-label">Bài trước</p>
+          <a href={getOnaArticlePath(previous.id)}>{previous.data.title}</a>
+        </div>
+      )}
+      {next && (
+        <div class="ona-series-panel">
+          <p class="ona-series-label">Bài tiếp theo</p>
+          <a href={getOnaArticlePath(next.id)}>{next.data.title}</a>
+        </div>
+      )}
+    </nav>
+  </div>
+</BaseLayout>

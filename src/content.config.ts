@@ -34,7 +34,20 @@ const posts = defineCollection({
   }),
 });
 
+const ona = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/ona' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    level: z.enum(['network', 'subgroup', 'node']),
+    order: z.number().int().positive(),
+    published: z.date(),
+    image: z.string().startsWith('/images/ona-series/'),
+  }),
+});
+
 export const collections = {
   publications,
   posts,
+  ona,
 };

@@ -1,0 +1,180 @@
+.ona-series {
+  display: grid;
+  gap: 1rem;
+}
+
+.ona-series-panel {
+  min-width: 0;
+  padding: clamp(1.2rem, 3.5vw, 2.8rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 0.82);
+  box-shadow: var(--shadow-soft);
+}
+
+.ona-series-hero {
+  background:
+    radial-gradient(ellipse at top right, rgb(185 137 68 / 0.17), transparent 55%),
+    rgb(255 255 255 / 0.9);
+}
+
+.ona-series h1 {
+  max-width: 24ch;
+  margin: 0 0 1rem;
+  font-size: clamp(2.15rem, 5.5vw, 4.3rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.ona-series p,
+.ona-series-prose li {
+  max-width: 72ch;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+.ona-series a {
+  color: var(--color-primary-dark);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ona-series-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.ona-series-links a {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.75);
+}
+
+.ona-series-group {
+  display: grid;
+  gap: 1rem;
+  scroll-margin-top: 7rem;
+}
+
+.ona-series .ona-series-label {
+  margin: 0 0 0.45rem;
+  color: var(--color-primary-dark);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.ona-series-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ona-series-list li {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.ona-series-list p,
+.ona-series-note {
+  margin: 0.35rem 0 0;
+}
+
+.ona-series-reading {
+  max-width: 58rem;
+}
+
+.ona-series-back {
+  justify-self: start;
+}
+
+.ona-series-article header h1 {
+  margin-top: 0.55rem;
+}
+
+.ona-series-byline {
+  font-size: 0.9rem;
+}
+
+.ona-series-prose h2 {
+  margin: 2rem 0 0.6rem;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.ona-series-prose p {
+  margin-bottom: 0.9rem;
+}
+
+.ona-series-figure {
+  width: min(100%, 28rem);
+  margin: 1.5rem auto;
+}
+
+.ona-series-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: white;
+}
+
+.ona-series-figure-pair {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.ona-series-figure-pair .ona-series-figure {
+  margin-block: 0;
+}
+
+@media (min-width: 42rem) {
+  .ona-series-figure-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ona-series-prose table {
+  width: 100%;
+  margin-block: 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.ona-series-prose :is(th, td) {
+  padding: clamp(0.3rem, 1.3vw, 0.75rem);
+  border: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ona-series-prose th {
+  background: rgb(185 137 68 / 0.1);
+}
+
+.ona-series-pagination {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ona-series-pagination .ona-series-panel {
+  padding: 1rem 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .ona-series-group {
+    grid-template-columns: minmax(13rem, 1fr) minmax(0, 1.8fr);
+    gap: 2rem;
+  }
+
+  .ona-series-pagination {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 
 import { getPublishedPosts, getPostUrl } from '../utils/posts';
+import { getOnaArticles, getOnaArticlePath, onaSeriesPath } from '../utils/ona';
 
 const SITE_URL = 'https://drduydangpham.com';
 
@@ -22,6 +23,7 @@ const staticRoutes = [
   '/khai-niem/phan-tich-mang-luoi-to-chuc/',
   '/khai-niem/nguoi-tien-phong-ai/',
   '/khai-niem/do-trung-tam-trung-gian/',
+  onaSeriesPath,
 ];
 
 function escapeXml(value: string): string {
@@ -38,7 +40,7 @@ function toAbsoluteUrl(path: string): string {
 }
 
 export const GET: APIRoute = async () => {
-  const posts = await getPublishedPosts();
+  const [posts, onaArticles] = await Promise.all([getPublishedPosts(), getOnaArticles()]);
 
   const staticEntries = staticRoutes.map((path) => {
     return {
@@ -55,7 +57,11 @@ export const GET: APIRoute = async () => {
     };
   });
 
-  const allEntries = [...staticEntries, ...postEntries];
+  const onaEntries = onaArticles.map((article) => ({
+    loc: toAbsoluteUrl(getOnaArticlePath(article.id)),
+    lastmod: article.data.published.toISOString().slice(0, 10),
+  }));
+  const allEntries = [...staticEntries, ...postEntries, ...onaEntries];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

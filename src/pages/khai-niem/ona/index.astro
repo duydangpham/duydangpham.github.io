@@ -1,0 +1,68 @@
+---
+import '../../../styles/ona-series.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getOnaArticles, getOnaArticlePath, getOnaBreadcrumbSchema, onaLevels, onaSeriesPath, onaSeriesTitle } from '../../../utils/ona';
+
+const title = onaSeriesTitle;
+const description = 'Tra cứu density, centralization, dyad, triad, clique và centrality qua ví dụ quản trị thay đổi khi triển khai một hệ thống ticket.';
+const articles = await getOnaArticles();
+const site = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(onaSeriesPath, site).href;
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': canonicalUrl,
+  name: title,
+  description,
+  inLanguage: 'vi',
+  url: canonicalUrl,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: articles.map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: article.data.title,
+      url: new URL(getOnaArticlePath(article.id), site).href,
+    })),
+  },
+};
+const jsonLd = [collectionSchema, getOnaBreadcrumbSchema(site)];
+---
+
+<BaseLayout title={title} description={description} lang="vi" canonicalUrl={onaSeriesPath} jsonLd={jsonLd}>
+  <div class="container ona-series">
+    <header class="ona-series-panel ona-series-hero">
+      <h1>{title}</h1>
+      <p>Trong một doanh nghiệp chuyển từ email sang hệ thống ticket, vì sao việc trong mỗi phòng chạy trơn tru nhưng bàn giao giữa hai phòng vẫn chậm? Sáu bài dùng tình huống giả lập này để giải thích cách đọc mạng lưới và chọn cách can thiệp.</p>
+      <nav class="ona-series-links" aria-label="Các cấp độ phân tích">
+        {onaLevels.map((level) => <a href={`#${level.id}`}>{level.label}</a>)}
+      </nav>
+    </header>
+
+    {onaLevels.map((level) => (
+      <section class="ona-series-panel ona-series-group" id={level.id} aria-labelledby={`heading-${level.id}`}>
+        <header>
+          <p class="ona-series-label">{level.english}</p>
+          <h2 id={`heading-${level.id}`}>{level.label}</h2>
+          <p>{level.question}</p>
+        </header>
+        <ul class="ona-series-list">
+          {articles.filter((article) => article.data.level === level.id).map((article) => (
+            <li>
+              <a href={getOnaArticlePath(article.id)}>{article.data.title}</a>
+              <p>{article.data.description}</p>
+            </li>
+          ))}
+          {level.id === 'node' && (
+            <li>
+              <a href="/khai-niem/do-trung-tam-trung-gian/">Đọc thêm về Betweenness Centrality</a>
+              <p>Bài chuyên sâu bằng tiếng Anh về vị trí cầu nối trong mạng lưới.</p>
+            </li>
+          )}
+        </ul>
+      </section>
+    ))}
+
+    <p class="ona-series-note">Bạn có thể thử đọc ba lớp quan hệ tư vấn, niềm tin và cộng tác trong <a href="/khai-niem/phan-tich-mang-luoi-to-chuc/">demo ONA tương tác</a>.</p>
+  </div>
+</BaseLayout>
