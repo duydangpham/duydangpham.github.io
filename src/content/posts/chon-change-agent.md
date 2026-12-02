@@ -7,6 +7,8 @@ lang: "vi"
 changeManagementOrder: 2
 date: 2026-12-02
 tags: ["ONA","quản trị thay đổi","change agent","champion"]
+cardTags: ["change agent", "champion"]
+excerpt: "Danh sách do các trưởng phòng đề cử thường phản ánh người mà quản lý tin, chưa chắc là người đồng nghiệp tìm đến. Nghiên cứu ở các ngôi làng Ấn Độ cho thấy chọn đúng người gieo thông tin tạo khác biệt lớn đến đâu."
 ogImage: "/images/quan-tri-thay-doi/chon-change-agent.webp"
 imageAlt: "So sánh nhóm change agent tập trung trong một cụm với nhóm được chọn rải đều qua các cụm"
 ---

@@ -33,9 +33,10 @@ const readingTime = estimateReadingTimeMinutes(post.body);
 const isSeriesPost = post.data.changeManagementOrder !== undefined;
 const seriesPosts = isSeriesPost ? getChangeManagementPosts(await getPublishedPosts()) : [];
 const faq = isSeriesPost ? getPostFaq(post.body) : [];
+const metaDescription = post.data.excerpt ?? post.data.description;
 const article = createBlogPostSchema({
   title: post.data.title,
-  description: post.data.description,
+  description: metaDescription,
   url: `https://drduydangpham.com${canonicalUrl}`,
   lang: post.data.lang,
   type: isSeriesPost ? 'Article' : 'BlogPosting',
@@ -51,6 +52,7 @@ const article = createBlogPostSchema({
 <PostLayout
   title={post.data.title}
   description={post.data.description}
+  metaDescription={metaDescription}
   lang={post.data.lang}
   seoTitle={post.data.seoTitle}
   imageAlt={post.data.imageAlt}
@@ -85,7 +87,7 @@ const article = createBlogPostSchema({
       <section aria-label="Tác giả">
         <h2>Tác giả</h2>
         <p><a href="/gioi-thieu/">Dr. Duy Đặng Phạm</a> nghiên cứu và tư vấn về hệ thống thông tin quản lý, phân tích mạng lưới tổ chức và chuyển đổi số.</p>
-        <p><a href="https://scholar.google.com.vn/citations?user=lkYFFvAAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0002-7798-6635">ORCID</a></p>
+        <p><a href="https://scholar.google.com.vn/citations?user=lkYFFvAAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0002-7798-6635">ORCID</a> · <a href="https://www.linkedin.com/in/duydangpham/">LinkedIn</a></p>
       </section>
     </Fragment>
   )}

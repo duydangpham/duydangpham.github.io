@@ -4,8 +4,9 @@ export type PostEntry = CollectionEntry<'posts'>;
 const insightsIndexUrl = '/goc-nhin/';
 export const changeManagementPath = '/goc-nhin/chuyen-muc/quan-tri-thay-doi/';
 export const changeManagementTitle = 'Quản trị thay đổi';
+export const changeManagementStartLabel = 'Bài tổng quan · Bắt đầu từ đây';
 export const changeManagementDescription =
-  'Thay đổi trong tổ chức lan qua các mối quan hệ, không chỉ qua chỉ thị. Chuỗi bài về cách dùng phân tích mạng lưới tổ chức (ONA) để dẫn dắt và đo lường thay đổi.';
+  'Thay đổi trong tổ chức lan qua các mối quan hệ, không chỉ qua chỉ thị. Bảy bài đi từ chẩn đoán mạng lưới, chọn người dẫn dắt, xử lý kháng cự, đến đo xem thay đổi đã thấm hay chưa.';
 
 export function isPublishedPost(post: PostEntry): boolean {
   return !post.data.draft;

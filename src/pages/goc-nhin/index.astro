@@ -1,20 +1,25 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { changeManagementPath, changeManagementTitle, getChangeManagementPosts, getPostUrl, getPublishedPosts } from '../../utils/posts';
+import ChangeManagementCta from '../../components/ChangeManagementCta.astro';
+import {
+  changeManagementPath,
+  changeManagementStartLabel,
+  changeManagementTitle,
+  getChangeManagementPosts,
+  getPostUrl,
+  getPublishedPosts,
+} from '../../utils/posts';
 
 const title = 'Góc nhìn';
 const description =
-  'Góc nhìn của Dr. Duy Đặng Phạm về quản trị thay đổi, chuyển đổi số và phân tích mạng lưới tổ chức, dựa trên nghiên cứu và thực tế tư vấn.';
+  'Quản trị thay đổi, chuyển đổi số và phân tích mạng lưới tổ chức (ONA): ai thật sự có ảnh hưởng, thay đổi lan qua đâu và đo thế nào bằng số liệu.';
 const canonicalUrl = '/goc-nhin/';
 
 const listedPosts = (await getPublishedPosts()).filter((post) => post.data.listed);
-const pillar = getChangeManagementPosts(listedPosts)[0];
+const series = getChangeManagementPosts(listedPosts);
+const pillar = series[0];
 const posts = pillar ? [pillar, ...listedPosts.filter((post) => post.id !== pillar.id)] : listedPosts;
-const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 const hasContent = posts.length > 0;
-const featuredTopics = allTags.length > 0
-  ? allTags.slice(0, 5)
-  : ['ONA', 'AI champion', 'An ninh thông tin', 'Chuyển đổi số'];
 ---
 
 <BaseLayout
@@ -27,39 +32,43 @@ const featuredTopics = allTags.length > 0
     <header class="insights-hero">
       <div class="insights-hero__copy">
         <p class="insights-eyebrow">Góc nhìn</p>
-        <h1>Góc nhìn về công nghệ và tổ chức</h1>
-        <p class="insights-hero__lead">{description}</p>
-        <div class="insights-actions">
-          {pillar && <a class="btn btn--primary" href={changeManagementPath}>{changeManagementTitle}</a>}
-          <a class="btn btn--secondary" href="/nghien-cuu">Hướng nghiên cứu</a>
-        </div>
+        <h1>Nhìn thấy tổ chức thật sự vận hành thế nào</h1>
+        <p class="insights-hero__lead">Ai được đồng nghiệp tìm đến, thay đổi lan qua đâu, vì sao hệ thống mới triển khai xong vẫn không ai dùng. Mỗi bài trả lời một câu hỏi như vậy bằng nghiên cứu và số liệu.</p>
+        {pillar && (
+          <div class="insights-actions">
+            <a class="btn btn--primary" href={changeManagementPath}>{changeManagementTitle}</a>
+            <a class="btn btn--secondary" href={getPostUrl(pillar)}>Bắt đầu từ bài tổng quan</a>
+          </div>
+        )}
       </div>
 
-      <aside class="insights-card" aria-label="Tóm tắt Góc nhìn">
-        <span>Bài viết hiện có</span>
-        <strong>{posts.length.toString().padStart(2, '0')}</strong>
-        <p>
-          Bài viết dựa trên nghiên cứu và kinh nghiệm tư vấn.
-        </p>
-      </aside>
+      {pillar && (
+        <aside class="insights-card" aria-label="Tóm tắt chuỗi bài">
+          <span>Chuỗi bài</span>
+          <strong>{series.length}<small> bài</small></strong>
+          <p>Đọc theo thứ tự, từ chẩn đoán mạng lưới đến đo lường thay đổi.</p>
+        </aside>
+      )}
     </header>
 
-    <section class="insights-section insights-section--topics">
-      <div>
-        <p class="insights-eyebrow">Chủ đề</p>
-        <h2>Các chủ đề chính</h2>
-      </div>
-      <div class="topic-strip" aria-label="Chủ đề Góc nhìn">
-        {featuredTopics.map((tag) => <span>{tag}</span>)}
-      </div>
-    </section>
+    {pillar && (
+      <section class="insights-section insights-section--topics">
+        <div>
+          <p class="insights-eyebrow">Chủ đề</p>
+          <h2>Đọc theo chủ đề</h2>
+        </div>
+        <div class="topic-strip">
+          <a href={changeManagementPath}>{changeManagementTitle}</a>
+        </div>
+      </section>
+    )}
 
     {hasContent ? (
       <section class="insights-section">
         <div class="section-header section-header--inline">
           <div>
-            <p class="insights-eyebrow">Bài viết mới</p>
-            <h2>Ghi chú và phân tích</h2>
+            {pillar && <p class="insights-eyebrow">Chuỗi bài</p>}
+            <h2>{pillar ? 'Quản trị thay đổi bằng dữ liệu mạng lưới' : 'Bài viết mới'}</h2>
           </div>
         </div>
 
@@ -71,7 +80,7 @@ const featuredTopics = allTags.length > 0
                   <img class="post-card__cover" src={post.data.ogImage} alt={post.data.imageAlt} width="1200" height="675" loading="lazy" />
                 )}
                 <div class="post-card__meta">
-                  {post.id === pillar?.id && <span>Bắt đầu từ đây</span>}
+                  {post.id === pillar?.id && <span>{changeManagementStartLabel}</span>}
                   <time datetime={post.data.date.toISOString()}>
                     {post.data.date.toLocaleDateString('vi-VN', {
                       year: 'numeric',
@@ -83,12 +92,10 @@ const featuredTopics = allTags.length > 0
                 <h3>
                   <a href={getPostUrl(post)}>{post.data.title}</a>
                 </h3>
-                {post.data.description && (
-                  <p>{post.data.description}</p>
-                )}
-                {post.data.tags.length > 0 && (
+                <p>{post.data.excerpt ?? post.data.description}</p>
+                {(post.data.cardTags ?? post.data.tags).length > 0 && (
                   <div class="post-card__tags">
-                    {post.data.tags.map((tag) => <span>{tag}</span>)}
+                    {(post.data.cardTags ?? post.data.tags).map((tag) => <span>{tag}</span>)}
                   </div>
                 )}
                 <a class="post-card__readmore" href={getPostUrl(post)}>
@@ -114,6 +121,7 @@ const featuredTopics = allTags.length > 0
         </div>
       </section>
     )}
+    <ChangeManagementCta />
   </div>
 </BaseLayout>
 
@@ -243,6 +251,11 @@ const featuredTopics = allTags.length > 0
   letter-spacing: -0.08em;
 }
 
+.insights-card strong small {
+  font-size: 0.42em;
+  letter-spacing: -0.035em;
+}
+
 .insights-card p {
   max-width: 30rem;
   margin: 0;
@@ -273,7 +286,7 @@ const featuredTopics = allTags.length > 0
   gap: 0.65rem;
 }
 
-.topic-strip span,
+.topic-strip a,
 .post-card__tags span {
   display: inline-flex;
   align-items: center;

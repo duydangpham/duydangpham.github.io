@@ -7,6 +7,7 @@ lang: "vi"
 changeManagementOrder: 7
 date: 2026-12-02
 tags: ["ONA","quản trị thay đổi","đo lường thay đổi"]
+cardTags: ["đo lường thay đổi"]
 ogImage: "/images/quan-tri-thay-doi/do-luong-thay-doi-truoc-sau.webp"
 imageAlt: "Cùng một nhóm người ở hai thời điểm, với các kết nối sau can thiệp phân bố đều hơn"
 ---

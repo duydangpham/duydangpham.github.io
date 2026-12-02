@@ -10,6 +10,7 @@ interface HeadingLike {
 interface Props {
   title: string;
   description: string;
+  metaDescription?: string;
   lang?: 'en' | 'vi';
   canonicalUrl: string;
   publishedAt: Date;
@@ -29,6 +30,7 @@ interface Props {
 const {
   title,
   description,
+  metaDescription,
   lang = 'en',
   canonicalUrl,
   publishedAt,
@@ -86,7 +88,7 @@ const tocHeadings = headings.filter((heading) => {
 <BaseLayout
   title={title}
   seoTitle={seoTitle}
-  description={description}
+  description={metaDescription ?? description}
   lang={lang}
   canonicalUrl={canonicalUrl}
   jsonLd={jsonLd}
