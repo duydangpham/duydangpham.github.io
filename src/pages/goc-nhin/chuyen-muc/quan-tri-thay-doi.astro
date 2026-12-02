@@ -27,9 +27,6 @@ const posts = getChangeManagementPosts(await getPublishedPosts());
               {index === 0 && <p class="start-label">{changeManagementStartLabel}</p>}
               <h2><a href={getPostUrl(post)}>{post.data.title}</a></h2>
               <p>{post.data.excerpt ?? post.data.description}</p>
-              <ul class="article-card__tags" aria-label="Chủ đề bài viết">
-                {(post.data.cardTags ?? post.data.tags).map((tag) => <li>{tag}</li>)}
-              </ul>
             </div>
           </article>
         </li>
@@ -67,20 +64,4 @@ const posts = getChangeManagementPosts(await getPublishedPosts());
   .article-card h2 { font-size: 1.4rem; margin-bottom: .5rem; }
   .article-card p:last-child { margin-bottom: 0; }
   .start-label { color: var(--color-primary); font-weight: 700; }
-  .article-card__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
-    margin: .75rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .article-card__tags li {
-    padding: .3rem .65rem;
-    border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-pill);
-    color: var(--color-primary-dark);
-    font-size: .82rem;
-    font-weight: 650;
-  }
 </style>

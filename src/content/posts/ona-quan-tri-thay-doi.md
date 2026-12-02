@@ -7,7 +7,6 @@ lang: "vi"
 changeManagementOrder: 1
 date: 2026-12-02
 tags: ["ONA","quản trị thay đổi","change agent","lan tỏa thay đổi"]
-cardTags: ["lan tỏa thay đổi"]
 excerpt: "Bản đồ tổng quan cho lãnh đạo: năm câu hỏi ONA trả lời trong một chương trình thay đổi, từ ai nên dẫn dắt, nên bắt đầu từ nhóm nào, đến khi nào có thể nói thay đổi đã thấm."
 ogImage: "/images/quan-tri-thay-doi/ona-quan-tri-thay-doi.webp"
 imageAlt: "Bốn sơ đồ mạng lưới minh họa các giai đoạn chẩn đoán, thiết kế, triển khai và củng cố"

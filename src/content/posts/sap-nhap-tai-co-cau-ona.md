@@ -7,7 +7,6 @@ lang: "vi"
 changeManagementOrder: 6
 date: 2026-12-02
 tags: ["ONA","quản trị thay đổi","tái cơ cấu","sáp nhập"]
-cardTags: ["sáp nhập", "tái cơ cấu"]
 excerpt: "Một sơ đồ tổ chức mới có thể cắt đứt đúng những kết nối giúp công việc chạy, và thường không ai nhận ra cho đến khi việc bắt đầu tắc. Những gì cần đo trước, trong và sau sáp nhập để giữ người cầu nối."
 ogImage: "/images/quan-tri-thay-doi/sap-nhap-tai-co-cau-ona.webp"
 imageAlt: "So sánh mạng lưới trước và sau sáp nhập, khi một người cầu nối rời đi"

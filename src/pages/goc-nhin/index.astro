@@ -93,11 +93,6 @@ const hasContent = posts.length > 0;
                   <a href={getPostUrl(post)}>{post.data.title}</a>
                 </h3>
                 <p>{post.data.excerpt ?? post.data.description}</p>
-                {(post.data.cardTags ?? post.data.tags).length > 0 && (
-                  <div class="post-card__tags">
-                    {(post.data.cardTags ?? post.data.tags).map((tag) => <span>{tag}</span>)}
-                  </div>
-                )}
                 <a class="post-card__readmore" href={getPostUrl(post)}>
                   Đọc tiếp
                 </a>
@@ -130,6 +125,7 @@ const hasContent = posts.length > 0;
   display: block;
   width: 100%;
   height: auto;
+  margin-bottom: clamp(0.875rem, 2vw, 1.25rem);
   border-radius: var(--radius-sm);
 }
 
@@ -286,8 +282,7 @@ const hasContent = posts.length > 0;
   gap: 0.65rem;
 }
 
-.topic-strip a,
-.post-card__tags span {
+.topic-strip a {
   display: inline-flex;
   align-items: center;
   min-height: 2.25rem;
@@ -393,16 +388,9 @@ const hasContent = posts.length > 0;
   line-height: 1.68;
 }
 
-.post-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: auto;
-}
-
 .post-card__readmore {
   width: fit-content;
-  margin-top: 1rem;
+  margin-top: auto;
   color: var(--color-primary-dark);
   font-weight: 850;
   text-decoration: underline;

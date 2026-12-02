@@ -7,7 +7,6 @@ lang: "vi"
 changeManagementOrder: 4
 date: 2026-12-02
 tags: ["ONA","quản trị thay đổi","kháng cự thay đổi"]
-cardTags: ["kháng cự thay đổi"]
 excerpt: "Thái độ với thay đổi không hình thành một mình: người ta nhìn những đồng nghiệp gần mình nhất. Đặt dữ liệu mạng lưới cạnh khảo sát thái độ giúp nhận ra cụm hoài nghi trước khi nó lan rộng."
 ogImage: "/images/quan-tri-thay-doi/khang-cu-thay-doi-mang-luoi.webp"
 imageAlt: "Mạng lưới thể hiện các nhóm ủng hộ, hoài nghi và chưa rõ thái độ với thay đổi"

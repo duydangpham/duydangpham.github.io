@@ -7,7 +7,6 @@ lang: "vi"
 changeManagementOrder: 5
 date: 2026-12-02
 tags: ["ONA","quản trị thay đổi","ADKAR","Kotter"]
-cardTags: ["ADKAR", "Kotter"]
 excerpt: "ADKAR và Kotter cho biết cần làm gì. ONA cho biết nên làm với ai. Bài này chỉ ra dữ liệu mạng lưới giúp được gì ở từng bước của hai mô hình quen thuộc này."
 ogImage: "/images/quan-tri-thay-doi/ona-adkar-kotter.webp"
 imageAlt: "Sơ đồ mạng lưới nối tám bước Kotter với năm bước ADKAR"

@@ -29,7 +29,6 @@ const posts = defineCollection({
     description: z.string(),
     excerpt: z.string().optional(),
     tags: z.array(z.string()),
-    cardTags: z.array(z.string()).optional(),
     routeSlug: z.string().optional(),
     draft: z.boolean().default(false),
     ogImage: z.string().optional(),

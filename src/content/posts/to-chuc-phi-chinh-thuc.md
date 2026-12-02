@@ -7,7 +7,6 @@ lang: "vi"
 changeManagementOrder: 3
 date: 2026-12-02
 tags: ["ONA","quản trị thay đổi","tổ chức phi chính thức"]
-cardTags: ["tổ chức phi chính thức"]
 excerpt: "Sơ đồ tổ chức cho biết ai báo cáo cho ai, nhưng không cho biết ai hỏi ý kiến ai và tin ai. Năm dấu hiệu cho thấy hai lớp này đã lệch nhau trong tổ chức của bạn."
 ogImage: "/images/quan-tri-thay-doi/to-chuc-phi-chinh-thuc.webp"
 imageAlt: "Các quan hệ công việc cắt ngang các nhánh của sơ đồ tổ chức chính thức"
