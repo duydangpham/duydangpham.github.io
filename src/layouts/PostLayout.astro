@@ -146,7 +146,7 @@ const tocHeadings = headings.filter((heading) => {
           </div>
 
           {tocHeadings.length > 1 && (
-            <aside class="insight-post-toc" aria-label={ui.toc}>
+            <aside class="insight-post-toc" aria-label={ui.toc} data-insight-toc>
               <div class="insight-post-toc__card">
                 <h2>{ui.toc}</h2>
                 <nav>
@@ -178,6 +178,49 @@ const tocHeadings = headings.filter((heading) => {
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const toc = document.querySelector('[data-insight-toc]');
+
+  if (toc) {
+    const entries = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
+      .flatMap((link) => {
+        const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        return heading ? [{ link, heading }] : [];
+      });
+    let active: HTMLAnchorElement | undefined;
+    let scheduled = false;
+
+    function updateCurrentSection() {
+      scheduled = false;
+      let current: HTMLAnchorElement | undefined;
+      const firstHeading = entries[0]?.heading;
+      if (!firstHeading) return;
+      const readingLine = parseFloat(getComputedStyle(firstHeading).scrollMarginTop) + 24;
+
+      for (const { heading, link } of entries) {
+        if (heading.getBoundingClientRect().top > readingLine) break;
+        current = link;
+      }
+
+      if (current === active) return;
+      active?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      active = current;
+    }
+
+    function scheduleUpdate() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(updateCurrentSection);
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    scheduleUpdate();
+  }
+</script>
 
 <style>
 .insight-post-page {
@@ -377,6 +420,7 @@ const tocHeadings = headings.filter((heading) => {
   margin-bottom: 0.65rem;
   line-height: 1.26;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .insight-post-body :global(h2) {
@@ -517,6 +561,8 @@ const tocHeadings = headings.filter((heading) => {
 }
 
 .insight-post-toc__card {
+  max-height: calc(100dvh - 8rem);
+  overflow-y: auto;
   padding: 1rem 1.05rem;
   border: 1px solid rgb(255 255 255 / 0.78);
   border-radius: var(--radius-md);
@@ -564,6 +610,12 @@ const tocHeadings = headings.filter((heading) => {
   color: var(--color-primary-dark);
 }
 
+.insight-post-toc__card a[aria-current="location"] {
+  background: rgb(116 43 57 / 0.12);
+  box-shadow: inset 3px 0 var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
 .insight-post-toc__card .is-nested a {
   padding-left: 1.15rem;
   font-size: 0.84rem;
@@ -608,6 +660,11 @@ const tocHeadings = headings.filter((heading) => {
   .insight-post-toc {
     position: static;
     order: -1;
+  }
+
+  .insight-post-toc__card {
+    max-height: none;
+    overflow-y: visible;
   }
 }
 

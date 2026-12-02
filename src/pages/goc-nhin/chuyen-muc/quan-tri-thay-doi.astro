@@ -1,13 +1,12 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ChangeManagementCta from '../../../components/ChangeManagementCta.astro';
+import InsightPostCards from '../../../components/InsightPostCards.astro';
 import {
   changeManagementDescription,
   changeManagementPath,
-  changeManagementStartLabel,
   changeManagementTitle,
   getChangeManagementPosts,
-  getPostUrl,
   getPublishedPosts,
 } from '../../../utils/posts';
 
@@ -18,20 +17,9 @@ const posts = getChangeManagementPosts(await getPublishedPosts());
   <section class="container change-management">
     <h1>{changeManagementTitle}</h1>
     <p class="lead">{changeManagementDescription}</p>
-    <ol class="article-grid">
-      {posts.map((post, index) => (
-        <li class:list={['article-card', { 'article-card--pillar': index === 0 }]}>
-          <article>
-            <img src={post.data.ogImage} alt={post.data.imageAlt} width="1200" height="675" loading={index === 0 ? 'eager' : 'lazy'} />
-            <div>
-              {index === 0 && <p class="start-label">{changeManagementStartLabel}</p>}
-              <h2><a href={getPostUrl(post)}>{post.data.title}</a></h2>
-              <p>{post.data.excerpt ?? post.data.description}</p>
-            </div>
-          </article>
-        </li>
-      ))}
-    </ol>
+    <div class="change-management__posts">
+      <InsightPostCards posts={posts} featuredId={posts[0]?.id} headingLevel={2} />
+    </div>
     <ChangeManagementCta />
   </section>
 </BaseLayout>
@@ -39,29 +27,6 @@ const posts = getChangeManagementPosts(await getPublishedPosts());
 <style>
   .change-management { padding-block: 1.5rem 3rem; }
   .lead { max-width: 66ch; }
-  .article-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    gap: 1.25rem;
-    padding: 0;
-    margin-top: 2rem;
-    list-style: none;
-  }
-  .article-card {
-    overflow: hidden;
-    border: 1px solid rgb(116 43 57 / .15);
-    border-radius: var(--radius-md);
-    background: var(--color-surface, #fff);
-  }
-  .article-card--pillar { grid-column: 1 / -1; }
-  .article-card--pillar article {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    align-items: center;
-  }
-  .article-card img { display: block; width: 100%; height: auto; }
-  .article-card article div { padding: clamp(1rem, 3vw, 1.75rem); }
-  .article-card h2 { font-size: 1.4rem; margin-bottom: .5rem; }
-  .article-card p:last-child { margin-bottom: 0; }
-  .start-label { color: var(--color-primary); font-weight: 700; }
+  h1 { text-wrap: balance; }
+  .change-management__posts { margin-block: 2rem; }
 </style>

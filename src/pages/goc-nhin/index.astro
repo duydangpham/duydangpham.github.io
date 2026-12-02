@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ChangeManagementCta from '../../components/ChangeManagementCta.astro';
+import InsightPostCards from '../../components/InsightPostCards.astro';
 import {
   changeManagementPath,
-  changeManagementStartLabel,
   changeManagementTitle,
   getChangeManagementPosts,
   getPostUrl,
@@ -72,34 +72,7 @@ const hasContent = posts.length > 0;
           </div>
         </div>
 
-        <ol class={`post-grid ${posts.length === 1 ? 'post-grid--single' : ''}`}>
-          {posts.map((post) => (
-            <li class="post-card">
-              <article>
-                {post.data.ogImage && post.data.imageAlt && (
-                  <img class="post-card__cover" src={post.data.ogImage} alt={post.data.imageAlt} width="1200" height="675" loading="lazy" />
-                )}
-                <div class="post-card__meta">
-                  {post.id === pillar?.id && <span>{changeManagementStartLabel}</span>}
-                  <time datetime={post.data.date.toISOString()}>
-                    {post.data.date.toLocaleDateString('vi-VN', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
-                  </time>
-                </div>
-                <h3>
-                  <a href={getPostUrl(post)}>{post.data.title}</a>
-                </h3>
-                <p>{post.data.excerpt ?? post.data.description}</p>
-                <a class="post-card__readmore" href={getPostUrl(post)}>
-                  Đọc tiếp
-                </a>
-              </article>
-            </li>
-          ))}
-        </ol>
+        <InsightPostCards posts={posts} featuredId={pillar?.id} headingLevel={3} />
       </section>
     ) : (
       <section class="insights-empty">
@@ -121,14 +94,6 @@ const hasContent = posts.length > 0;
 </BaseLayout>
 
 <style>
-.post-card__cover {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: clamp(0.875rem, 2vw, 1.25rem);
-  border-radius: var(--radius-sm);
-}
-
 .insights-page {
   display: grid;
   gap: clamp(0.85rem, 1.8vw, 1.35rem);
@@ -200,6 +165,7 @@ const hasContent = posts.length > 0;
 .insights-hero h1 {
   max-width: 15ch;
   font-size: clamp(3rem, 6vw, 5.4rem);
+  text-wrap: balance;
 }
 
 .insights-hero__lead {
@@ -268,7 +234,8 @@ const hasContent = posts.length > 0;
 
 .insights-section h2,
 .insights-empty h2 {
-  max-width: 17ch;
+  max-width: 22ch;
+  text-wrap: balance;
   font-size: clamp(2rem, 4vw, 3.35rem);
 }
 
@@ -314,88 +281,6 @@ const hasContent = posts.length > 0;
   line-height: 1.7;
 }
 
-.post-grid {
-  display: grid;
-  gap: 0.85rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.post-card {
-  min-width: 0;
-}
-
-.post-card article {
-  position: relative;
-  display: grid;
-  min-height: 18rem;
-  padding: clamp(1rem, 2vw, 1.3rem);
-  border: 1px solid rgb(20 24 33 / 0.1);
-  border-radius: 24px;
-  background: #fff;
-}
-
-.post-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 0.85rem;
-  align-items: center;
-  margin-bottom: 0.9rem;
-}
-
-.post-card__meta span,
-.post-card__meta time {
-  color: var(--color-primary);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.post-card__meta time {
-  color: var(--color-text-muted);
-}
-
-.post-card h3 {
-  max-width: 26ch;
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-}
-
-.post-grid--single .post-card h3 {
-  max-width: 34ch;
-}
-
-.post-card h3 a {
-  color: var(--color-text-primary);
-  text-decoration: none;
-}
-
-.post-card h3 a:hover {
-  color: var(--color-primary-dark);
-}
-
-.post-card p {
-  max-width: 60rem;
-  margin: 0 0 1rem;
-  color: var(--color-text-secondary);
-  line-height: 1.68;
-}
-
-.post-card__readmore {
-  width: fit-content;
-  margin-top: auto;
-  color: var(--color-primary-dark);
-  font-weight: 850;
-  text-decoration: underline;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.2em;
-}
-
 .insights-empty {
   justify-items: start;
   background:
@@ -418,16 +303,6 @@ const hasContent = posts.length > 0;
 
   .insights-section--topics {
     grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
-  }
-}
-
-@media (min-width: 900px) {
-  .post-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .post-grid--single {
-    grid-template-columns: 1fr;
   }
 }
 

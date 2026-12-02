@@ -1,0 +1,120 @@
+---
+import { changeManagementStartLabel, getPostRouteSlug, getPostUrl, type PostEntry } from '../utils/posts';
+
+interface Props {
+  posts: PostEntry[];
+  featuredId?: string;
+  headingLevel: 2 | 3;
+}
+
+const { posts, featuredId, headingLevel } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const dateFormat = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<ol class:list={['post-cards', { 'post-cards--single': posts.length === 1 }]}>
+  {posts.map((post) => {
+    const headingId = `card-${getPostRouteSlug(post)}`;
+    return (
+      <li>
+        <a class="post-card" href={getPostUrl(post)} aria-labelledby={headingId}>
+          {post.data.ogImage && post.data.imageAlt && (
+            <img src={post.data.ogImage} alt={post.data.imageAlt} width="1200" height="675" loading="lazy" decoding="async" />
+          )}
+          <div class="post-card__meta">
+            {post.id === featuredId && <span>{changeManagementStartLabel}</span>}
+            <time datetime={post.data.date.toISOString()}>{dateFormat.format(post.data.date)}</time>
+          </div>
+          <Heading id={headingId} class="post-card__title">{post.data.title}</Heading>
+          <p>{post.data.excerpt ?? post.data.description}</p>
+          <span class="post-card__readmore" aria-hidden="true">Đọc tiếp</span>
+        </a>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .post-cards {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: clamp(.85rem, 1.6vw, 1.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-cards li { min-width: 0; }
+
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1rem, 2vw, 1.3rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    text-decoration: none;
+  }
+
+  .post-card:hover,
+  .post-card:focus-visible {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .post-card:focus-visible {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: -3px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-bottom: clamp(.875rem, 2vw, 1.25rem);
+    border-radius: var(--radius-sm);
+  }
+
+  .post-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .3rem .85rem;
+    margin-bottom: .7rem;
+    color: var(--color-primary-dark);
+    font-size: .8rem;
+    font-weight: 700;
+  }
+
+  time { color: var(--color-text-secondary); }
+
+  .post-card__title {
+    margin: 0 0 .65rem;
+    color: var(--color-text-primary);
+    font-size: clamp(1.3rem, 1.1rem + .8vw, 1.85rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .post-card__readmore {
+    align-self: flex-start;
+    margin-top: auto;
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  @media (min-width: 850px) {
+    .post-cards:not(.post-cards--single) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
