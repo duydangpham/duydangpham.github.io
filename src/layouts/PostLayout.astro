@@ -103,7 +103,7 @@ const tocHeadings = headings.filter((heading) => {
       </a>
 
       <article class="insight-post">
-        <header class="insight-post-hero">
+        <header class="insight-post-hero" id="dau-bai" tabindex="-1">
           <div class="insight-post-hero__copy">
             <p class="insight-post-eyebrow">{category ? <a href={category.href}>{category.title}</a> : ui.eyebrow}</p>
             <h1>{title}</h1>
@@ -173,6 +173,7 @@ const tocHeadings = headings.filter((heading) => {
             <a class="btn btn--ghost" href="/lien-he/">{ui.contactLabel}</a>
           </div>
         </footer>}
+        <a class="btn btn--secondary insight-post-to-top" href="#dau-bai">Về đầu bài</a>
       </article>
     </div>
   </section>
@@ -221,11 +222,16 @@ const tocHeadings = headings.filter((heading) => {
 }
 
 .insight-post-hero {
+  scroll-margin-top: 6.5rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
   gap: clamp(1rem, 3vw, 2rem);
   align-items: end;
   padding: clamp(1.4rem, 3.8vw, 3rem);
+}
+
+.insight-post-to-top {
+  justify-self: end;
 }
 
 .insight-post-hero > * {
