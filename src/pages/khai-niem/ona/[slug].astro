@@ -1,6 +1,7 @@
 ---
 import '../../../styles/ona-series.css';
 import { render, type CollectionEntry } from 'astro:content';
+import ChangeManagementLinks from '../../../components/ChangeManagementLinks.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getOnaArticles, getOnaArticlePath, getOnaBreadcrumbSchema, onaLevels, onaSeriesPath } from '../../../utils/ona';
 
@@ -28,6 +29,14 @@ interface Props {
 const { article, previous, next } = Astro.props;
 const { title, description, level, published, image } = article.data;
 const { Content } = await render(article);
+const relatedOrders: Record<string, number[]> = {
+  'mat-do-mang-luoi': [7, 6],
+  'muc-do-tap-trung-mang-luoi': [6, 7],
+  'dyad-va-tinh-tuong-ho': [7],
+  'triad-va-khep-kin': [7],
+  'clique-va-community': [3, 4],
+  'do-trung-tam': [2, 4],
+};
 const canonicalUrl = getOnaArticlePath(article.id);
 const levelLabel = onaLevels.find((item) => item.id === level)?.label;
 const site = Astro.site ?? Astro.url;
@@ -70,6 +79,7 @@ const jsonLd = [articleSchema, getOnaBreadcrumbSchema(site, { title, path: canon
       <div class="ona-series-prose">
         <Content />
       </div>
+      <ChangeManagementLinks orders={relatedOrders[article.id] ?? []} />
     </article>
 
     <nav class="ona-series-pagination" aria-label="Đọc tiếp trong series ONA">

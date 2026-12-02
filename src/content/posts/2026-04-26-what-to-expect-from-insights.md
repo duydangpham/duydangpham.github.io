@@ -7,6 +7,8 @@ tags:
   - ONA
   - AI Strategy
 draft: false
+lang: en
+listed: false
 ---
 
 The `Insights` section is where longer-form writing will live on this site. It is designed as a place to explore ideas that sit at the intersection of organisational network analysis, AI strategy, information security, and digital transformation.

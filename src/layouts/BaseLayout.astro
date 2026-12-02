@@ -8,6 +8,7 @@ import en from '../i18n/en';
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description: string;
   lang?: 'en' | 'vi';
   canonicalUrl: string;
@@ -19,6 +20,7 @@ interface Props {
 
 const {
   title,
+  seoTitle,
   description,
   lang = 'en',
   canonicalUrl,
@@ -46,7 +48,7 @@ const currentPath = new URL(canonicalAbsolute).pathname;
 <html lang={lang}>
   <head>
     <Head
-      title={title}
+      title={seoTitle ?? title}
       description={description}
       canonicalUrl={canonicalAbsolute}
       lang={lang}

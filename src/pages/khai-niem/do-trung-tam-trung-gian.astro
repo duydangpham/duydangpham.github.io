@@ -1,4 +1,5 @@
 ---
+import ChangeManagementLinks from '../../components/ChangeManagementLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { createConceptPageSchema } from '../../data/schema-concept-page';
 
@@ -41,7 +42,7 @@ const jsonLd = createConceptPageSchema({
 
 const title = 'Betweenness Centrality';
 const description =
-  'Betweenness centrality is the key network metric for identifying bridges, brokers, and bottlenecks in organisational networks. Learn how it works and why it matters for ONA and AI Champion design.';
+  'Độ trung tâm trung gian (betweenness centrality) cho biết ai là cầu nối giữa các nhóm trong tổ chức, và vì sao họ vừa là đòn bẩy vừa là điểm nghẽn của thay đổi.';
 
 const bridgeRoles = [
   {
@@ -216,6 +217,7 @@ const faqs = jsonLd[1].mainEntity;
         </a>
       </div>
     </nav>
+    <ChangeManagementLinks orders={[6, 2]} />
   </div>
 </BaseLayout>
 

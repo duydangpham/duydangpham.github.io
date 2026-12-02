@@ -1,9 +1,14 @@
 ---
 import { render } from 'astro:content';
 import { createBlogPostSchema } from '../../data/schema-blog-post';
+import { createFaqSchema } from '../../data/schema-faq';
 import PostLayout from '../../layouts/PostLayout.astro';
 import {
+  changeManagementPath,
+  changeManagementTitle,
   estimateReadingTimeMinutes,
+  getChangeManagementPosts,
+  getPostFaq,
   getInsightsIndexUrl,
   getPublishedPosts,
   getPostRouteSlug,
@@ -25,11 +30,15 @@ const canonicalUrl = getPostUrl(post);
 const { Content, headings } = await render(post);
 const readingTime = estimateReadingTimeMinutes(post.body);
 
-const jsonLd = createBlogPostSchema({
+const isSeriesPost = post.data.changeManagementOrder !== undefined;
+const seriesPosts = isSeriesPost ? getChangeManagementPosts(await getPublishedPosts()) : [];
+const faq = isSeriesPost ? getPostFaq(post.body) : [];
+const article = createBlogPostSchema({
   title: post.data.title,
   description: post.data.description,
   url: `https://drduydangpham.com${canonicalUrl}`,
-  lang: 'en',
+  lang: post.data.lang,
+  type: isSeriesPost ? 'Article' : 'BlogPosting',
   datePublished: post.data.date.toISOString(),
   dateModified: post.data.updatedDate?.toISOString(),
   tags: post.data.tags,
@@ -42,7 +51,10 @@ const jsonLd = createBlogPostSchema({
 <PostLayout
   title={post.data.title}
   description={post.data.description}
-  lang="vi"
+  lang={post.data.lang}
+  seoTitle={post.data.seoTitle}
+  imageAlt={post.data.imageAlt}
+  category={isSeriesPost ? { title: changeManagementTitle, href: changeManagementPath } : undefined}
   canonicalUrl={canonicalUrl}
   publishedAt={post.data.date}
   updatedAt={post.data.updatedDate}
@@ -51,8 +63,30 @@ const jsonLd = createBlogPostSchema({
   backHref={getInsightsIndexUrl()}
   backLabel="Về Góc nhìn"
   headings={headings}
-  jsonLd={jsonLd}
+  jsonLd={faq.length > 0 ? [article, createFaqSchema(faq)] : article}
   ogImage={post.data.ogImage}
 >
   <Content />
+  {isSeriesPost && (
+    <Fragment slot="closing">
+      <p><a class="btn btn--primary" href="/tu-van/">Tìm hiểu cách NetIQ thực hiện ONA cho chương trình thay đổi của bạn</a></p>
+      <nav aria-label="Chuỗi bài Quản trị thay đổi">
+        <h2><a href={changeManagementPath}>Chuỗi bài Quản trị thay đổi</a></h2>
+        <ol>
+          {seriesPosts.map((entry) => (
+            <li>
+              {entry.id === post.id
+                ? <strong aria-current="page">{entry.data.title}</strong>
+                : <a href={getPostUrl(entry)}>{entry.data.title}</a>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <section aria-label="Tác giả">
+        <h2>Tác giả</h2>
+        <p><a href="/gioi-thieu/">Dr. Duy Đặng Phạm</a> nghiên cứu và tư vấn về hệ thống thông tin quản lý, phân tích mạng lưới tổ chức và chuyển đổi số.</p>
+        <p><a href="https://scholar.google.com.vn/citations?user=lkYFFvAAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0002-7798-6635">ORCID</a></p>
+      </section>
+    </Fragment>
+  )}
 </PostLayout>

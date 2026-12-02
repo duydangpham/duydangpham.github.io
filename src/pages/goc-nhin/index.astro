@@ -1,13 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPostUrl, getPublishedPosts } from '../../utils/posts';
+import { changeManagementPath, changeManagementTitle, getChangeManagementPosts, getPostUrl, getPublishedPosts } from '../../utils/posts';
 
 const title = 'Góc nhìn';
 const description =
-  'Các bài viết và góc nhìn của Tiến sĩ Duy Đặng về ONA, chiến lược AI, an ninh thông tin và chuyển đổi số.';
+  'Góc nhìn của Dr. Duy Đặng Phạm về quản trị thay đổi, chuyển đổi số và phân tích mạng lưới tổ chức, dựa trên nghiên cứu và thực tế tư vấn.';
 const canonicalUrl = '/goc-nhin/';
 
-const posts = await getPublishedPosts();
+const listedPosts = (await getPublishedPosts()).filter((post) => post.data.listed);
+const pillar = getChangeManagementPosts(listedPosts)[0];
+const posts = pillar ? [pillar, ...listedPosts.filter((post) => post.id !== pillar.id)] : listedPosts;
 const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 const hasContent = posts.length > 0;
 const featuredTopics = allTags.length > 0
@@ -26,9 +28,9 @@ const featuredTopics = allTags.length > 0
       <div class="insights-hero__copy">
         <p class="insights-eyebrow">Góc nhìn</p>
         <h1>Góc nhìn về công nghệ và tổ chức</h1>
-        <p class="insights-hero__lead">Ghi chú từ nghiên cứu và thực tiễn về mạng lưới tổ chức, ứng dụng AI, an ninh thông tin và chuyển đổi số tại Việt Nam và Đông Nam Á.</p>
+        <p class="insights-hero__lead">{description}</p>
         <div class="insights-actions">
-          <a class="btn btn--primary" href="/cong-bo-khoa-hoc">Xem công bố khoa học</a>
+          {pillar && <a class="btn btn--primary" href={changeManagementPath}>{changeManagementTitle}</a>}
           <a class="btn btn--secondary" href="/nghien-cuu">Hướng nghiên cứu</a>
         </div>
       </div>
@@ -62,11 +64,14 @@ const featuredTopics = allTags.length > 0
         </div>
 
         <ol class={`post-grid ${posts.length === 1 ? 'post-grid--single' : ''}`}>
-          {posts.map((post, index) => (
+          {posts.map((post) => (
             <li class="post-card">
               <article>
+                {post.data.ogImage && post.data.imageAlt && (
+                  <img class="post-card__cover" src={post.data.ogImage} alt={post.data.imageAlt} width="1200" height="675" loading="lazy" />
+                )}
                 <div class="post-card__meta">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {post.id === pillar?.id && <span>Bắt đầu từ đây</span>}
                   <time datetime={post.data.date.toISOString()}>
                     {post.data.date.toLocaleDateString('vi-VN', {
                       year: 'numeric',
@@ -113,6 +118,13 @@ const featuredTopics = allTags.length > 0
 </BaseLayout>
 
 <style>
+.post-card__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
 .insights-page {
   display: grid;
   gap: clamp(0.85rem, 1.8vw, 1.35rem);

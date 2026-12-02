@@ -7,6 +7,7 @@ export interface BlogPostSchemaInput {
   dateModified?: string;
   tags: string[];
   ogImage?: string;
+  type?: 'Article' | 'BlogPosting';
 }
 
 interface ReferenceSchema {
@@ -20,7 +21,7 @@ interface WebPageSchema {
 
 interface BlogPostingSchema {
   '@context': 'https://schema.org';
-  '@type': 'BlogPosting';
+  '@type': 'Article' | 'BlogPosting';
   headline: string;
   description: string;
   url: string;
@@ -39,7 +40,7 @@ export function createBlogPostSchema(
 ): BlogPostingSchema {
   return {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    '@type': input.type ?? 'BlogPosting',
     headline: input.title,
     description: input.description,
     url: input.url,

@@ -1,5 +1,6 @@
 ---
 import '../../../styles/ona-series.css';
+import ChangeManagementLinks from '../../../components/ChangeManagementLinks.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getOnaArticles, getOnaArticlePath, getOnaBreadcrumbSchema, onaLevels, onaSeriesPath, onaSeriesTitle } from '../../../utils/ona';
 
@@ -64,5 +65,7 @@ const jsonLd = [collectionSchema, getOnaBreadcrumbSchema(site)];
     ))}
 
     <p class="ona-series-note">Bạn có thể thử đọc ba lớp quan hệ tư vấn, niềm tin và cộng tác trong <a href="/khai-niem/phan-tich-mang-luoi-to-chuc/">demo ONA tương tác</a>.</p>
+    <ChangeManagementLinks orders={[1]} />
+
   </div>
 </BaseLayout>

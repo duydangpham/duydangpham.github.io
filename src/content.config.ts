@@ -31,6 +31,11 @@ const posts = defineCollection({
     routeSlug: z.string().optional(),
     draft: z.boolean().default(false),
     ogImage: z.string().optional(),
+    imageAlt: z.string().optional(),
+    seoTitle: z.string().optional(),
+    lang: z.enum(['en', 'vi']).default('vi'),
+    listed: z.boolean().default(true),
+    changeManagementOrder: z.number().int().positive().optional(),
   }),
 });
 

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-import { getPublishedPosts, getPostUrl } from '../utils/posts';
+import { changeManagementPath, getPublishedPosts, getPostUrl } from '../utils/posts';
 import { getOnaArticles, getOnaArticlePath, onaSeriesPath } from '../utils/ona';
 
 const SITE_URL = 'https://drduydangpham.com';
@@ -15,6 +15,7 @@ const staticRoutes = [
   '/nghien-cuu/',
   '/netiq/',
   '/goc-nhin/',
+  changeManagementPath,
   '/tai-nguyen/',
   '/truyen-thong/',
   '/cong-bo-khoa-hoc/',

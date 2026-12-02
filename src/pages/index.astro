@@ -1,9 +1,11 @@
 ---
 import { homeSchema } from '../data/schema-home';
+import { getPostUrl, getPublishedPosts } from '../utils/posts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { hasProfilePortrait, profilePortraitSrc } from '../utils/portrait';
 
 const title = 'Trang chủ';
+const latestPosts = (await getPublishedPosts()).filter((post) => post.data.listed).slice(0, 3);
 const description =
   'Website của Tiến sĩ Duy Đặng về đào tạo, tư vấn NetIQ, sự kiện Ambrosia và nghiên cứu ứng dụng.';
 const canonicalUrl = '/';
@@ -199,9 +201,29 @@ const ecosystemTiles = [
       </div>
     </div>
   </section>
+  {latestPosts.length > 0 && (
+    <section class="home-context">
+      <div class="container">
+        <div class="section-header">
+          <h2>Góc nhìn mới nhất</h2>
+        </div>
+        <div class="support-grid">
+          {latestPosts.map((post) => (
+            <a class="support-card" href={getPostUrl(post)}>
+              <strong>{post.data.title}</strong>
+              <p>{post.data.description}</p>
+            </a>
+          ))}
+        </div>
+        <p class="home-insights-link"><a href="/goc-nhin/">Tất cả bài viết Góc nhìn</a></p>
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
+.home-insights-link { margin-top: 1rem; }
+
 .home-hero {
   padding-block: 0.5rem 0.7rem;
 }

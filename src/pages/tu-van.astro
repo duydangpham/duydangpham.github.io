@@ -1,4 +1,5 @@
 ---
+import ChangeManagementLinks from '../components/ChangeManagementLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EmailLink from '../components/EmailLink.astro';
 import { netiqSchema } from '../data/schema-organization';
@@ -270,7 +271,7 @@ const championArchetypes = [
       <div class="case-study__viewport">
         <div class="case-study__panel active" data-case-panel data-label="Tổng quan">
           <header class="case-study__header">
-            <h2 id="case-study-title">Ứng dụng ONA để nâng cao nhận thức an ninh mạng</h2>
+            <h2 id="case-study-an-ninh-mang"><span id="case-study-title">Ứng dụng ONA để nâng cao nhận thức an ninh mạng</span></h2>
             <p class="case-study__lead">Một nhà thầu xây dựng và nội thất tại Việt Nam muốn nâng cao nhận thức an ninh mạng. Doanh nghiệp có hơn 300 nhân viên văn phòng, hơn 1.000 công nhân kỹ thuật, 2 văn phòng và 3 nhà máy. Bài toán là chọn người có thể lan tỏa kiến thức trong tổ chức.</p>
           </header>
         </div>
@@ -547,6 +548,8 @@ const championArchetypes = [
         <button class="btn btn--primary case-nav-btn" type="button" data-case-next>Tiếp theo →</button>
       </nav>
     </section>
+
+    <ChangeManagementLinks orders={[1, 2, 7]} title="Đọc thêm" />
 
     <section class="consulting-cta">
       <h2>Trao đổi về nhu cầu của doanh nghiệp bạn</h2>
@@ -890,6 +893,8 @@ const championArchetypes = [
     radial-gradient(circle at top right, rgb(185 137 68 / 0.18), transparent 28%),
     linear-gradient(135deg, rgb(116 43 57 / 0.08), rgb(255 255 255 / 0.8));
 }
+
+#case-study-an-ninh-mang { scroll-margin-top: 6rem; }
 
 .case-study:focus {
   outline: 2px solid var(--color-primary);

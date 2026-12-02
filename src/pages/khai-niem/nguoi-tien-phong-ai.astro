@@ -1,4 +1,5 @@
 ---
+import ChangeManagementLinks from '../../components/ChangeManagementLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { createConceptPageSchema } from '../../data/schema-concept-page';
 
@@ -239,6 +240,7 @@ const jsonLd = createConceptPageSchema({
         </a>
       </div>
     </nav>
+    <ChangeManagementLinks orders={[2, 7]} />
   </div>
 </BaseLayout>
 
