@@ -35,7 +35,7 @@ Sơ đồ tổ chức không cho thấy ba điều này. ONA thì có, và quan 
 | Câu hỏi quản trị | Chỉ số ONA thường dùng | Đọc thêm |
 | --- | --- | --- |
 | Ai nên dẫn dắt thay đổi? | Độ trung tâm trực tiếp hướng vào (in-degree centrality) trong mạng lưới tư vấn và ảnh hưởng; độ trung tâm gián tiếp (eigenvector centrality) | [Độ trung tâm](/khai-niem/ona/do-trung-tam/) |
-| Ai nối các nhóm với nhau? | Độ trung tâm trung gian (betweenness centrality) | [Độ trung tâm trung gian](/khai-niem/do-trung-tam-trung-gian/) |
+| Ai nối các nhóm với nhau? | Độ trung tâm trung gian (betweenness centrality) | [Độ trung tâm trung gian](/khai-niem/ona/do-trung-tam/) |
 | Nên bắt đầu từ nhóm nào? | Phát hiện cộng đồng (community detection), mật độ trong nhóm | [Clique và cộng đồng](/khai-niem/ona/clique-va-community/) |
 | Rủi ro nằm ở đâu? | Mức độ tập trung mạng lưới (centralization), các điểm cắt của mạng | [Mức độ tập trung](/khai-niem/ona/muc-do-tap-trung-mang-luoi/) |
 | Thay đổi đã thấm chưa? | So sánh mật độ mạng lưới (density) và tính tương hỗ (reciprocity) trước và sau | [Mật độ mạng lưới](/khai-niem/ona/mat-do-mang-luoi/), [Dyad](/khai-niem/ona/dyad-va-tinh-tuong-ho/) |

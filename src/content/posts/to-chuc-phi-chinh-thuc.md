@@ -72,7 +72,7 @@ Mỗi dấu hiệu dưới đây có thể được đo lường định lượn
 
 **3. Một quản lý ít được nhân viên của mình tìm đến.** Khi nhân viên trong nhóm có thắc mắc, họ hỏi một đồng nghiệp khác thay vì hỏi quản lý trực tiếp. Điều này không nhất thiết là xấu, nhưng nó cho thấy thông tin trong nhóm đang đi vòng, và quản lý có thể đang không nắm được những gì thật sự xảy ra.
 
-**4. Chỉ một người nối hai bộ phận.** Mọi trao đổi giữa phòng kinh doanh và phòng kỹ thuật đều đi qua một người. Người này có [độ trung tâm trung gian](/khai-niem/do-trung-tam-trung-gian/) (betweenness centrality) rất cao. Họ là tài sản lớn, nhưng cũng là rủi ro lớn: nếu họ nghỉ việc, hai bộ phận gần như mất kết nối.
+**4. Chỉ một người nối hai bộ phận.** Mọi trao đổi giữa phòng kinh doanh và phòng kỹ thuật đều đi qua một người. Người này có [độ trung tâm trung gian](/khai-niem/ona/do-trung-tam/) (betweenness centrality) rất cao. Họ là tài sản lớn, nhưng cũng là rủi ro lớn: nếu họ nghỉ việc, hai bộ phận gần như mất kết nối.
 
 **5. Một nhóm khép kín, ai cũng làm việc với nhau nhưng ít kết nối ra ngoài.** Nhóm này phối hợp nội bộ rất tốt nhưng chậm tiếp nhận ý tưởng mới và dễ hình thành "văn hóa riêng" khác với phần còn lại của tổ chức, giống như nhóm công nhân ở Hawthorne. Phân tích [cụm và cộng đồng](/khai-niem/ona/clique-va-community/) giúp nhận diện những nhóm như vậy.
 

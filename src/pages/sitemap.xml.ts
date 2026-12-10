@@ -10,10 +10,8 @@ const staticRoutes = [
   '/dao-tao/',
   '/tu-van/',
   '/su-kien/',
-  '/thuong-thuc/',
   '/gioi-thieu/',
   '/nghien-cuu/',
-  '/netiq/',
   '/goc-nhin/',
   changeManagementPath,
   '/tai-nguyen/',
@@ -23,7 +21,6 @@ const staticRoutes = [
   '/khai-niem/',
   '/khai-niem/phan-tich-mang-luoi-to-chuc/',
   '/khai-niem/nguoi-tien-phong-ai/',
-  '/khai-niem/do-trung-tam-trung-gian/',
   onaSeriesPath,
 ];
 

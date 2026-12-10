@@ -55,7 +55,7 @@ ONA không chỉ cho biết "ai có ảnh hưởng" nói chung. Nó phân biệt
 | Kiểu | Dấu hiệu trong mạng lưới | Chỉ số | Phù hợp với vai trò |
 | --- | --- | --- | --- |
 | Người được tìm đến | Nhiều đồng nghiệp nêu tên khi được hỏi "bạn hỏi ai khi gặp khó" | Độ trung tâm trực tiếp hướng vào (in-degree centrality) | Hỗ trợ trực tiếp, giải đáp thắc mắc |
-| Người cầu nối | Nằm trên đường nối giữa các nhóm ít liên hệ với nhau | [Độ trung tâm trung gian](/khai-niem/do-trung-tam-trung-gian/) (betweenness centrality) | Đưa thay đổi sang nhóm mới, chuyển phản hồi giữa các bộ phận |
+| Người cầu nối | Nằm trên đường nối giữa các nhóm ít liên hệ với nhau | [Độ trung tâm trung gian](/khai-niem/ona/do-trung-tam/) (betweenness centrality) | Đưa thay đổi sang nhóm mới, chuyển phản hồi giữa các bộ phận |
 | Người gần những người có ảnh hưởng | Không nhất thiết có nhiều quan hệ, nhưng quan hệ với những người được nhiều người tìm đến | Độ trung tâm gián tiếp (eigenvector centrality) | Tạo đồng thuận trong nhóm có tiếng nói |
 | Người lan nhanh | Tiếp cận được nhiều người chỉ qua ít bước trung gian | Độ trung tâm gần gũi (closeness centrality) | Truyền thông tin nhanh trong giai đoạn đầu |
 

@@ -57,4 +57,4 @@ Lúc này, quản lý có thể chuyển các câu hỏi thường gặp về ch
 
 ## Centralization thấp chưa chắc đã an toàn
 
-Cách A có centralization chỉ 20%, nhưng toàn bộ phối hợp giữa hai phòng vẫn đi qua cặp Huy – An. Nếu hai người này mất liên lạc, hai phòng bị tách rời hoàn toàn. Chỉ số tập trung của cả mạng không cho thấy rủi ro này. Vì vậy, nên đọc thêm [betweenness](/khai-niem/do-trung-tam-trung-gian/) để tìm những người đang giữ vai trò cầu nối, và kiểm tra trực tiếp các đường bàn giao quan trọng.
+Cách A có centralization chỉ 20%, nhưng toàn bộ phối hợp giữa hai phòng vẫn đi qua cặp Huy – An. Nếu hai người này mất liên lạc, hai phòng bị tách rời hoàn toàn. Chỉ số tập trung của cả mạng không cho thấy rủi ro này. Vì vậy, nên đọc thêm [betweenness](/khai-niem/ona/do-trung-tam/) để tìm những người đang giữ vai trò cầu nối, và kiểm tra trực tiếp các đường bàn giao quan trọng.

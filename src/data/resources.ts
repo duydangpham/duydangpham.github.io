@@ -13,8 +13,8 @@ export const concepts = [
   },
   {
     label: 'Chỉ số mạng lưới',
-    title: 'Độ trung tâm trung gian',
-    description: 'Chỉ số giúp nhận diện người kết nối các nhóm và các điểm nghẽn thông tin.',
-    href: '/khai-niem/do-trung-tam-trung-gian/',
+    title: 'Độ trung tâm (Centrality)',
+    description: 'Bốn chỉ số giúp đọc vị trí, vai trò cầu nối và ảnh hưởng của một người trong mạng lưới.',
+    href: '/khai-niem/ona/do-trung-tam/',
   },
 ] as const;

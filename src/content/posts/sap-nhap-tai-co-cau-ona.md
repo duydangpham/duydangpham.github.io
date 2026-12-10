@@ -28,7 +28,7 @@ Phát hiện này có hai ý nghĩa quan trọng cho lãnh đạo. Thứ nhất,
 
 ## Năm rủi ro mạng lưới khi tái cơ cấu
 
-**1. Mất người cầu nối.** Người có [độ trung tâm trung gian](/khai-niem/do-trung-tam-trung-gian/) cao thường không có chức danh tương xứng. Vì vậy, trong cơ cấu mới, họ dễ bị xếp vào một vị trí không còn tiếp xúc với những nhóm mà họ từng nối, hoặc họ tự rời đi vì thấy vai trò thật của mình không được ghi nhận. Khi họ biến mất khỏi mạng lưới, hai nhóm từng được họ nối có thể gần như mất liên lạc.
+**1. Mất người cầu nối.** Người có [độ trung tâm trung gian](/khai-niem/ona/do-trung-tam/) cao thường không có chức danh tương xứng. Vì vậy, trong cơ cấu mới, họ dễ bị xếp vào một vị trí không còn tiếp xúc với những nhóm mà họ từng nối, hoặc họ tự rời đi vì thấy vai trò thật của mình không được ghi nhận. Khi họ biến mất khỏi mạng lưới, hai nhóm từng được họ nối có thể gần như mất liên lạc.
 
 **2. Mất tri thức ngầm.** Nhiều hiểu biết quan trọng chỉ nằm trong đầu một vài người và được chia sẻ qua các mối quan hệ, chẳng hạn như khách hàng nào cần được xử lý đặc biệt, quy trình cũ nào vẫn đang được áp dụng ngầm, hay ai ở cơ quan đối tác có thể giải quyết việc nhanh. Những tri thức này không có trong tài liệu bàn giao. Khi người nắm giữ chúng rời đi hoặc chuyển sang vị trí khác, cả nhóm người xung quanh mất đi nguồn để hỏi.
 

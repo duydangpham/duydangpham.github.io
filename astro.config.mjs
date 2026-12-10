@@ -57,6 +57,9 @@ export default defineConfig({
     '/insights/what-to-expect-from-insights': '/goc-nhin/what-to-expect-from-insights/',
     '/concepts/organizational-network-analysis': '/khai-niem/phan-tich-mang-luoi-to-chuc/',
     '/concepts/ai-champions': '/khai-niem/nguoi-tien-phong-ai/',
-    '/concepts/betweenness-centrality': '/khai-niem/do-trung-tam-trung-gian/',
+    '/thuong-thuc': '/su-kien/',
+    '/netiq': '/tu-van/',
+    '/khai-niem/do-trung-tam-trung-gian': '/khai-niem/ona/do-trung-tam/',
+    '/concepts/betweenness-centrality': '/khai-niem/ona/do-trung-tam/',
   },
 });

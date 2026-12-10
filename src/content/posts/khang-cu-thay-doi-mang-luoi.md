@@ -50,7 +50,7 @@ Ghép lại, những phát hiện này cho thấy kháng cự không lan theo s�
 
 **1. Người có ảnh hưởng đang hoài nghi.** Một người được nhiều đồng nghiệp tìm đến, tức là có **độ trung tâm trực tiếp hướng vào (in-degree centrality)** cao trong mạng lưới ảnh hưởng, có thể khiến cả nhóm chờ xem thái độ của họ trước khi hành động. Họ không cần phát biểu phản đối công khai. Chỉ một câu "chờ xem đã" trong lúc uống cà phê cũng đủ làm chậm cả nhóm.
 
-**2. Cầu nối hoài nghi.** Người có [độ trung tâm trung gian](/khai-niem/do-trung-tam-trung-gian/) (betweenness centrality) cao là người đứng giữa, nối hai nhóm với nhau. Nếu họ chưa ủng hộ, thông tin về thay đổi có thể đến được nhóm bên kia nhưng mang màu sắc tiêu cực, hoặc thậm chí không đến được. Đây là dạng khó phát hiện nhất, vì người cầu nối thường không nổi bật trong nhóm nào.
+**2. Cầu nối hoài nghi.** Người có [độ trung tâm trung gian](/khai-niem/ona/do-trung-tam/) (betweenness centrality) cao là người đứng giữa, nối hai nhóm với nhau. Nếu họ chưa ủng hộ, thông tin về thay đổi có thể đến được nhóm bên kia nhưng mang màu sắc tiêu cực, hoặc thậm chí không đến được. Đây là dạng khó phát hiện nhất, vì người cầu nối thường không nổi bật trong nhóm nào.
 
 **3. Cụm khép kín có chung quan điểm.** Trong một nhóm mà ai cũng làm việc với ai và ít kết nối ra ngoài, một quan điểm chung được củng cố liên tục. Mỗi người nghe cùng một ý kiến từ nhiều đồng nghiệp, và mỗi lần nghe lại khiến ý kiến đó có vẻ đúng hơn. Phân tích [cụm và cộng đồng](/khai-niem/ona/clique-va-community/) giúp nhận diện những nhóm như vậy.
 
