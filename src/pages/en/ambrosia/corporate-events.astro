@@ -1,0 +1,67 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { AMBROSIA_ID, serviceNode, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/ambrosia/corporate-events/';
+const title = 'Corporate events at Ambrosia: meetings, training, conferences and client dinners';
+const description =
+  'Leadership meetings, off-sites, training, conferences, product launches and partner dinners in an Indochine villa in central Saigon. Rooms for 8 to 100 guests, with half-day and full-day meeting packages including tea breaks.';
+
+const types = [
+  { title: 'Leadership meetings and off-sites', tag: 'Amber or Ruby', text: 'A day out of the office to plan the year ahead, with a private room, coffee breaks and lunch on site.' },
+  { title: 'Training and workshops', tag: 'Ruby or Sapphire', text: 'Half-day or full-day sessions with a projector, whiteboard and tea breaks. NetIQ has run workshops here.' },
+  { title: 'Conferences and panels', tag: 'Sapphire or Diamond', text: 'Good sound, a projector for larger groups, and a cocktail reception for networking afterwards.' },
+  { title: 'Product launches and press events', tag: 'Sapphire or Diamond', text: 'Color-accurate TVs for brand visuals, and you are welcome to bring your own decor agency and photographer.' },
+  { title: 'Hosting partners', tag: 'Amber', text: 'A private dinner in an Indochine setting, ideal when welcoming international partners to Saigon.' },
+  { title: 'Year-end and New Year parties', tag: 'Ruby to Diamond', text: 'End-of-year or start-of-year parties for the whole company. This is the busiest season, so book as early as you can.' },
+];
+
+const packages = [
+  { title: 'Half-day meeting package', text: 'Room, projection equipment and a tea break for a half-day meeting.' },
+  { title: 'Full-day meeting package', text: 'Room, equipment and tea breaks for the whole day, with lunch on site as an option.' },
+  { title: 'Party packages', text: 'Set menus, buffets or cocktails, with different prices for lunch and dinner. Sample menu groups make choosing quick.' },
+  { title: 'Tea breaks at your office', text: 'Ambrosia brings tea breaks to offices around District 1, with free basic setup for 15 guests or more.' },
+];
+
+const steps = [
+  { title: 'Send a request', text: 'Fill in the form with the date, number of guests, type of event and your budget.' },
+  { title: 'Get a proposal', text: 'Ambrosia suggests a room, a layout and a menu to fit your budget.' },
+  { title: 'Pay the deposit', text: 'A 70% deposit before the event secures the room. The remaining 30% is paid right after the event ends.' },
+  { title: 'Finalize the details', text: 'Confirm the guest count, menu, equipment and running order with the Ambrosia team.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'How far ahead should we book?', answer: 'As early as you can, especially for corporate events. Room availability changes with the season, and the peak is the year-end and Lunar New Year period.' },
+  { question: 'Do you issue VAT invoices?', answer: 'Yes. Ambrosia issues full VAT invoices.' },
+  { question: 'What if our company’s schedule changes?', answer: 'Just let us know at least 3 days ahead. Your deposit is kept, and we will pick a new date together from the available slots.' },
+  { question: 'Can I bring my own MC, photographer or decor agency?', answer: 'Of course. Bring your own team, and the Ambrosia kitchen will take care of all the food and drink.' },
+  { question: 'Can Ambrosia cater for vegetarians or guests with allergies?', answer: 'Yes. Let us know in advance about any vegetarian, allergy, dietary or religious requirements, and the kitchen will prepare dishes especially for those guests.' },
+];
+---
+
+<SubPageV2
+  pillar="ambrosia"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Ambrosia', path: '/en/ambrosia/' }}
+  crumbTitle="Corporate events"
+  hero={{
+    eyebrow: 'Ambrosia · Corporate events',
+    title: 'Meetings, training and client dinners in central Saigon',
+    lead: 'A quiet, private room with everything you need, plus coffee and lunch on site. You focus on the agenda, and Ambrosia takes care of the rest.',
+    image: '/images/su-kien/gallery-business-event-960x540.jpg',
+    imageAlt: 'A corporate event at Ambrosia',
+  }}
+  sections={[
+    { id: 'event-types', eyebrow: 'Event types', title: 'What are you organizing?', intro: 'The room suggestions below are based on typical guest numbers for each type of event.', layout: 'grid', items: types },
+    { id: 'packages', eyebrow: 'Packages', title: 'Meeting and party packages', intro: 'Lunch and dinner are priced differently. Tell Ambrosia your budget and the menu will be designed around it.', layout: 'rows', items: packages, tint: true },
+    { id: 'booking', eyebrow: 'Booking', title: 'From your first request to the day itself', layout: 'steps', items: steps },
+    { id: 'related', eyebrow: 'See also', title: 'Related information', layout: 'links', links: [['Room details', '/en/ambrosia/spaces/'], ['Food and menus', '/en/ambrosia/dining/'], ['Corporate AI training with NetIQ', '/en/netiq/ai-training/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="About corporate events"
+  closing={{ title: 'When is your event?', text: 'Fill in the date, the number of guests and the type of event. Ambrosia will let you know which rooms are free and send a proposal.', label: 'Send a booking request' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Corporate event hosting', description, AMBROSIA_ID)]}
+  webPageExtra={{ about: { '@id': AMBROSIA_ID } }}
+/>

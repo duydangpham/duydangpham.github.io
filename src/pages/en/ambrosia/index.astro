@@ -1,0 +1,231 @@
+---
+// Never state Duy's role at Ambrosia, in copy or in schema.
+import PillarLayoutV2 from '../../../layouts/PillarLayoutV2.astro';
+import AmbrosiaBookingDialogV2 from '../../../components/AmbrosiaBookingDialogV2.astro';
+import {
+  AMBROSIA_ID,
+  NETIQ_ID,
+  ambrosiaNodeEn,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  webPageNode,
+  type FaqItem,
+} from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/ambrosia/';
+const title = 'Ambrosia: Meeting rooms, conferences and private dining in central Saigon';
+const description =
+  'Four private spaces in an Indochine-style villa in central Saigon, for 8 to 100 guests: meetings, conferences, client dinners and private parties, with contemporary Vietnamese cuisine.';
+const crumbs = [{ title: 'Ambrosia', path: canonicalUrl }];
+
+const eventTypes = [
+  { title: 'Meetings and training', text: 'Leadership meetings, off-sites, internal training and workshops in a quiet, private room.', href: '/en/ambrosia/corporate-events/' },
+  { title: 'Hosting clients and partners', text: 'A client dinner or cocktail reception in an Indochine setting, ideal for welcoming international partners.', href: '/en/ambrosia/corporate-events/' },
+  { title: 'Conferences and launches', text: 'Panel discussions, conferences, product launches or press events for up to 100 guests.', href: '/en/ambrosia/corporate-events/' },
+  { title: 'Private parties', text: 'Birthdays, anniversaries, appreciation dinners, traditional family ceremonies and intimate weddings, for up to 100 guests.', href: '/en/ambrosia/private-parties-weddings/' },
+];
+
+const rooms = [
+  { name: 'Amber', capacity: '8–10 guests', fit: 'Team meetings, leadership meetings, client appreciation dinners', image: '/images/su-kien/room-amber-720x480.jpg' },
+  { name: 'Ruby', capacity: '20–25 guests', fit: 'Panel discussions, training, dinners and celebrations', image: '/images/su-kien/room-ruby-720x480.jpg' },
+  { name: 'Sapphire', capacity: '40–50 guests', fit: 'Conferences, product launches, partner events, cocktail receptions', image: '/images/su-kien/room-sapphire-720x480.jpg' },
+  { name: 'Diamond', capacity: '80–100 guests', fit: 'Large events, press events, conferences, private parties', image: '/images/su-kien/room-diamond-720x480.jpg' },
+];
+
+const gallery = [
+  { label: 'Private meeting room', image: '/images/su-kien/gallery-private-meeting-room-720x540.jpg', alt: 'A private meeting room at Ambrosia set with a long table for a leadership meeting' },
+  { label: 'Corporate events', image: '/images/su-kien/gallery-business-event-960x540.jpg', alt: 'Ambrosia set up for a corporate event' },
+  { label: 'The table', image: '/images/su-kien/gallery-fine-dining-detail-720x540.jpg', alt: 'A dinner table set with contemporary Vietnamese dishes at Ambrosia' },
+  { label: 'Cocktail reception', image: '/images/su-kien/gallery-cocktail-reception-720x1080.jpg', alt: 'A cocktail reception welcoming guests at the Ambrosia villa' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Where is Ambrosia?', answer: 'Ambrosia is at 29/9 D-E-F Nguyen Binh Khiem, Sai Gon Ward, Ho Chi Minh City, in what used to be District 1.' },
+  { question: 'What spaces does Ambrosia have, and how many guests do they hold?', answer: 'Ambrosia has four spaces: Amber for 8–10 guests, Ruby for 20–25, Sapphire for 40–50 and Diamond for 80–100.' },
+  { question: 'What are Ambrosia’s opening hours?', answer: 'Ambrosia is open Monday to Saturday, 8:30 am–10:30 pm, and Sunday, 8:30 am–4:00 pm.' },
+  { question: 'How far ahead should I book?', answer: 'As early as you can, especially for corporate events, since availability changes from room to room and date to date. During the busiest season, the year-end and Lunar New Year parties, booking early gives you a much better choice of dates and rooms.' },
+  { question: 'What packages does Ambrosia offer?', answer: 'Ambrosia has ready-made meeting packages and party packages, with different prices for lunch and dinner. Share your budget and Ambrosia will suggest a package and menu to match it.' },
+  { question: 'What is the deposit, cancellation and rescheduling policy?', answer: 'A 70% deposit is due before the event, with the remaining 30% paid right after it ends. If your plans change, just let us know at least 3 days ahead. Your deposit is kept for your next booking, and we will find a new date together from the available slots.' },
+  { question: 'Does Ambrosia issue VAT invoices?', answer: 'Yes, Ambrosia issues full VAT invoices.' },
+  { question: 'Can Ambrosia cater for vegetarians or food allergies?', answer: 'Yes. Ambrosia’s strength is designing menus around each guest and each event, so allergies, vegetarian and special diets, and religious requirements are all taken care of.' },
+  { question: 'What kinds of menus does Ambrosia offer?', answer: 'Ambrosia offers set menus for lunch and dinner, buffets tailored to your price package, cocktail receptions and tea breaks. Tea breaks come with half-day or full-day meeting packages. Some menus are on Ambrosia’s Google Maps listing, and there are sample menu groups for parties.' },
+  { question: 'Is there projection and sound equipment for conferences?', answer: 'Yes. Ambrosia has both projector screens and TVs, along with a high-quality sound system, as the venue also hosts private DJs and live music. TVs are best for content that needs accurate brand colors; projectors suit larger groups. Each room has its own Wi-Fi so the connection stays strong, and sound is controlled room by room so events don’t disturb each other.' },
+  { question: 'Can I bring my own suppliers?', answer: 'Yes. You are welcome to bring your own decor agency, photographer or MC. All food and drink is handled by the Ambrosia kitchen.' },
+  { question: 'Can I book a dinner table without holding an event?', answer: 'Yes. The Ambrosia kitchen cooks to order for each booking and sources seasonal ingredients such as seafood and fresh flowers, so booking ahead lets the kitchen prepare the full menu for you. Dinner works best for groups of 10 or more dining together, such as when hosting clients or partners.' },
+  { question: 'Does Ambrosia host year-end parties for small companies?', answer: 'Yes. Ambrosia has rooms for parties of 8 to 100 guests, with dinner or cocktail menus. Send us your guest count and budget, and Ambrosia will suggest the right room and menu.' },
+  { question: 'Does Ambrosia host weddings?', answer: 'Yes, Ambrosia hosts intimate weddings, including traditional family ceremonies with or without a meal for guests, and wedding after-parties, for 8 to 100 guests.' },
+  { question: 'Does Ambrosia offer off-site catering?', answer: 'Yes, Ambrosia caters anywhere in the city, with travel costs based on distance. For tea breaks at offices around the former District 1, basic setup is free for 15 guests or more. Buffets at your office have their own packages; let Ambrosia know your guest count and the format you have in mind to get a quote.' },
+  { question: 'Is there parking?', answer: 'Yes. Motorbikes can park right at Ambrosia, up to about 20, with more parking spots nearby. For cars there are 3 car parks close by, just a 5-minute walk away, one of which allows overnight parking. Ambrosia has a map showing the way to each one.' },
+  { question: 'Is the venue easy to get around for older guests or wheelchair users?', answer: 'There are a few steps at the entrance, and the Ambrosia team will help bring wheelchairs up. Let us know in advance how many guests need assistance so the team can be ready.' },
+];
+
+const jsonLd = graph([
+  webPageNode(canonicalUrl, title, description, { about: { '@id': AMBROSIA_ID }, mentions: [{ '@id': NETIQ_ID }] }),
+  ambrosiaNodeEn,
+  breadcrumbNode(canonicalUrl, crumbs),
+  faqNode(canonicalUrl, faqs),
+]);
+---
+
+<PillarLayoutV2 title={title} description={description} canonicalUrl={canonicalUrl} crumbs={crumbs} jsonLd={jsonLd} pillar="ambrosia" titleSuffix="">
+  <section class="wrap grid items-end gap-12 pb-20 pt-12 lg:grid-cols-12 lg:pt-20">
+    <div class="lg:col-span-7" data-reveal>
+      <p class="eyebrow">Ambrosia Venue &amp; Dining</p>
+      <h1 class="display mt-5">Meet, host and celebrate in an Indochine villa in the heart of Saigon</h1>
+      <p class="lead mt-7">
+        Ambrosia Venue &amp; Dining is an Indochine-style villa in central Saigon with four private spaces for meetings, conferences, client dinners and parties of 8 to 100 guests. The contemporary Vietnamese cuisine comes from the team behind the Dining Room restaurant, who have been welcoming international guests since 2014.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <button class="btn" type="button" data-event-booking-open>Check dates</button>
+        <a class="link-arrow" href="https://ambrosia.vn" target="_blank" rel="noopener">ambrosia.vn</a>
+      </div>
+    </div>
+    <figure class="figure aspect-[4/5] lg:col-span-5" data-reveal>
+      <img src="/images/su-kien/hero-event-space-720x900.jpg" alt="An event space inside Ambrosia’s Indochine villa" loading="eager" />
+    </figure>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="occasions">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Occasions</p>
+      <h2 id="occasions" class="h2 mt-4">What are you planning?</h2>
+    </div>
+    <div class="body grid gap-x-12 gap-y-10 sm:grid-cols-2">
+      {eventTypes.map((e) => (
+        <div class="item flex flex-col" data-reveal>
+          <h3 class="h3 !text-[1.3rem]">{e.title}</h3>
+          <p class="prose-muted mt-3">{e.text}</p>
+          <a class="link-arrow mt-4" href={e.href}>See ideas</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="spaces" class="section wrap" aria-labelledby="spaces-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4" data-reveal>
+        <p class="eyebrow">Spaces</p>
+        <h2 id="spaces-title" class="h2 mt-4">Four rooms, from 8 to 100 guests</h2>
+      </div>
+      <div class="overflow-x-auto lg:col-span-8" data-reveal>
+        <table class="table">
+          <thead><tr><th>Room</th><th>Capacity</th><th>Best for</th></tr></thead>
+          <tbody>
+            {rooms.map((r) => (
+              <tr><td class="font-medium">{r.name}</td><td class="whitespace-nowrap" style="color:var(--accent)">{r.capacity}</td><td class="text-muted">{r.fit}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="mt-16 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+      {rooms.map((r) => (
+        <figure data-reveal>
+          <div class="figure aspect-[4/5]"><img src={r.image} alt={`The ${r.name} room at Ambrosia, for ${r.capacity}`} loading="lazy" /></div>
+          <figcaption class="mt-3 flex items-baseline justify-between gap-3">
+            <span class="font-medium">{r.name}</span><span class="text-[14px] text-muted">{r.capacity}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <a class="link-arrow mt-10" href="/en/ambrosia/spaces/">Room details</a>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="cuisine">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Food &amp; drink</p>
+      <h2 id="cuisine" class="h2 mt-4">Contemporary Vietnamese cuisine for every occasion</h2>
+    </div>
+    <div class="body grid items-start gap-10 sm:grid-cols-2" data-reveal>
+      <div>
+        <p class="text-[1.12rem] leading-relaxed">Ambrosia serves tea breaks for conferences, cocktails for receptions, and dinners of seasonal Vietnamese and European dishes.</p>
+        <p class="prose-muted mt-5">The kitchen team is the one behind Dining Room, a modern Vietnamese fine dining restaurant that has served international guests since 2014.</p>
+        <a class="link-arrow mt-6" href="/en/ambrosia/dining/">Food and menus</a>
+      </div>
+      <figure class="figure aspect-[4/3]"><img src="/images/su-kien/hero-cuisine-720x430.jpg" alt="Contemporary Vietnamese dishes on a banquet table at Ambrosia" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="company-parties">
+    <div class="wrap grid items-end gap-10 py-24 sm:py-28 lg:grid-cols-12">
+      <div class="lg:col-span-8" data-reveal>
+        <p class="eyebrow">Company parties</p>
+        <h2 id="company-parties" class="display mt-5 !text-[clamp(2.2rem,5vw,4.2rem)]">Year-end parties, New Year gatherings, appreciation dinners</h2>
+        <p class="lead mt-6">From a dinner for a 10-person leadership team to a 100-guest party for the whole company, Ambrosia has a room and a menu for every size. The year-end and Lunar New Year season is the busiest time of the year, so book as early as you can.</p>
+      </div>
+      <div class="lg:col-span-4 lg:text-right" data-reveal>
+        <a class="btn" href="/en/ambrosia/corporate-events/">See corporate events</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap !border-t-0" aria-labelledby="gallery">
+    <h2 id="gallery" class="sr-only">Photos of the venue</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {gallery.map((g) => (
+        <figure data-reveal>
+          <div class="figure aspect-[3/4]"><img src={g.image} alt={g.alt} loading="lazy" /></div>
+          <figcaption class="mt-3 text-[14px] text-muted">{g.label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="visit">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Practical information</p>
+      <h2 id="visit" class="h2 mt-4">Getting to Ambrosia</h2>
+    </div>
+    <dl class="body border-t border-line" data-reveal>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Address</dt><dd>29/9 D-E-F Nguyen Binh Khiem, Sai Gon Ward, Ho Chi Minh City (former District 1)</dd></div>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Opening hours</dt><dd>Monday to Saturday 8:30 am–10:30 pm · Sunday 8:30 am–4:00 pm</dd></div>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Parking</dt><dd>Motorbike parking at Ambrosia (about 20 spaces). Three car parks nearby, about a 5-minute walk, including one with overnight parking.</dd></div>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Booking</dt><dd>Tell us the type of event, your preferred date, the number of guests and your budget. Book as early as you can, especially in the year-end and Lunar New Year season.</dd></div>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Payment</dt><dd>70% deposit before the event, 30% after. Flexible rescheduling with at least 3 days’ notice. Full VAT invoices.</dd></div>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Access</dt><dd>The team will help bring wheelchairs up the entrance steps; please let us know in advance.</dd></div>
+      <a class="link-arrow mt-6" href="https://www.google.com/maps/search/?api=1&query=10.7890149,106.7026" target="_blank" rel="noopener">Open in Maps</a>
+    </dl>
+  </section>
+
+  <section class="tint" aria-labelledby="netiq-workshop">
+    <div class="wrap grid items-end gap-10 py-24 lg:grid-cols-12">
+      <div class="lg:col-span-8" data-reveal>
+        <p class="eyebrow">Training and workshops</p>
+        <h2 id="netiq-workshop" class="h2 mt-4">Topical workshops with NetIQ at Ambrosia</h2>
+        <p class="prose-muted mt-5">NetIQ, an ONA and AI training consultancy in Vietnam, has held training sessions and topical workshops at Ambrosia. If your company needs an AI training program for its team, NetIQ can design it and run it right here.</p>
+      </div>
+      <div class="lg:col-span-4 lg:text-right" data-reveal>
+        <a class="link-arrow" href="/en/netiq/ai-training/">AI training with NetIQ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap section-grid !border-t-0" aria-labelledby="faq">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Frequently asked questions</p>
+      <h2 id="faq" class="h2 mt-4">Before you book</h2>
+    </div>
+    <div class="body faq border-t border-line" data-reveal>
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary><h3 class="h3">{f.question}</h3></summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap pb-28" aria-labelledby="cta">
+    <div class="max-w-[52rem]" data-reveal>
+      <h2 id="cta" class="display !text-[clamp(2.2rem,5vw,4rem)]">Tell us about your event</h2>
+      <p class="lead mt-6">Send the type of event, your preferred date and the number of guests, and Ambrosia will check availability and suggest the right space.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <button class="btn" type="button" data-event-booking-open>Check dates</button>
+        <a class="link-arrow" href="https://ambrosia.vn" target="_blank" rel="noopener">ambrosia.vn</a>
+      </div>
+    </div>
+  </section>
+
+  <AmbrosiaBookingDialogV2 lang="en" />
+</PillarLayoutV2>

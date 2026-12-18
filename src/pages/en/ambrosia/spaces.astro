@@ -1,0 +1,91 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { AMBROSIA_ID, ambrosiaNodeEn, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/ambrosia/spaces/';
+const title = 'Spaces at Ambrosia: four private rooms for 8 to 100 guests';
+const description =
+  'Four rooms, Amber, Ruby, Sapphire and Diamond, in an Indochine villa in central Saigon, for meetings, conferences, client dinners and parties of 8 to 100 guests. Projectors, TVs, sound and separate Wi-Fi in each room.';
+
+const rooms = [
+  {
+    id: 'amber',
+    title: 'Amber',
+    tag: '8–10 guests',
+    text: 'The smallest and most private room. Ideal for a leadership meeting, a working session with partners or an appreciation dinner for a few close clients.',
+    image: '/images/su-kien/room-amber-720x480.jpg',
+    imageAlt: 'The Amber room at Ambrosia with a long table for about ten guests',
+  },
+  {
+    id: 'ruby',
+    title: 'Ruby',
+    tag: '20–25 guests',
+    text: 'Big enough for a training session, a panel discussion or a dinner for a whole department.',
+    image: '/images/su-kien/room-ruby-720x480.jpg',
+    imageAlt: 'The Ruby room at Ambrosia set for dinner',
+  },
+  {
+    id: 'sapphire',
+    title: 'Sapphire',
+    tag: '40–50 guests',
+    text: 'For conferences, product launches, partner events or an evening cocktail reception.',
+    image: '/images/su-kien/room-sapphire-720x480.jpg',
+    imageAlt: 'The Sapphire room at Ambrosia set up for a conference',
+  },
+  {
+    id: 'diamond',
+    title: 'Diamond',
+    tag: '80–100 guests',
+    text: 'The largest room, for press events, large conferences, year-end parties or private celebrations.',
+    image: '/images/su-kien/room-diamond-720x480.jpg',
+    imageAlt: 'The Diamond room at Ambrosia set up for a large event',
+  },
+];
+
+const av = [
+  { title: 'Projectors and TVs', text: 'Rooms have both a projector and a TV, so you can choose what suits your content. TVs give a sharp, color-accurate picture, ideal for brand visuals. Projectors give a big screen that everyone in a large room can see clearly.' },
+  { title: 'Sound', text: 'A high-quality sound system, controlled separately in each room, so music next door never spills into your meeting.' },
+  { title: 'Separate Wi-Fi in every room', text: 'Each room has its own Wi-Fi network, so guests at one event never share a network with another.' },
+  { title: 'DJs and live music', text: 'A private DJ or live music can be arranged for your party.' },
+];
+
+const practical = [
+  { title: 'Parking', text: 'Motorbikes park right at Ambrosia, about 20 spaces, with more parking spots nearby. For cars there are three car parks close by, just a 5-minute walk away, one of which allows overnight parking. Ambrosia has a map showing the way to each one.' },
+  { title: 'Entrance', text: 'The Ambrosia team will help guests in wheelchairs up the few steps at the entrance. Let us know in advance so the team can be ready.' },
+  { title: 'Opening hours', text: 'Monday to Saturday from 8:30 am to 10:30 pm, Sunday from 8:30 am to 4:00 pm.' },
+  { title: 'Address', text: '29/9 D-E-F Nguyen Binh Khiem, Sai Gon Ward, Ho Chi Minh City.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'How many guests can Ambrosia hold?', answer: 'The largest room, Diamond, holds 80 to 100 guests. The smaller rooms hold 8 to 50.' },
+  { question: 'Do the rooms have projectors and sound?', answer: 'Yes. Rooms have a projector, a TV, high-quality sound and their own Wi-Fi. Sound is controlled separately in each room.' },
+  { question: 'Is there car parking?', answer: 'Yes. There are three car parks close by, just a 5-minute walk away, one of which allows overnight parking. Motorbikes park right at Ambrosia.' },
+];
+---
+
+<SubPageV2
+  pillar="ambrosia"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Ambrosia', path: '/en/ambrosia/' }}
+  crumbTitle="Spaces"
+  hero={{
+    eyebrow: 'Ambrosia · Spaces',
+    title: 'Four private rooms in an Indochine villa',
+    lead: 'Every room has its own sound and its own Wi-Fi. Choose by guest count, from a ten-person meeting to a hundred-person conference.',
+    image: '/images/su-kien/hero-event-space-720x900.jpg',
+    imageAlt: 'An event space inside the Ambrosia villa',
+  }}
+  sections={[
+    { id: 'rooms', eyebrow: 'The rooms', title: 'Choose a room by guest count', intro: 'The capacities below are what each room holds comfortably. If your numbers fall between two rooms, just say so in the form and Ambrosia will suggest the best layout.', layout: 'cards', imageAspect: 'aspect-[3/2]', items: rooms },
+    { id: 'equipment', eyebrow: 'Equipment', title: 'Projection, sound and Wi-Fi', layout: 'grid', items: av, tint: true },
+    { id: 'practical', eyebrow: 'Before you come', title: 'Parking, access and opening hours', layout: 'rows', items: practical },
+    { id: 'related', eyebrow: 'See also', title: 'What the rooms are used for', layout: 'links', links: [['Corporate events', '/en/ambrosia/corporate-events/'], ['Private parties and weddings', '/en/ambrosia/private-parties-weddings/'], ['Food and menus', '/en/ambrosia/dining/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="About the spaces"
+  closing={{ title: 'How many guests are you expecting?', text: 'Fill in the date, the number of guests and the type of event. Ambrosia will let you know which rooms are free and suggest a layout.', label: 'Send a booking request' }}
+  schemaNodes={[ambrosiaNodeEn]}
+  webPageExtra={{ about: { '@id': AMBROSIA_ID } }}
+/>

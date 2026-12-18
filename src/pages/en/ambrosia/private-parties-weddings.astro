@@ -1,0 +1,65 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { AMBROSIA_ID, serviceNode, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/ambrosia/private-parties-weddings/';
+const title = 'Private parties and intimate weddings at Ambrosia';
+const description =
+  'Birthdays, anniversaries, appreciation dinners, traditional family ceremonies and intimate weddings for up to 100 guests in an Indochine villa in central Saigon. Bring your own decorator, photographer and MC.';
+
+const occasions = [
+  { title: 'Birthdays and anniversaries', text: 'Dinner for family or friends in a private room, from 8 guests.' },
+  { title: 'Appreciation dinners', text: 'Thank your clients, your team or your partners after a year of working together.' },
+  { title: 'Traditional family ceremonies', text: 'With or without a meal, as the family prefers. The Indochine setting suits traditional ceremonies such as the lễ gia tiên, the ancestral ceremony at a Vietnamese wedding.' },
+  { title: 'Intimate weddings and after-parties', text: 'For small weddings or the party after the main ceremony, for up to 100 guests.' },
+];
+
+const included = [
+  { title: 'Your own menu', text: 'Set menu, buffet or cocktails, planned around your budget and your guests: vegetarian, allergy and religious requirements are all catered for.' },
+  { title: 'Sound and music', text: 'High-quality sound, with a private DJ or live music if you wish.' },
+  { title: 'Outside suppliers', text: 'You are welcome to bring your own decor agency, photographer and MC. All food and drink is handled by the Ambrosia kitchen.' },
+  { title: 'Invoices', text: 'Full VAT invoices are available if you need them.' },
+];
+
+const steps = [
+  { title: 'Send a request', text: 'Fill in the form with the date, number of guests, type of party and your budget.' },
+  { title: 'Get a proposal', text: 'Ambrosia suggests a room and a menu based on your guest count and budget.' },
+  { title: 'Pay the deposit', text: 'A 70% deposit secures the date. The remaining 30% is paid right after the party.' },
+  { title: 'Finalize the details', text: 'Confirm the guest count, dishes, decoration and running order for the day.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'How many guests can Ambrosia hold for a wedding?', answer: 'Up to 100 guests, in the Diamond room. Smaller parties can use rooms for 8 to 50 guests.' },
+  { question: 'Does the ancestral ceremony need to include a meal?', answer: 'That is up to the family. The ceremony can be held with or without a meal, and you can add an after-party as well.' },
+  { question: 'Can I bring my own decorator and photographer?', answer: 'Yes. Your own decor agency, photographer and MC are all welcome. All food and drink is handled by the Ambrosia kitchen.' },
+  { question: 'What if we need to change the date?', answer: 'Just let us know at least 3 days ahead. Your deposit is kept for your next booking, and we will pick a new date together from the available slots.' },
+  { question: 'Is there parking for guests?', answer: 'Yes. Motorbikes park right at Ambrosia and at spots nearby. For cars there are three car parks close by, just a 5-minute walk away.' },
+];
+---
+
+<SubPageV2
+  pillar="ambrosia"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Ambrosia', path: '/en/ambrosia/' }}
+  crumbTitle="Private parties & weddings"
+  hero={{
+    eyebrow: 'Ambrosia · Private parties',
+    title: 'Birthdays, anniversaries, family ceremonies and small weddings',
+    lead: 'A private room in a heritage villa in central Saigon, food cooked for your guests, and the freedom to bring your own decorator and photographer.',
+    image: '/images/su-kien/hero-banquet-table-720x430.jpg',
+    imageAlt: 'A banquet table set at Ambrosia',
+  }}
+  sections={[
+    { id: 'occasions', eyebrow: 'Occasions', title: 'What are you celebrating?', layout: 'grid', items: occasions },
+    { id: 'included', eyebrow: 'At Ambrosia', title: 'What your party includes', layout: 'rows', items: included, tint: true },
+    { id: 'booking', eyebrow: 'Booking', title: 'From your first request to the day itself', layout: 'steps', items: steps },
+    { id: 'related', eyebrow: 'See also', title: 'Related information', layout: 'links', links: [['Room details', '/en/ambrosia/spaces/'], ['Food and menus', '/en/ambrosia/dining/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="About private parties and weddings"
+  closing={{ title: 'When is your celebration?', text: 'Fill in the date, the number of guests and the type of party. Ambrosia will let you know which rooms are free and send a suggested menu.', label: 'Send a booking request' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Private parties and intimate weddings', description, AMBROSIA_ID)]}
+  webPageExtra={{ about: { '@id': AMBROSIA_ID } }}
+/>

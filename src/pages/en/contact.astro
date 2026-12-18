@@ -1,0 +1,407 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailLink from '../../components/EmailLink.astro';
+import { personSchema } from '../../data/schema-person';
+
+const title = 'Contact';
+const description =
+  'Get in touch with Dr. Duy Dang-Pham about research collaboration, speaking, academic supervision, media or NetIQ consulting.';
+const canonicalUrl = '/en/contact/';
+
+const netiqUrl = 'https://netiq.vn';
+
+const reasons = [
+  {
+    tag: 'Research',
+    label: 'Research collaboration',
+    desc: 'Joint research projects, co-authorship, data sharing or academic exchange.',
+  },
+  {
+    tag: 'Speaking',
+    label: 'Talks and conferences',
+    desc: 'Keynotes, workshops, leadership training, conferences and corporate events.',
+  },
+  {
+    tag: 'NetIQ',
+    label: 'NetIQ consulting',
+    desc: 'Organizational network analysis (ONA) for people management and change management.',
+  },
+  {
+    tag: 'Press',
+    label: 'Media',
+    desc: 'Expert commentary on ONA, AI adoption, digital transformation, information security and organizational change.',
+  },
+  {
+    tag: 'Academic',
+    label: 'Academic supervision',
+    desc: 'Research supervision in information systems, ONA, AI adoption, information security and digital transformation.',
+  },
+  {
+    tag: 'Other',
+    label: 'General enquiries',
+    desc: 'Any other proposals or questions.',
+  },
+];
+
+const profileLinks = [
+  {
+    label: 'Google Scholar',
+    href: 'https://scholar.google.com.vn/citations?user=lkYFFvAAAAAJ',
+  },
+  {
+    label: 'ORCID',
+    href: 'https://orcid.org/0000-0002-7798-6635',
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/duydangpham/',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  jsonLd={personSchema}
+>
+  <div class="container contact-page">
+    <header class="contact-hero">
+      <div class="contact-hero__copy">
+        <p class="contact-eyebrow">Contact</p>
+        <h1>Get in touch</h1>
+        <p class="contact-hero__lead">Email me about research, speaking, academic supervision or media. For consulting, please contact NetIQ.</p>
+        <div class="contact-actions">
+          <EmailLink class="btn btn--primary" label="Send an email" />
+          <a class="btn btn--secondary" href={netiqUrl} target="_blank" rel="noopener noreferrer">
+            Work with NetIQ
+          </a>
+        </div>
+      </div>
+
+      <aside class="contact-card" aria-label="Main contact details">
+        <p class="contact-card__label">Best way to reach me</p>
+        <EmailLink class="contact-card__email" />
+        <p>
+          I usually reply within 3 to 5 working days.
+        </p>
+      </aside>
+    </header>
+
+    <section class="contact-section">
+      <div class="section-header">
+        <p class="contact-eyebrow">Reasons to get in touch</p>
+        <h2>What would you like to discuss?</h2>
+      </div>
+
+      <div class="reasons-grid">
+        {reasons.map((reason) => (
+          <article class="reason-card">
+            <span>{reason.tag}</span>
+            <h3>{reason.label}</h3>
+            <p>{reason.desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="contact-section contact-section--split">
+      <div>
+        <p class="contact-eyebrow">Profiles</p>
+        <h2>Academic and professional profiles</h2>
+      </div>
+
+      <div class="profile-grid">
+        {profileLinks.map((link) => (
+          <a class="profile-link" href={link.href} target="_blank" rel="noopener noreferrer">
+            <span>{link.label}</span>
+            <strong>View profile</strong>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="contact-section contact-section--location">
+      <div>
+        <p class="contact-eyebrow">Location</p>
+        <h2>In person or remote</h2>
+      </div>
+      <div class="location-copy">
+        <p>
+          I am based in Ho Chi Minh City and am often in Hanoi. Send me an email to set up a meeting.
+        </p>
+        <p>
+          NetIQ works with clients in Vietnam and Southeast Asia, both on site and remotely.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+.contact-page {
+  display: grid;
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+}
+
+.contact-hero,
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.72);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-hero::before,
+.contact-section::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  border-radius: calc(var(--radius-lg) - 1px);
+  background: #fff;
+  pointer-events: none;
+}
+
+.contact-hero > *,
+.contact-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-hero {
+  display: grid;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  align-items: stretch;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+}
+
+.contact-hero__copy {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+}
+
+.contact-eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--color-primary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.contact-hero h1,
+.contact-section h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.contact-hero h1 {
+  max-width: 16ch;
+  font-size: clamp(3rem, 6vw, 5.4rem);
+}
+
+.contact-hero__lead {
+  max-width: 58rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: clamp(1.05rem, 1.55vw, 1.22rem);
+  line-height: 1.65;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+.contact-card {
+  display: grid;
+  align-content: end;
+  min-height: 0;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.contact-card__label {
+  margin: 0 0 0.45rem;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.contact-card__email {
+  width: fit-content;
+  color: var(--color-text-primary);
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-decoration-color: rgb(116 43 57 / 0.28);
+  text-underline-offset: 0.16em;
+}
+
+.contact-card p:last-child {
+  max-width: 30rem;
+  margin: 1rem 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.contact-card a,
+.location-copy a {
+  color: var(--color-primary-dark);
+  font-weight: 500;
+}
+
+.contact-section {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.35rem);
+  padding: clamp(1.25rem, 3vw, 2.35rem);
+}
+
+.section-header {
+  max-width: 48rem;
+}
+
+.contact-section h2 {
+  max-width: 15ch;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+}
+
+.reasons-grid,
+.profile-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.reason-card,
+.profile-link {
+  display: grid;
+  align-content: start;
+  min-height: 13rem;
+  padding: 1rem;
+  border: 1px solid rgb(20 24 33 / 0.1);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.62);
+}
+
+.reason-card span,
+.profile-link strong {
+  width: fit-content;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.reason-card h3 {
+  margin: 0.55rem 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.16rem, 1.8vw, 1.45rem);
+  line-height: 1.14;
+}
+
+.reason-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.62;
+}
+
+.profile-link {
+  min-height: 9.5rem;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.profile-link:hover {
+  transform: none;
+  border-color: rgb(116 43 57 / 0.24);
+  box-shadow: var(--shadow-soft);
+}
+
+.profile-link span {
+  align-self: end;
+  color: var(--color-text-primary);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.profile-link strong {
+  margin-top: 0.7rem;
+}
+
+.contact-section--location {
+  background: #fff;
+}
+
+.location-copy {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 62rem;
+}
+
+.location-copy p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  line-height: 1.72;
+}
+
+@media (min-width: 760px) {
+  .contact-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
+  }
+
+  .reasons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .reasons-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .contact-section--split,
+  .contact-section--location {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-hero h1,
+  .contact-section h2 {
+    max-width: 100%;
+  }
+
+  .contact-card {
+    min-height: 0;
+  }
+}
+
+/* v2 */
+.contact-card { align-self: center; }
+</style>

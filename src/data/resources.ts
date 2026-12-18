@@ -18,3 +18,24 @@ export const concepts = [
     href: '/khai-niem/ona/do-trung-tam/',
   },
 ] as const;
+
+export const conceptsEn = [
+  {
+    label: 'ONA basics',
+    title: 'Organizational network analysis',
+    description: 'Mapping relationships to support people management, collaboration and change management.',
+    href: '/en/concepts/organizational-network-analysis/',
+  },
+  {
+    label: 'AI adoption',
+    title: 'AI Champions',
+    description: 'The role of trusted colleagues when an organization rolls out AI.',
+    href: '/en/concepts/ai-champions/',
+  },
+  {
+    label: 'Network metrics',
+    title: 'Centrality',
+    description: 'Four metrics for reading a person’s position, bridging role and influence in a network.',
+    href: '/en/concepts/ona/centrality/',
+  },
+] as const;

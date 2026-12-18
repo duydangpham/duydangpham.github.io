@@ -1,17 +1,24 @@
 ---
 interface Props { currentPath: string; title: string; }
 const { currentPath, title } = Astro.props;
-const groups = [
-  { href: '/khai-niem/', label: 'Khái niệm' },
-  { href: '/goc-nhin/', label: 'Góc nhìn' },
-  { href: '/cong-bo-khoa-hoc/', label: 'Công bố khoa học' },
-];
+const en = currentPath.startsWith('/en/');
+const groups = en
+  ? [
+      { href: '/en/concepts/', label: 'Concepts' },
+      { href: '/en/insights/', label: 'Insights' },
+      { href: '/en/publications/', label: 'Publications' },
+    ]
+  : [
+      { href: '/khai-niem/', label: 'Khái niệm' },
+      { href: '/goc-nhin/', label: 'Góc nhìn' },
+      { href: '/cong-bo-khoa-hoc/', label: 'Công bố khoa học' },
+    ];
 const group = groups.find((item) => currentPath.startsWith(item.href));
 ---
 {group && (
-  <nav class="container resource-breadcrumbs" aria-label="Đường dẫn tài nguyên">
+  <nav class="container resource-breadcrumbs" aria-label={en ? 'Resources breadcrumb' : 'Đường dẫn tài nguyên'}>
     <ol>
-      <li><a href="/tai-nguyen/">Tài nguyên</a></li>
+      <li><a href={en ? '/en/resources/' : '/tai-nguyen/'}>{en ? 'Resources' : 'Tài nguyên'}</a></li>
       {currentPath !== group.href && <li><a href={group.href}>{group.label}</a></li>}
       <li aria-current="page">{title}</li>
     </ol>

@@ -1,0 +1,635 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { personSchema } from '../../data/schema-person';
+
+const title = 'Teaching & speaking';
+const description =
+  'Dr. Duy Dang-Pham teaches, speaks and runs corporate training on AI, automation, information security and organizational management.';
+const canonicalUrl = '/en/teaching/';
+
+const heroImages = {
+  workshop: '/images/dao-tao/hero-workshop-720x900.jpg',
+  seminar: '/images/dao-tao/hero-seminar-720x430.jpg',
+  corporate: '/images/dao-tao/hero-corporate-training-720x430.jpg',
+};
+
+const academicHomes = [
+  {
+    name: 'RMIT Vietnam',
+    role: 'Senior Lecturer · Associate Head of Department',
+    text: 'Teaching information systems, organizational analysis and data-driven decision-making.',
+    meta: 'Undergraduate · Postgraduate · Research',
+    imageLabel: 'A class on the RMIT campus',
+    image: '/images/dao-tao/academic-rmit-720x480.jpg',
+  },
+  {
+    name: 'Western Sydney University Vietnam',
+    role: 'Visiting Lecturer · MBA',
+    text: 'Teaching MBA students about digital innovation, AI strategy and change management.',
+    meta: 'MBA · Executive learning',
+    imageLabel: 'An MBA class or workshop',
+    image: '/images/dao-tao/academic-western-sydney-720x480.jpg',
+  },
+  {
+    name: 'FPT School of Business',
+    role: 'Guest lecturer and speaker',
+    text: 'Guest talks on AI, digital transformation and leadership.',
+    meta: 'Business school · Seminar',
+    imageLabel: 'A seminar or panel discussion',
+    image: '/images/dao-tao/academic-fpt-school-of-business-720x480.jpg',
+  },
+  {
+    name: 'Gonzaga University',
+    role: 'Fulbright Scholar-in-Residence 2024',
+    text: 'Academic exchange on AI strategy, organizational network analysis and digital transformation.',
+    meta: 'Fulbright · Spokane, USA',
+    imageLabel: 'Fulbright residency at Gonzaga University',
+    image: '/images/dao-tao/academic-gonzaga-720x480.jpg',
+  },
+];
+
+const trainingTracks = [
+  {
+    title: 'AI for leaders',
+    text: 'Pick the problems worth solving first, assess how ready the organization is, and decide how results will be measured.',
+    tag: 'Strategy',
+  },
+  {
+    title: 'AI and process automation',
+    text: 'Hands-on practice with real work situations, from writing prompts to designing automated workflows and testing AI agents.',
+    tag: 'Hands-on',
+  },
+  {
+    title: 'Leading change in organizations',
+    text: 'Use organizational network analysis (ONA) to identify the people colleagues trust and build a support network around them. AI Champion programs are one example.',
+    tag: 'Change management',
+    links: [
+      {
+        label: 'AI Champions',
+        href: '/en/concepts/ai-champions/',
+      },
+      {
+        label: 'Organizational network analysis',
+        href: '/en/concepts/organizational-network-analysis/',
+      },
+    ],
+  },
+  {
+    title: 'Information security and digital risk',
+    text: 'Spot data risks and set technology use guidelines that fit the way people work.',
+    tag: 'Security',
+  },
+];
+
+const gallerySlots = [
+  {
+    label: 'In the classroom',
+    image: '/images/dao-tao/gallery-classroom-720x540.jpg',
+  },
+  {
+    label: 'Panels and seminars',
+    image: '/images/dao-tao/gallery-panel-public-seminar-720x540.jpg',
+  },
+  {
+    label: 'Executive workshops',
+    image: '/images/dao-tao/gallery-executive-workshop-720x540.jpg',
+  },
+  {
+    label: 'Corporate training',
+    image: '/images/dao-tao/gallery-corporate-training-720x540.jpg',
+  },
+  {
+    label: 'Fulbright at Gonzaga',
+    image: '/images/dao-tao/gallery-fulbright-gonzaga-720x540.jpg',
+  },
+  {
+    label: 'Hands-on AI sessions',
+    image: '/images/dao-tao/gallery-ai-practice-720x540.jpg',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  jsonLd={personSchema}
+>
+  <div class="container training-page">
+    <header class="training-hero">
+      <div class="training-hero__copy">
+        <p class="training-eyebrow">Teaching &amp; speaking</p>
+        <h1>Training on AI, technology and how organizations work</h1>
+        <p class="training-hero__lead">I teach at university, speak at conferences and design programs for companies around the problems their teams are actually facing.</p>
+        <div class="training-hero__actions">
+          <a class="btn btn--primary" href="/en/contact/">Discuss a training need</a>
+          <a class="btn btn--secondary" href="#training-topics">See training topics</a>
+        </div>
+      </div>
+
+      <div class="hero-collage" aria-label="Photos from teaching and training">
+        <div class="photo-slot photo-slot--large photo-slot--portrait">
+          <img src={heroImages.workshop} alt="Teaching a workshop" loading="eager" />
+          <strong>Teaching &amp; workshops</strong>
+        </div>
+        <div class="photo-slot photo-slot--portrait">
+          <img src={heroImages.seminar} alt="A seminar and public talk" loading="lazy" />
+          <strong>Seminars</strong>
+        </div>
+        <div class="photo-slot photo-slot--accent photo-slot--portrait">
+          <img src={heroImages.corporate} alt="AI training for a company" loading="lazy" />
+          <strong>Corporate training</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="training-section training-section--intro">
+      <div>
+        <h2>Ways I teach and share</h2>
+      </div>
+      <div class="format-grid">
+        <article>
+          <h3>University teaching</h3>
+          <p>Undergraduate and MBA teaching, and research supervision.</p>
+        </article>
+        <article>
+          <h3>Talks and panels</h3>
+          <p>Keynotes and talks at conferences, panel discussions and corporate events.</p>
+        </article>
+        <article>
+          <h3>Corporate training</h3>
+          <p>Workshops for leaders and teams, with exercises built on real workflows.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="training-section" id="training-topics" aria-labelledby="training-topics-heading">
+      <div class="section-header">
+        <h2 id="training-topics-heading">Corporate training topics</h2>
+        <p class="section-lead">Content and exercises are adapted to participants’ roles, their current workflows and the company’s goals.</p>
+      </div>
+
+      <div class="training-track-grid">
+        {trainingTracks.map((track) => (
+          <article class="training-track">
+            <span>{track.tag}</span>
+            <h3>{track.title}</h3>
+            <p>{track.text}</p>
+            {track.links && (
+              <div class="training-track__links">
+                {track.links.map((link) => <a href={link.href}>{link.label} →</a>)}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="training-section" id="academic">
+      <div class="section-header">
+        <h2>Teaching experience</h2>
+      </div>
+
+      <div class="academic-carousel" aria-label="Universities and institutions">
+        {academicHomes.map((item) => (
+          <article class="academic-card">
+            <div class="academic-card__image">
+              <img src={item.image} alt={item.imageLabel} loading="lazy" />
+            </div>
+            <div class="academic-card__body">
+              <p class="academic-card__meta">{item.meta}</p>
+              <h3>{item.name}</h3>
+              <strong>{item.role}</strong>
+              <p>{item.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="training-section teaching-section">
+      <div class="section-header">
+        <p class="training-eyebrow">Teaching &amp; supervision</p>
+        <h2>Courses and supervision at RMIT</h2>
+        <p class="section-lead">
+          I teach from undergraduate to MBA level and supervise postgraduate research at RMIT.
+        </p>
+      </div>
+      <div class="teaching-copy">
+        <p>
+          At The Business School (2021–present), I teach <strong>Technology Futures</strong> (MBA),{' '}
+          <strong>Business Information Systems</strong> and <strong>Organisational Analysis</strong>.
+          Students practice evaluating technology and analyzing data to make decisions.
+        </p>
+        <p>
+          Before that, at the School of Science, Engineering &amp; Technology (2018–2021), I taught{' '}
+          <strong>Machine Learning</strong>, <strong>Data Structures &amp; Algorithms</strong>,{' '}
+          <strong>User-centred Design</strong> and <strong>Technology Leadership</strong>. My teaching
+          career began at the School of Business IT &amp; Logistics, RMIT Melbourne (2014–2017),
+          with courses in logistics and supply chain management.
+        </p>
+        <p>
+          I have supervised <strong>11 PhD candidates</strong> in Management, Business and Computer Science,
+          five of whom completed between 2022 and 2026. I also supervise capstone projects run with
+          industry and research partners.
+        </p>
+      </div>
+    </section>
+
+    <section class="training-section">
+      <div class="section-header">
+        <p class="training-eyebrow">Gallery</p>
+        <h2>Classes, conferences and hands-on sessions</h2>
+      </div>
+
+      <div class="gallery-strip" aria-label="Training photo gallery">
+        {gallerySlots.map((slot) => (
+          <div class="gallery-slot">
+            <img src={slot.image} alt={slot.label} loading="lazy" />
+            <strong>{slot.label}</strong>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="training-cta">
+      <h2>Let’s talk about training or a speaking engagement</h2>
+      <p>Tell me who the audience is, what you want to achieve and your timing, and we can choose the right content together.</p>
+      <a class="btn btn--primary" href="/en/contact/">Get in touch about a program</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+.training-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.training-hero,
+.training-section,
+.training-cta {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.72);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.training-hero {
+  display: grid;
+  gap: clamp(1.2rem, 3vw, 2rem);
+  align-items: stretch;
+  min-height: min(760px, calc(100vh - 8rem));
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+.training-hero__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.training-eyebrow {
+  margin-bottom: 0.7rem;
+  color: var(--color-primary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.training-hero h1 {
+  max-width: 15ch;
+  font-size: clamp(2.35rem, 5.6vw, 4.8rem);
+  line-height: 0.98;
+}
+
+.training-hero__lead {
+  max-width: 49rem;
+  color: var(--color-text-secondary);
+  font-size: clamp(1.02rem, 1.7vw, 1.22rem);
+  line-height: 1.68;
+}
+
+.training-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.45rem;
+}
+
+.hero-collage {
+  display: grid;
+  min-height: 410px;
+  gap: 0.75rem;
+  grid-template-columns: 1fr 0.72fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.photo-slot,
+.gallery-slot,
+.academic-card__image {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: end;
+  min-height: 12rem;
+  padding: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.72);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 24% 18%, rgb(116 43 57 / 0.2), transparent 30%),
+    radial-gradient(circle at 80% 12%, rgb(185 137 68 / 0.2), transparent 24%),
+    linear-gradient(135deg, rgb(20 24 33 / 0.06), rgb(255 255 255 / 0.68));
+  color: var(--color-text-primary);
+}
+
+.photo-slot img,
+.gallery-slot img,
+.academic-card__image img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-slot::after,
+.gallery-slot::after,
+.academic-card__image::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgb(20 24 33 / 0.06), rgb(20 24 33 / 0.58));
+  content: '';
+  pointer-events: none;
+}
+
+.photo-slot::before,
+.gallery-slot::before,
+.academic-card__image::before {
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px dashed rgb(20 24 33 / 0.16);
+  border-radius: 14px;
+  content: '';
+  pointer-events: none;
+  z-index: 2;
+}
+
+.photo-slot--large {
+  grid-row: 1 / -1;
+}
+
+.photo-slot--accent {
+  background: #fff;
+}
+
+.photo-slot strong,
+.gallery-slot strong {
+  position: relative;
+  z-index: 3;
+  max-width: 12rem;
+  color: #fff;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.1;
+}
+
+.training-section,
+.training-cta {
+  padding: clamp(1.15rem, 2.6vw, 1.8rem);
+}
+
+.training-section--intro {
+  display: grid;
+  gap: 1rem;
+}
+
+.training-section h2,
+.training-cta h2 {
+  max-width: 17ch;
+  margin-bottom: 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.65rem);
+}
+
+.section-header {
+  max-width: 52rem;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  max-width: 28ch;
+}
+
+.section-lead {
+  max-width: 42rem;
+  margin: 0.55rem 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.format-grid,
+.training-track-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.format-grid article,
+.training-track,
+.academic-card {
+  border: 1px solid rgb(20 24 33 / 0.1);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.62);
+  color: var(--color-text-primary);
+}
+
+.format-grid article,
+.training-track {
+  padding: 1rem;
+}
+
+.training-track {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+
+.training-track span,
+.academic-card__meta {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.format-grid h3,
+.training-track h3 {
+  margin: 0.5rem 0;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+}
+
+.format-grid p,
+.training-track p,
+.academic-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.62;
+}
+
+.training-track__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.8rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.training-track__links a {
+  color: var(--color-primary-dark);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+.teaching-section {
+  background: #fff;
+}
+
+.teaching-copy {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.teaching-copy p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.74;
+}
+
+.teaching-copy strong {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.academic-carousel,
+.gallery-strip {
+  display: grid;
+  grid-auto-columns: minmax(280px, 35vw);
+  grid-auto-flow: column;
+  align-items: stretch;
+  gap: 0.85rem;
+  overflow-x: auto;
+  padding: 0.1rem 0 0.75rem;
+  scroll-snap-type: x proximity;
+}
+
+.academic-card,
+.gallery-slot {
+  scroll-snap-align: start;
+}
+
+.academic-card {
+  overflow: hidden;
+  display: grid;
+  height: 31rem;
+  grid-template-rows: 14rem minmax(0, 1fr);
+}
+
+.academic-card__image {
+  min-height: 14rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.academic-card__body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.academic-card h3 {
+  margin: 0.3rem 0 0.45rem;
+  font-size: clamp(1.45rem, 2.1vw, 1.8rem);
+}
+
+.academic-card strong {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+.training-track-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.gallery-strip {
+  grid-auto-columns: minmax(230px, 28vw);
+}
+
+.gallery-slot {
+  min-height: 15rem;
+}
+
+.training-cta {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+  background: #fff;
+}
+
+@media (min-width: 820px) {
+  .training-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.76fr);
+  }
+
+  .training-section--intro {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    align-items: center;
+  }
+
+  .format-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .training-hero {
+    min-height: auto;
+  }
+
+  .hero-collage {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .photo-slot--large {
+    grid-row: auto;
+  }
+
+  .photo-slot--portrait img {
+    object-position: center 18%;
+  }
+
+  .academic-carousel,
+  .gallery-strip {
+    grid-auto-columns: minmax(245px, 82vw);
+  }
+
+  .academic-card {
+    height: 32rem;
+  }
+}
+</style>

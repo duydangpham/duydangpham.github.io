@@ -1,0 +1,494 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { personSchema } from '../../data/schema-person';
+
+const title = 'Research';
+const description =
+  'Dr. Duy Dang-Pham’s research on organizational network analysis, AI Champions, information security governance and digital transformation.';
+const canonicalUrl = '/en/research/';
+const researchHeroImage = '/images/nghien-cuu/hero-research-map-900x900.jpg';
+
+const researchAreas = [
+  {
+    id: 'ona',
+    index: '01',
+    title: 'Organizational network analysis',
+    subtitle: 'Who shares knowledge, and who connects the teams?',
+    text: 'I study how to identify influential people, knowledge bottlenecks and bridges between groups, to support people management and change management.',
+    href: '/en/concepts/organizational-network-analysis/',
+    cta: 'About ONA',
+    tone: 'network',
+  },
+  {
+    id: 'ai-champions',
+    index: '02',
+    title: 'AI Champion programs',
+    subtitle: 'Putting AI to work through the people others listen to.',
+    text: 'One application of ONA is finding the people colleagues trust to help them bring AI into their work.',
+    href: '/en/concepts/ai-champions/',
+    cta: 'About AI Champions',
+    tone: 'ai',
+  },
+  {
+    id: 'infosec',
+    index: '03',
+    title: 'Information security governance',
+    subtitle: 'What shapes security behavior?',
+    text: 'I study how organizational culture affects compliance with security policies, and how to improve behavior using data.',
+    href: '/en/publications/',
+    cta: 'See publications',
+    tone: 'security',
+  },
+  {
+    id: 'digital-transformation',
+    index: '04',
+    title: 'Digital transformation',
+    subtitle: 'Technology changes organizations through people.',
+    text: 'I am interested in how organizations in emerging markets adopt technology, learn, transfer knowledge and work through social bottlenecks when rolling out digital systems, data and AI.',
+    href: '/en/contact/',
+    cta: 'Discuss a collaboration',
+    tone: 'transformation',
+  },
+];
+
+const methods = [
+  {
+    title: 'Quantitative',
+    text: 'Surveys, structural equation modeling, regression, multi-group analysis and statistical testing.',
+  },
+  {
+    title: 'Network science',
+    text: 'Social network analysis, multiplex ONA, betweenness centrality, community detection and network visualization.',
+  },
+  {
+    title: 'Qualitative',
+    text: 'Semi-structured interviews, case studies, thematic analysis and grounded theory.',
+  },
+  {
+    title: 'Mixed methods',
+    text: 'Combining surveys, interviews and network data to analyze each context in depth.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  jsonLd={personSchema}
+>
+  <div class="container research-page">
+    <header class="research-hero">
+      <div class="research-hero__copy">
+        <p class="research-eyebrow">Research</p>
+        <h1>Organizational networks and technology adoption</h1>
+        <p class="research-hero__lead">I study how organizations in Vietnam and Southeast Asia share knowledge, adopt AI, govern information security and go through digital transformation.</p>
+        <div class="research-actions">
+          <a class="btn btn--primary" href="/en/publications/">See publications</a>
+          <a class="btn btn--secondary" href="/en/contact/">Discuss a research collaboration</a>
+        </div>
+      </div>
+
+      <div class="research-map" aria-label="Map of research themes">
+        <img src={researchHeroImage} alt="" aria-hidden="true" loading="eager" />
+        <div class="research-map__core">
+          <span>Network</span>
+          <strong>People · Technology · Decisions</strong>
+        </div>
+        <div class="research-map__node research-map__node--one">ONA</div>
+        <div class="research-map__node research-map__node--two">AI</div>
+        <div class="research-map__node research-map__node--three">Security</div>
+        <div class="research-map__node research-map__node--four">Digital</div>
+      </div>
+    </header>
+
+    <section class="research-section">
+      <div class="section-header">
+        <p class="research-eyebrow">Four research strands</p>
+        <h2>Research themes</h2>
+        <p class="research-lead">
+          I look at how relationships and trust between colleagues shape the way technology gets adopted.
+        </p>
+      </div>
+
+      <div class="area-carousel" aria-label="Four research strands">
+        {researchAreas.map((area) => (
+          <article class={`area-card area-card--${area.tone}`} id={area.id}>
+            <span>{area.index}</span>
+            <h3>{area.title}</h3>
+            <strong>{area.subtitle}</strong>
+            <p>{area.text}</p>
+            <a href={area.href}>{area.cta} →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="research-section research-section--split">
+      <div>
+        <p class="research-eyebrow">Methods</p>
+        <h2>Research methods</h2>
+      </div>
+      <div class="methods-grid">
+        {methods.map((method) => (
+          <article class="method-card">
+            <h3>{method.title}</h3>
+            <p>{method.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="research-cta">
+      <p class="research-eyebrow">From research to practice</p>
+      <h2>Publications and research collaboration</h2>
+      <div class="research-actions">
+          <a class="btn btn--primary" href="/en/publications/">See publications</a>
+          <a class="btn btn--secondary" href="/en/contact/">Discuss a research collaboration</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+.research-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.research-hero,
+.research-section,
+.research-cta {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.72);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.research-hero {
+  display: grid;
+  gap: clamp(1.2rem, 3vw, 2rem);
+  align-items: stretch;
+  min-height: min(760px, calc(100vh - 8rem));
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+.research-hero__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.research-eyebrow {
+  margin-bottom: 0.7rem;
+  color: var(--color-primary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.research-hero h1 {
+  max-width: 14ch;
+  font-size: clamp(2.35rem, 5.6vw, 4.85rem);
+  line-height: 0.98;
+}
+
+.research-hero__lead {
+  max-width: 52rem;
+  color: var(--color-text-secondary);
+  font-size: clamp(1.02rem, 1.7vw, 1.22rem);
+  line-height: 1.68;
+}
+
+.research-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.45rem;
+}
+
+.research-map {
+  position: relative;
+  overflow: hidden;
+  min-height: 410px;
+  border: 1px solid rgb(20 24 33 / 0.1);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.research-map img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+  filter: saturate(0.85);
+  display: none; /* v2: ảnh nền hiện là ảnh giữ chỗ, ẩn đi cho tới khi có ảnh thật */
+}
+
+.research-map::before,
+.research-map::after,
+.research-map__core,
+.research-map__node {
+  position: absolute;
+}
+
+.research-map::before,
+.research-map::after {
+  inset: 18%;
+  border: 1px solid rgb(20 24 33 / 0.1);
+  border-radius: 50%;
+  content: '';
+}
+
+.research-map::after {
+  inset: 31%;
+}
+
+.research-map__core,
+.research-map__node {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.research-map__core {
+  top: 50%;
+  left: 50%;
+  width: 11.5rem;
+  min-height: 7rem;
+  transform: translate(-50%, -50%);
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.76);
+  box-shadow: var(--shadow-soft);
+}
+
+.research-map__core span {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.research-map__core strong {
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.research-map__node {
+  width: 5.4rem;
+  height: 5.4rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.82);
+  color: var(--color-primary-dark);
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+}
+
+.research-map__node--one { top: 12%; left: 16%; }
+.research-map__node--two { top: 14%; right: 14%; }
+.research-map__node--three { right: 18%; bottom: 12%; }
+.research-map__node--four { bottom: 14%; left: 14%; }
+
+.research-section,
+.research-cta {
+  padding: clamp(1.15rem, 2.6vw, 1.8rem);
+}
+
+.research-section--split {
+  display: grid;
+  gap: 1rem;
+}
+
+.research-section h2,
+.research-cta h2 {
+  max-width: 18ch;
+  margin-bottom: 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.65rem);
+}
+
+.section-header {
+  max-width: 54rem;
+  margin-bottom: 1rem;
+}
+
+.research-lead {
+  max-width: 44rem;
+  margin: 0.55rem 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.area-carousel {
+  display: grid;
+  grid-auto-columns: minmax(280px, 35vw);
+  grid-auto-flow: column;
+  gap: 0.85rem;
+  overflow-x: auto;
+  padding: 0.1rem 0 0.75rem;
+  scroll-snap-type: x proximity;
+}
+
+.area-card,
+.archetype-card,
+.method-card {
+  border: 1px solid rgb(20 24 33 / 0.1);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.62);
+  color: var(--color-text-primary);
+}
+
+.area-card {
+  display: grid;
+  min-height: 25rem;
+  align-content: start;
+  padding: 1rem;
+  scroll-snap-align: start;
+}
+
+.area-card--network { --area-glow: rgb(62 86 119 / 0.13); }
+.area-card--ai { --area-glow: rgb(185 137 68 / 0.2); }
+.area-card--security { --area-glow: rgb(116 43 57 / 0.14); }
+.area-card--transformation { --area-glow: rgb(93 120 90 / 0.16); }
+
+.area-card span,
+.method-card h3 {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.area-card h3 {
+  margin: 0.65rem 0 0.45rem;
+  font-size: clamp(1.42rem, 2.2vw, 1.8rem);
+}
+
+.area-card strong {
+  display: block;
+  margin-bottom: 0.75rem;
+  line-height: 1.35;
+}
+
+.area-card p,
+.archetype-card p,
+.method-card p {
+  color: var(--color-text-secondary);
+  line-height: 1.62;
+}
+
+.area-card a {
+  align-self: end;
+  width: fit-content;
+  color: var(--color-primary-dark);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+.layer-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.layer-cloud span {
+  padding: 0.62rem 0.8rem;
+  border: 1px solid rgb(20 24 33 / 0.1);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.72);
+  color: var(--color-primary-dark);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.archetype-grid,
+.methods-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.archetype-card,
+.method-card {
+  padding: 1rem;
+}
+
+.archetype-card h3 {
+  margin-bottom: 0.55rem;
+  color: var(--color-primary);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+}
+
+.method-card h3 {
+  margin-bottom: 0.55rem;
+}
+
+.archetype-card p,
+.method-card p {
+  margin: 0;
+}
+
+.research-cta {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+  background: #fff;
+}
+
+@media (min-width: 820px) {
+  .research-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.76fr);
+  }
+
+  .research-section--split {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    align-items: center;
+  }
+
+  .archetype-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .methods-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .methods-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .research-hero {
+    min-height: auto;
+  }
+
+  .research-map {
+    min-height: 320px;
+  }
+
+  .research-map__node {
+    width: 4.8rem;
+    height: 4.8rem;
+  }
+
+  .area-carousel {
+    grid-auto-columns: minmax(245px, 82vw);
+  }
+}
+</style>

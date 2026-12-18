@@ -1,0 +1,64 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { AMBROSIA_ID, serviceNode, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/ambrosia/dining/';
+const title = 'Food at Ambrosia: set menus, buffets, cocktails and tea breaks';
+const description =
+  'Contemporary Vietnamese cuisine from the team behind Dining Room (since 2014). Set menus, buffets, cocktails and tea breaks, designed around your budget and each guest’s vegetarian, allergy or religious requirements.';
+
+const formats = [
+  { title: 'Set menu', text: 'Dishes served course by course, for lunch or dinner. Ideal for client dinners and seated meals.' },
+  { title: 'Buffet', text: 'A spread guests help themselves to, adjusted to each client’s price package.' },
+  { title: 'Cocktail', text: 'Small bites and drinks, perfect for a launch or for networking after a conference.' },
+  { title: 'Tea break', text: 'Pastries, fruit, tea and coffee between sessions, included with half-day or full-day meeting packages.' },
+];
+
+const custom = [
+  { title: 'Vegetarian', text: 'Dedicated vegetarian menus for the whole table or for just a few guests.' },
+  { title: 'Allergies and diets', text: 'Tell us in advance about any allergies or special diets, and the kitchen will make dishes just for those guests.' },
+  { title: 'Religious requirements', text: 'The kitchen prepares food in line with each guest’s religious practice.' },
+  { title: 'To your budget', text: 'Tell us your budget per guest, and Ambrosia will propose a menu to match. Sample menu groups are available for party packages.' },
+];
+
+const walkin = [
+  'Beyond events, Ambrosia also takes dinner reservations. The kitchen cooks to order for each booking and sources seasonal ingredients such as seafood and fresh flowers, so every dish that reaches your table is prepared especially for your group.',
+  'Dinner works best for groups of 10 or more, all dining together, for example when you are hosting clients or partners. Book a few days ahead so the kitchen can offer the fullest menu.',
+  'Some menus are on Ambrosia’s Google Maps listing if you would like a preview.',
+];
+
+const faqs: FaqItem[] = [
+  { question: 'What kind of food does Ambrosia serve?', answer: 'Contemporary Vietnamese cuisine, cooked by the team behind Dining Room (since 2014). Menus are designed for each occasion and each guest.' },
+  { question: 'Is there a vegetarian menu?', answer: 'Yes. Ambrosia also caters for allergies, special diets and religious requirements; just let us know in advance.' },
+  { question: 'Do you cater events elsewhere?', answer: 'Yes. Ambrosia caters anywhere, with travel costs based on distance. Tea breaks at offices around District 1 come with free basic setup for 15 guests or more. Off-site buffets have their own packages, quoted by guest count.' },
+  { question: 'Can I bring my own team?', answer: 'Yes. You can bring your own decor agency, photographer or MC. All food and drink is handled by the Ambrosia kitchen.' },
+  { question: 'How are menus priced?', answer: 'By package, with different prices for lunch and dinner. The quickest way is to tell Ambrosia your budget per guest and get a proposal.' },
+];
+---
+
+<SubPageV2
+  pillar="ambrosia"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Ambrosia', path: '/en/ambrosia/' }}
+  crumbTitle="Food & drink"
+  hero={{
+    eyebrow: 'Ambrosia · Food & drink',
+    title: 'Contemporary Vietnamese food, cooked for each table',
+    lead: 'Ambrosia’s kitchen is run by the team behind Dining Room, who have been cooking for guests since 2014. Menus are built around the occasion, your budget and the people at the table.',
+    image: '/images/su-kien/hero-cuisine-720x430.jpg',
+    imageAlt: 'Contemporary Vietnamese dishes at Ambrosia',
+  }}
+  sections={[
+    { id: 'formats', eyebrow: 'Formats', title: 'Set menu, buffet, cocktail or tea break?', layout: 'grid', items: formats },
+    { id: 'tailored', eyebrow: 'Tailored', title: 'Dishes made for each guest', intro: 'This is what the Ambrosia kitchen does best: a single table can have several different dishes for vegetarians, guests with allergies or those with dietary restrictions.', layout: 'rows', items: custom, tint: true },
+    { id: 'dinner', eyebrow: 'Dinner', title: 'Booking dinner at Ambrosia', layout: 'prose', paragraphs: walkin },
+    { id: 'related', eyebrow: 'See also', title: 'Related information', layout: 'links', links: [['Corporate events', '/en/ambrosia/corporate-events/'], ['Private parties and weddings', '/en/ambrosia/private-parties-weddings/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="About the food"
+  closing={{ title: 'How many guests will be at your table?', text: 'Tell us the number of guests, your budget and any special dietary needs. Ambrosia will send a suggested menu.', label: 'Send a booking request' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Event dining and catering', description, AMBROSIA_ID)]}
+  webPageExtra={{ about: { '@id': AMBROSIA_ID } }}
+/>
