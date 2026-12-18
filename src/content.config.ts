@@ -54,7 +54,7 @@ const onaSchema = z.object({
     level: z.enum(['network', 'subgroup', 'node']),
     order: z.number().int().positive(),
     published: z.date(),
-    image: z.string().startsWith('/images/ona-series/'),
+    image: z.string().regex(/^\/images\/(en\/)?ona-series\//),
   });
 
 const ona = defineCollection({

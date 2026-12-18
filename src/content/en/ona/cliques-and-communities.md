@@ -4,7 +4,7 @@ description: "Telling apart a group where everyone works with everyone and a com
 level: subgroup
 order: 5
 published: 2026-12-01
-image: /images/ona-series/09-clique.webp
+image: /images/en/ona-series/09-clique.webp
 ---
 
 In organizational network analysis (ONA), a **clique** is a group in which every pair of members has a direct tie. A **community** is a group detected from the pattern of connections in the data, and it can include people who don't work directly with each other. The difference helps you choose a group to pilot a new process and find the path to roll it out to other groups.
@@ -38,13 +38,13 @@ So a community doesn't require everyone to be connected to everyone. Two people 
 At the company moving customer requests to a ticketing system, the three Customer Service people form a clique, because all three pairs work together. They could be a good group to pilot the new ticket classification rules. They talk often enough to spot and discuss exceptions quickly.
 
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/09-clique.webp" alt="Huy, Mai and Linh compare tickets to test the new classification rules within Customer Service." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/09-clique.webp" alt="Huy, Mai and Linh compare tickets to test the new classification rules within Customer Service." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 
 After the pilot, the new way of working needs to reach Operations. Now Huy and An, the only pair linking the two departments, are the right people to pass on what was learned and adjust the rules with Operations so they fit the receiving team's work.
 
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/10-clique.webp" alt="Huy gives An examples. An takes notes to adapt the classification for Operations." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/10-clique.webp" alt="Huy gives An examples. An takes notes to adapt the classification for Operations." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 
 ## The kind of change decides which structure to lean on

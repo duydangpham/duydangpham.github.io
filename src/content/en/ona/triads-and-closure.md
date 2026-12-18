@@ -4,7 +4,7 @@ description: "How to spot when three people can only coordinate through someone 
 level: subgroup
 order: 4
 published: 2026-12-01
-image: /images/ona-series/07-triad.webp
+image: /images/en/ona-series/07-triad.webp
 ---
 
 A **triad** is a group of three people in a network, considered together with the relationships between them. Triads help answer a very practical question: when three people need to coordinate, do they talk to each other directly, or does everything go through the person in the middle?
@@ -23,13 +23,13 @@ When reading the data, keep in mind that a single survey only tells you whether 
 In the team rolling out the ticketing system, Mai logs customer requests, Huy coordinates, and An checks whether Operations has the capacity to handle them. Mai works with Huy, Huy works with An, but Mai and An have no direct channel. When a ticket is missing information, the question goes from An through Huy before it reaches Mai, and the answer travels back the same way. Huy becomes a relay station, and every round of follow-up questions adds to the handling time.
 
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/07-triad.webp" alt="Mai and An don't talk directly. Huy sits between them, passing on questions about tickets." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/07-triad.webp" alt="Mai and An don't talk directly. Huy sits between them, passing on questions about tickets." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 
 The team could try splitting the work: for ticket types with clear rules, Mai and An talk directly; for cases that need priorities weighed or resources coordinated, they still go through Huy. If Mai and An really do start working together, the triad has closed for the relationship being measured. To see whether the change helps, track the number of follow-up rounds and ticket handling time before and after.
 
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/08-triad.webp" alt="Mai hands An a ticket with clear rules directly. Huy still handles tickets that need coordinating." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/08-triad.webp" alt="Mai hands An a ticket with clear rules directly. Huy still handles tickets that need coordinating." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 
 ## Direction changes the meaning

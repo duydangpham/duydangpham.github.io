@@ -4,7 +4,7 @@ description: "Degree, betweenness, closeness and eigenvector centrality explaine
 level: node
 order: 6
 published: 2026-12-01
-image: /images/ona-series/11-centrality.webp
+image: /images/en/ona-series/11-centrality.webp
 ---
 
 **Centrality** is a family of metrics that tell you where a person stands in an organization's network of relationships. Each metric answers a different question, so no single one is "the most important" in every situation. Before choosing a metric, be clear about who you are looking for:
@@ -33,13 +33,13 @@ Back to the company moving customer requests to a ticketing system. Huy (Custome
 Now suppose Operations adds a backup staff member, who only works with Binh, another Operations team member. Binh now also has three direct connections: two colleagues in his department and the new hire. By degree, Huy and Binh are equal.
 
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/11-centrality.webp" alt="Huy and Binh talk with colleagues. Each has three direct connections in this example." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/11-centrality.webp" alt="Huy and Binh talk with colleagues. Each has three direct connections in this example." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 
 Yet when someone in Customer Service needs to pass work to Operations, the shortest path still runs through Huy. So Huy has higher betweenness than Binh. Looking only at the number of connections, a manager would miss Huy's bridging role.
 
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/12-centrality.webp" alt="Huy passes tickets between the two departments, while Binh supports colleagues within Operations." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/12-centrality.webp" alt="Huy passes tickets between the two departments, while Binh supports colleagues within Operations." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 
 ## With closeness, state the direction

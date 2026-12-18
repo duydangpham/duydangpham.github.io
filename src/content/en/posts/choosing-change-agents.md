@@ -8,7 +8,7 @@ changeManagementOrder: 2
 date: 2026-12-02
 tags: ["ONA","change management","change agents","champions"]
 excerpt: "Lists nominated by department heads tend to reflect the people managers trust, not necessarily the people colleagues turn to. A study in Indian villages shows how much difference choosing the right first messengers makes."
-ogImage: "/images/quan-tri-thay-doi/chon-change-agent.webp"
+ogImage: "/images/en/change-management/choosing-change-agents.webp"
 imageAlt: "Comparison of change agents clustered in one group with change agents spread evenly across groups"
 ---
 

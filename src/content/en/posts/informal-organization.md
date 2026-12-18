@@ -8,7 +8,7 @@ changeManagementOrder: 3
 date: 2026-12-02
 tags: ["ONA","change management","informal organization"]
 excerpt: "The org chart shows who reports to whom, but not who asks whom for advice or whom people trust. Five signs that these two layers have drifted apart in your organization."
-ogImage: "/images/quan-tri-thay-doi/to-chuc-phi-chinh-thuc.webp"
+ogImage: "/images/en/change-management/informal-organization.webp"
 imageAlt: "Working relationships cutting across the branches of the formal org chart"
 ---
 

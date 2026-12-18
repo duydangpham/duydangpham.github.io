@@ -8,7 +8,7 @@ changeManagementOrder: 1
 date: 2026-12-02
 tags: ["ONA","change management","change agents","spread of change"]
 excerpt: "An overview for leaders: five questions ONA answers in a change program, from who should lead and which team to start with, to when you can say the change has taken hold."
-ogImage: "/images/quan-tri-thay-doi/ona-quan-tri-thay-doi.webp"
+ogImage: "/images/en/change-management/ona-for-change-management.webp"
 imageAlt: "Four network diagrams illustrating the diagnosis, design, rollout and reinforcement stages"
 ---
 

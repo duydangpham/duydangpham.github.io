@@ -4,7 +4,7 @@ description: "Network density tells you how closely the members of a group are c
 level: network
 order: 1
 published: 2026-12-01
-image: /images/ona-series/01-mat-do.webp
+image: /images/en/ona-series/01-mat-do.webp
 ---
 
 **Network density** tells you how many of all the possible pairs in a group are actually working together. A team of 6 people has 15 possible pairs. If a survey shows that 7 of those pairs collaborate, the density is **7/15, about 46.7%**.
@@ -41,7 +41,7 @@ That makes 7 ties in total, and a density of 46.7%. On its own, the number sugge
 Each department works very closely internally, but there is only one path between them. Every ticket that crosses departments depends on the Huy–An pair. When either of them is on leave or overloaded, handovers easily get stuck.
 
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/01-mat-do.webp" alt="Three people in each department work together. Huy hands tickets to An through the only handover point between the two departments." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/01-mat-do.webp" alt="Three people in each department work together. Huy hands tickets to An through the only handover point between the two departments." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 
 ## Using the result to improve the process
@@ -53,7 +53,7 @@ Suppose tickets passed from Customer Service to Operations are often sent back b
 3. **Track work results alongside density:** handover time, the share of tickets sent back, and the density between the two departments.
 
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/02-mat-do.webp" alt="Mai and Binh try handing over tickets to create a backup pair of contacts." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/02-mat-do.webp" alt="Mai and Binh try handing over tickets to create a backup pair of contacts." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 
 The goal is to add the connections that make work flow more smoothly. Higher density only matters if it comes with faster handling or fewer errors.

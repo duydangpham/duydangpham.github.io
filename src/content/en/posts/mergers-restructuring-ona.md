@@ -8,7 +8,7 @@ changeManagementOrder: 6
 date: 2026-12-02
 tags: ["ONA","change management","restructuring","mergers"]
 excerpt: "A new org chart can cut exactly the connections that keep work moving, and nobody notices until things start to jam. What to measure before, during and after a merger to keep your bridges."
-ogImage: "/images/quan-tri-thay-doi/sap-nhap-tai-co-cau-ona.webp"
+ogImage: "/images/en/change-management/mergers-restructuring-ona.webp"
 imageAlt: "Comparison of a network before and after a merger, when a bridging person leaves"
 ---
 

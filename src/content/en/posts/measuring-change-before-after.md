@@ -7,7 +7,7 @@ lang: "en"
 changeManagementOrder: 7
 date: 2026-12-02
 tags: ["ONA","change management","measuring change"]
-ogImage: "/images/quan-tri-thay-doi/do-luong-thay-doi-truoc-sau.webp"
+ogImage: "/images/en/change-management/measuring-change-before-after.webp"
 imageAlt: "The same group of people at two points in time, with connections spread more evenly after the intervention"
 ---
 

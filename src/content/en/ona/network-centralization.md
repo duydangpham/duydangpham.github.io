@@ -4,7 +4,7 @@ description: "Two teams can have the same number of connections but depend on a 
 level: network
 order: 2
 published: 2026-12-01
-image: /images/ona-series/03-tap-trung.webp
+image: /images/en/ona-series/03-tap-trung.webp
 ---
 
 **Network centralization** tells you whether the connections in a group are spread fairly evenly, or concentrated around a few people. High centralization means a big gap in centrality between the top person and everyone else. If the network measures handovers, that is a sign to check whether the team depends on a single contact. Low centralization means connections are spread more evenly across members.
@@ -20,10 +20,10 @@ Go back to the 6-person team moving customer requests to a ticketing system, wit
 
 <div class="ona-series-figure-pair">
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/03-tap-trung.webp" alt="In arrangement A, two groups of three work together internally and connect through the Huy and An pair." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/03-tap-trung.webp" alt="In arrangement A, two groups of three work together internally and connect through the Huy and An pair." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/04-tap-trung.webp" alt="In arrangement B, requests pile up on Huy. Both arrangements still have the same seven working relationships." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/04-tap-trung.webp" alt="In arrangement B, requests pile up on Huy. Both arrangements still have the same seven working relationships." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 </div>
 

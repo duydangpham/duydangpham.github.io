@@ -4,7 +4,7 @@ description: "Telling one-way and two-way relationships apart, to understand the
 level: subgroup
 order: 3
 published: 2026-12-01
-image: /images/ona-series/05-dyad.webp
+image: /images/en/ona-series/05-dyad.webp
 ---
 
 A **dyad** is a pair of people in a network, considered together with the relationship between them. It is the smallest unit in organizational network analysis (ONA), and often the starting point when you want to understand why a handover runs smoothly or gets stuck.
@@ -22,13 +22,13 @@ The third case is called **reciprocity**. Reciprocity is always tied to the surv
 At the company moving customer requests from email to a ticketing system, Huy (Customer Service) often asks An (Operations) about the criteria for classifying tickets. Given the survey question "In the past two weeks, who have you asked about how to classify tickets?", Huy names An, creating a tie from Huy to An. An doesn't name Huy, because An already has the guidelines and doesn't need to ask. The one-way relationship here accurately reflects how the work runs.
 
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/05-dyad.webp" alt="Huy asks An how to classify a ticket. An points Huy to the relevant section of the guidelines." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/05-dyad.webp" alt="Huy asks An how to classify a ticket. An points Huy to the relevant section of the guidelines." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 
 Change the question to "Who do you ask to confirm the context of a customer request?" and the result may flip: now An goes to Huy, because Huy works directly with the customer. The two questions measure two different kinds of relationship, so they need to be analyzed separately. Side by side, they show what each side needs from the other at the same handover point.
 
 <figure class="ona-series-figure">
-  <img src="/images/ona-series/06-dyad.webp" alt="An hands Huy a ticket and asks about the customer's context. Huy checks his notes to answer." width="960" height="1200" loading="lazy" decoding="async">
+  <img src="/images/en/ona-series/06-dyad.webp" alt="An hands Huy a ticket and asks about the customer's context. Huy checks his notes to answer." width="960" height="1200" loading="lazy" decoding="async">
 </figure>
 
 ## When a one-way relationship signals a bottleneck

@@ -8,7 +8,7 @@ changeManagementOrder: 5
 date: 2026-12-02
 tags: ["ONA","change management","ADKAR","Kotter"]
 excerpt: "ADKAR and Kotter tell you what to do. ONA tells you whom to do it with. This article shows how network data helps at each step of these two familiar models."
-ogImage: "/images/quan-tri-thay-doi/ona-adkar-kotter.webp"
+ogImage: "/images/en/change-management/ona-adkar-kotter.webp"
 imageAlt: "A network diagram linking Kotter's eight steps with the five ADKAR stages"
 ---
 

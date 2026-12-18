@@ -8,7 +8,7 @@ changeManagementOrder: 4
 date: 2026-12-02
 tags: ["ONA","change management","resistance to change"]
 excerpt: "Attitudes to change don't form in isolation: people look at the colleagues closest to them. Putting network data next to an attitude survey helps you spot pockets of skepticism before they spread."
-ogImage: "/images/quan-tri-thay-doi/khang-cu-thay-doi-mang-luoi.webp"
+ogImage: "/images/en/change-management/resistance-to-change-networks.webp"
 imageAlt: "A network showing groups that support, doubt or are undecided about a change"
 ---
 
