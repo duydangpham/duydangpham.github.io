@@ -321,15 +321,16 @@ const canonicalUrl = '/gioi-thieu/';
 
 .page-header__photo,
 .page-header__photo-fallback {
-  width: min(100%, 430px);
-  height: clamp(22rem, 31vw, 30rem);
+  width: min(100%, 400px);
+  height: auto;
+  aspect-ratio: 4 / 5;
   border: 10px solid rgb(185 137 68 / 0.22);
   border-radius: 14px;
 }
 
 .page-header__photo {
   object-fit: cover;
-  object-position: center top;
+  object-position: center 30%;
   background: var(--color-surface-soft);
   box-shadow: var(--shadow-card);
 }
@@ -630,8 +631,8 @@ const canonicalUrl = '/gioi-thieu/';
 
   .page-header__photo,
   .page-header__photo-fallback {
-    width: min(100%, 280px);
-    height: min(86vw, 23rem);
+    width: min(100%, 300px);
+    height: auto;
   }
 
   .page-header__name {
