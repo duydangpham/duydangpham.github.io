@@ -1,0 +1,687 @@
+---
+import ChangeManagementLinks from '../../../components/ChangeManagementLinks.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { createConceptPageSchema } from '../../../data/schema-concept-page';
+
+const canonicalUrl = '/en/concepts/ai-champions/';
+
+const title = 'AI Champions: who leads AI adoption from within';
+const description =
+  'AI Champions are people whose network position, credibility and influence make them well placed to drive AI adoption from the ground up in an organization.';
+
+const archetypes = [
+  {
+    index: '01',
+    name: 'Oracle',
+    label: 'A hub of knowledge',
+    metric: 'High betweenness across several layers',
+    description:
+      'The person many colleagues go to for advice, information and a second opinion. When an Oracle shares a good way of using AI, the message carries weight and spreads fast.',
+    role:
+      'Core ambassador, early tester and the go-to expert for the internal AI community.',
+    tone: 'oracle',
+  },
+  {
+    index: '02',
+    name: 'Broker',
+    label: 'A bridge across boundaries',
+    metric: 'High betweenness between communities',
+    description:
+      'The person who sits between departments or communities that rarely talk directly. Brokers carry AI use cases, language and experience across professional boundaries.',
+    role:
+      'Cross-functional knowledge transfer: connecting groups and coordinating learning across departments.',
+    tone: 'broker',
+  },
+  {
+    index: '03',
+    name: 'Silo Buster',
+    label: 'Breaking down silos',
+    metric: 'Less central within their own team, many ties across communities',
+    description:
+      'Not necessarily prominent in their own team, but they keep meaningful ties with many communities. They make sure AI practice doesn’t stay inside the pioneering groups.',
+    role:
+      'Last-mile connection: taking the program to hard-to-reach corners and making sure no team is left behind.',
+    tone: 'silo',
+  },
+];
+
+const programSteps = [
+  {
+    title: 'Diagnose the network',
+    text: 'Run a multiplex ONA survey to map the layers of relationships that matter for AI adoption.',
+  },
+  {
+    title: 'Identify the archetypes',
+    text: 'Combine betweenness and community structure to identify Oracles, Brokers and Silo Busters.',
+  },
+  {
+    title: 'Design the program',
+    text: 'Define responsibilities, training content, champion hours, recognition and success metrics.',
+  },
+  {
+    title: 'Activate the network',
+    text: 'Equip Champions with tools, use cases, communication materials and an internal community of practice.',
+  },
+  {
+    title: 'Measure the change',
+    text: 'Repeat the ONA after 6–12 months to track AI support coverage, shrinking silos and adoption levels.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Who are AI Champions?',
+    answer:
+      'AI Champions are employees whose network position and social capital let them credibly encourage colleagues to adopt AI. Their influence comes from relationships that already exist, not just from their job title.',
+  },
+  {
+    question: 'How do the three AI Champion archetypes differ?',
+    answer:
+      'Oracles are hubs of knowledge and trust; Brokers connect different communities; Silo Busters bring new practices to groups that are easily isolated. An effective program needs all three roles working together.',
+  },
+  {
+    question: 'How does ONA identify AI Champions?',
+    answer:
+      'Multi-layer survey data is turned into directed networks. Metrics such as betweenness centrality and community detection show who is actually connecting knowledge, trust and AI support in the real structure of the organization.',
+  },
+  {
+    question: 'Why do AI Champions work better than top-down directives?',
+    answer:
+      'People are more likely to try, and stick with, a new behavior when they see colleagues they trust doing it well and ready to help. AI Champions add peer-to-peer pull to leadership’s strategy and resources.',
+  },
+  {
+    question: 'How is an AI Champion program measured?',
+    answer:
+      'Beyond tool usage, a program should measure the reach of the support network, the number of teams connected, reliance on a few individuals, and changes in trust or collaboration after 6–12 months.',
+  },
+];
+
+const jsonLd = createConceptPageSchema({
+  name: 'AI Champions',
+  description,
+  url: `https://drduydangpham.com${canonicalUrl}`,
+  faqs,
+});
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  jsonLd={jsonLd}
+>
+  <div class="container champion-page">
+    <header class="champion-hero">
+      <div class="champion-hero__copy">
+        <p class="champion-eyebrow">Concepts · AI adoption</p>
+        <h1>Who are AI Champions?</h1>
+        <p class="champion-hero__lead">
+          AI Champions are the people colleagues trust, who can show them how to use AI in their work.
+        </p>
+        <div class="champion-actions">
+          <a class="btn btn--primary" href="#archetypes">Explore the three archetypes</a>
+          <a class="btn btn--secondary" href="#program">See how to design a program</a>
+        </div>
+      </div>
+
+      <div class="champion-signal" aria-label="How an AI Champion’s influence works">
+        <div class="champion-signal__orbit" aria-hidden="true">
+          <span class="signal-node signal-node--core">AI</span>
+          <span class="signal-node signal-node--one"></span>
+          <span class="signal-node signal-node--two"></span>
+          <span class="signal-node signal-node--three"></span>
+          <span class="signal-node signal-node--four"></span>
+          <span class="signal-node signal-node--five"></span>
+        </div>
+        <div class="champion-signal__legend">
+          <span><i class="legend-dot legend-dot--primary"></i>Influence</span>
+          <span><i class="legend-dot legend-dot--accent"></i>Trust</span>
+          <span><i class="legend-dot"></i>AI support</span>
+        </div>
+        <p>One AI Champion can support colleagues across several teams.</p>
+      </div>
+    </header>
+
+    <section class="champion-section champion-problem">
+      <div>
+        <p class="champion-eyebrow">The adoption gap</p>
+        <h2>Why do you need AI Champions?</h2>
+      </div>
+      <div class="champion-problem__copy">
+        <p>
+          AI adoption can stall when employees haven’t yet seen colleagues use AI well
+          for work like their own.
+        </p>
+        <p>
+          ONA helps you find trusted people who can guide their colleagues and share ways of using AI within each team.
+        </p>
+      </div>
+    </section>
+
+    <section id="archetypes" class="champion-section archetype-section">
+      <div class="champion-section__heading">
+        <p class="champion-eyebrow">Three complementary archetypes</p>
+        <h2>The three roles of an AI Champion</h2>
+        <p class="champion-section__lead">Each archetype tackles a different bottleneck in the AI adoption network.</p>
+      </div>
+
+      <div class="archetype-grid">
+        {archetypes.map((item) => (
+          <article class={`archetype-card archetype-card--${item.tone}`}>
+            <div class="archetype-card__topline">
+              <span>{item.index}</span>
+              <span>{item.label}</span>
+            </div>
+            <h3>{item.name}</h3>
+            <p class="archetype-card__metric">{item.metric}</p>
+            <p>{item.description}</p>
+            <div class="archetype-card__role">
+              <strong>Role in the program</strong>
+              <p>{item.role}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="program" class="champion-section program-section">
+      <div class="champion-section__heading">
+        <p class="champion-eyebrow">Building the program</p>
+        <h2>Five steps to designing an AI Champion program</h2>
+        <p class="champion-section__lead">Use network data to choose Champions and measure AI adoption.</p>
+      </div>
+
+      <ol class="program-roadmap">
+        {programSteps.map((step, index) => (
+          <li>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="champion-section faq-section">
+      <div class="champion-section__heading">
+        <div>
+          <p class="champion-eyebrow">Frequently asked questions</p>
+          <h2>AI Champions, explained</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <nav class="champion-related" aria-label="Related concepts">
+      <div>
+        <p class="champion-eyebrow">Keep reading</p>
+        <h2>Related concepts</h2>
+      </div>
+      <div class="champion-related__grid">
+          <a class="related-card" href="/en/concepts/organizational-network-analysis/">
+          <span>Core concept</span>
+          <strong>Organizational network analysis</strong>
+          <p>How ONA reveals influence, trust, silos and the bridges inside an organization.</p>
+        </a>
+          <a class="related-card" href="/en/concepts/ona/centrality/">
+          <span>Network metrics</span>
+          <strong>Centrality</strong>
+          <p>Four metrics for identifying a person’s position and bridging role in a network.</p>
+        </a>
+      </div>
+    </nav>
+    <ChangeManagementLinks orders={[2, 7]} />
+  </div>
+</BaseLayout>
+
+<style>
+.champion-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.champion-hero,
+.champion-section,
+.champion-related {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.74);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.champion-hero {
+  position: relative;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  min-height: min(700px, calc(100vh - 8rem));
+  align-items: stretch;
+  padding: clamp(1.3rem, 3.5vw, 3rem);
+}
+
+.champion-hero__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.champion-eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--color-primary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.champion-hero h1 {
+  max-width: 13ch;
+  margin-bottom: 1.2rem;
+  font-size: clamp(3rem, 6.6vw, 5.8rem);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.champion-hero__lead {
+  max-width: 48rem;
+  color: var(--color-text-secondary);
+  font-size: clamp(1.06rem, 1.9vw, 1.32rem);
+  line-height: 1.64;
+}
+
+.champion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.champion-signal {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  min-height: 390px;
+  align-content: end;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid rgb(116 43 57 / 0.12);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.champion-signal__orbit {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: min(78%, 340px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -58%);
+  border: 1px solid rgb(116 43 57 / 0.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2.8rem rgb(116 43 57 / 0.035),
+    0 0 0 5.6rem rgb(185 137 68 / 0.035);
+}
+
+.champion-signal__orbit::before,
+.champion-signal__orbit::after {
+  position: absolute;
+  background: rgb(116 43 57 / 0.16);
+  content: '';
+}
+
+.champion-signal__orbit::before {
+  top: 50%;
+  right: 7%;
+  left: 7%;
+  height: 1px;
+}
+
+.champion-signal__orbit::after {
+  top: 7%;
+  bottom: 7%;
+  left: 50%;
+  width: 1px;
+}
+
+.signal-node {
+  position: absolute;
+  z-index: 2;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid rgb(255 255 255 / 0.86);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 8px 20px rgb(116 43 57 / 0.28);
+}
+
+.signal-node--core {
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 4.7rem;
+  height: 4.7rem;
+  transform: translate(-50%, -50%);
+  place-items: center;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 500;
+}
+
+.signal-node--one { top: 2%; left: 47%; background: var(--color-accent); }
+.signal-node--two { top: 24%; right: 4%; }
+.signal-node--three { right: 14%; bottom: 8%; background: var(--color-accent); }
+.signal-node--four { bottom: 2%; left: 32%; }
+.signal-node--five { top: 30%; left: 2%; background: #83909f; }
+
+.champion-signal__legend {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 0.55rem;
+}
+
+.champion-signal__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #83909f;
+}
+
+.legend-dot--primary { background: var(--color-primary); }
+.legend-dot--accent { background: var(--color-accent); }
+
+.champion-signal > p {
+  position: relative;
+  z-index: 3;
+  max-width: 30ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.champion-section,
+.champion-related {
+  padding: clamp(1.3rem, 3vw, 2.3rem);
+}
+
+.champion-problem,
+.champion-related {
+  display: grid;
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+}
+
+.champion-section h2,
+.champion-related h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+}
+
+.champion-problem__copy,
+.champion-section__lead {
+  max-width: 45rem;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+.champion-problem__copy p:last-child {
+  margin-bottom: 0;
+}
+
+.champion-section__lead {
+  margin: 0.55rem 0 0;
+}
+
+.champion-section__heading {
+  margin-bottom: clamp(1.2rem, 3vw, 2rem);
+}
+
+.champion-section__heading h2 {
+  max-width: 28ch;
+}
+
+.archetype-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.archetype-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  padding: clamp(1.15rem, 2.3vw, 1.6rem);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.82);
+  box-shadow: var(--shadow-soft);
+}
+
+.archetype-card--broker { border-top-color: var(--color-accent); }
+.archetype-card--silo { border-top-color: #83909f; }
+
+.archetype-card__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.archetype-card h3 {
+  margin-bottom: 0.3rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.archetype-card__metric {
+  min-height: 3rem;
+  color: var(--color-primary) !important;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.archetype-card > p,
+.archetype-card__role p {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.archetype-card__role {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.archetype-card__role strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--color-text-primary);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.archetype-card__role p { margin: 0; font-size: 0.92rem; }
+
+.program-roadmap {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program-roadmap li {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.program-roadmap li > span {
+  color: var(--color-accent-dark);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.program-roadmap h3 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+}
+
+.program-roadmap p {
+  max-width: 52rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.faq-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.76);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  color: var(--color-text-primary);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { color: var(--color-primary); font-size: 1.35rem; content: '+'; }
+.faq-item[open] summary::after { content: '−'; }
+
+.faq-item p {
+  max-width: 65rem;
+  margin: 0;
+  padding: 0 1.2rem 1.2rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.champion-related {
+  align-items: end;
+}
+
+.champion-related__grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.related-card {
+  display: block;
+  padding: 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.78);
+  box-shadow: var(--shadow-soft);
+}
+
+.related-card > span {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.related-card strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+}
+
+.related-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.related-card:hover {
+  transform: none;
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+@media (min-width: 780px) {
+  .champion-problem,
+  .champion-related {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .archetype-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .program-roadmap li {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    padding: 1.5rem 0;
+  }
+
+  .champion-related__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .champion-hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .champion-hero h1 { max-width: 11ch; }
+  .champion-actions .btn { width: 100%; }
+  .champion-signal { min-height: 340px; }
+  .archetype-card__topline { margin-bottom: 1.5rem; }
+}
+</style>

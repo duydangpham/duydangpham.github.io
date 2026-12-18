@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChangeManagementCta from '../../../components/ChangeManagementCta.astro';
+import InsightPostCards from '../../../components/InsightPostCards.astro';
+import {
+  changeManagementDescriptionEn,
+  changeManagementPathEn,
+  changeManagementTitleEn,
+  getChangeManagementPostsEn,
+  getPublishedPostsEn,
+} from '../../../utils/posts-en';
+
+const posts = getChangeManagementPostsEn(await getPublishedPostsEn());
+---
+
+<BaseLayout title={changeManagementTitleEn} description={changeManagementDescriptionEn} lang="en" canonicalUrl={changeManagementPathEn}>
+  <section class="container change-management">
+    <h1>{changeManagementTitleEn}</h1>
+    <p class="lead">{changeManagementDescriptionEn}</p>
+    <div class="change-management__posts">
+      <InsightPostCards posts={posts} featuredId={posts[0]?.id} headingLevel={2} />
+    </div>
+    <ChangeManagementCta />
+  </section>
+</BaseLayout>
+
+<style>
+  .change-management { padding-block: 1.5rem 3rem; }
+  .lead { max-width: 66ch; }
+  h1 { text-wrap: balance; }
+  .change-management__posts { margin-block: 2rem; }
+</style>

@@ -1,0 +1,89 @@
+---
+import { render } from 'astro:content';
+import { createBlogPostSchema } from '../../../data/schema-blog-post';
+import { createFaqSchema } from '../../../data/schema-faq';
+import PostLayout from '../../../layouts/PostLayout.astro';
+import {
+  changeManagementPathEn,
+  changeManagementTitleEn,
+  estimateReadingTimeMinutes,
+  getChangeManagementPostsEn,
+  getPostFaqEn,
+  getPostRouteSlugEn,
+  getPostUrlEn,
+  getPublishedPostsEn,
+  insightsIndexUrlEn,
+  type PostEnEntry,
+} from '../../../utils/posts-en';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPostsEn();
+
+  return posts.map((post) => ({
+    params: { slug: getPostRouteSlugEn(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props as { post: PostEnEntry };
+const canonicalUrl = getPostUrlEn(post);
+const { Content, headings } = await render(post);
+const readingTime = estimateReadingTimeMinutes(post.body);
+
+const isSeriesPost = post.data.changeManagementOrder !== undefined;
+const seriesPosts = isSeriesPost ? getChangeManagementPostsEn(await getPublishedPostsEn()) : [];
+const faq = isSeriesPost ? getPostFaqEn(post.body ?? '') : [];
+const metaDescription = post.data.excerpt ?? post.data.description;
+const article = createBlogPostSchema({
+  title: post.data.title,
+  description: metaDescription,
+  url: `https://drduydangpham.com${canonicalUrl}`,
+  lang: 'en',
+  type: isSeriesPost ? 'Article' : 'BlogPosting',
+  datePublished: post.data.date.toISOString(),
+  dateModified: post.data.updatedDate?.toISOString(),
+  tags: post.data.tags,
+  ogImage: post.data.ogImage
+    ? new URL(post.data.ogImage, 'https://drduydangpham.com').toString()
+    : undefined,
+});
+---
+
+<PostLayout
+  title={post.data.title}
+  description={post.data.description}
+  metaDescription={metaDescription}
+  lang="en"
+  seoTitle={post.data.seoTitle}
+  imageAlt={post.data.imageAlt}
+  category={isSeriesPost ? { title: changeManagementTitleEn, href: changeManagementPathEn } : undefined}
+  canonicalUrl={canonicalUrl}
+  publishedAt={post.data.date}
+  updatedAt={post.data.updatedDate}
+  tags={post.data.tags}
+  readingTime={readingTime}
+  backHref={insightsIndexUrlEn}
+  backLabel="Back to Insights"
+  headings={headings}
+  jsonLd={faq.length > 0 ? [article, createFaqSchema(faq)] : article}
+  ogImage={post.data.ogImage}
+>
+  <Content />
+  {isSeriesPost && (
+    <Fragment slot="closing">
+      <p><a class="btn btn--primary" href="/en/netiq/">Talk to a consultant</a></p>
+      <nav aria-label="Change management series">
+        <h2><a href={changeManagementPathEn}>Change management series</a></h2>
+        <ol>
+          {seriesPosts.map((entry) => (
+            <li>
+              {entry.id === post.id
+                ? <strong aria-current="page">{entry.data.title}</strong>
+                : <a href={getPostUrlEn(entry)}>{entry.data.title}</a>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </Fragment>
+  )}
+</PostLayout>

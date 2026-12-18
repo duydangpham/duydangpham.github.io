@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { langFromPath } from '../i18n/routes';
 
 interface HeadingLike {
   depth: number;
@@ -47,7 +48,8 @@ const {
   category,
 } = Astro.props;
 
-const locale = 'vi-VN';
+const uiLang = langFromPath(Astro.url.pathname);
+const locale = uiLang === 'en' ? 'en-GB' : 'vi-VN';
 const formattedPublishedAt = new Intl.DateTimeFormat(locale, {
   year: 'numeric',
   month: 'long',
@@ -65,7 +67,7 @@ const formattedUpdatedAt = showUpdated
     }).format(updatedAt)
   : undefined;
 
-const ui = {
+const uiVi = {
   eyebrow: 'Góc nhìn',
   published: 'Xuất bản',
   updated: 'Cập nhật',
@@ -76,9 +78,38 @@ const ui = {
   contactLabel: 'Trao đổi thêm',
   closingEyebrow: 'Đọc tiếp',
   closingTitle: 'Một góc nhìn tốt nên mở ra thêm câu hỏi.',
+  meta: 'Thông tin bài viết',
+  duration: 'Thời lượng',
+  topics: 'Chủ đề bài viết',
+  toTop: 'Về đầu bài',
+  researchHref: '/nghien-cuu/',
+  contactHref: '/lien-he/',
   closingBody:
     'Nếu bài viết này chạm vào một vấn đề bạn đang quan tâm trong tổ chức, lớp học, hay nghiên cứu, mình rất vui được tiếp tục cuộc trò chuyện.',
 };
+
+const uiEn = {
+  eyebrow: 'Insights',
+  published: 'Published',
+  updated: 'Updated',
+  readingTime: 'min read',
+  toc: 'In this article',
+  backToInsights: 'Back to Insights',
+  researchLabel: 'Research',
+  contactLabel: 'Get in touch',
+  closingEyebrow: 'Keep reading',
+  closingTitle: 'A good insight should leave you with new questions.',
+  meta: 'Article details',
+  duration: 'Reading time',
+  topics: 'Article topics',
+  toTop: 'Back to top',
+  researchHref: '/en/research/',
+  contactHref: '/en/contact/',
+  closingBody:
+    'If this article touches on something you are dealing with in your organization, your classroom or your research, I would be glad to continue the conversation.',
+};
+
+const ui = uiLang === 'en' ? uiEn : uiVi;
 
 const tocHeadings = headings.filter((heading) => {
   return heading.depth >= 2 && heading.depth <= 3;
@@ -110,7 +141,7 @@ const tocHeadings = headings.filter((heading) => {
             <p class="insight-post-lead">{description}</p>
           </div>
 
-          <aside class="insight-post-meta-card" aria-label="Thông tin bài viết">
+          <aside class="insight-post-meta-card" aria-label={ui.meta}>
             <div class="insight-post-meta-card__item">
               <span>{ui.published}</span>
               <time datetime={publishedAt.toISOString()}>{formattedPublishedAt}</time>
@@ -122,13 +153,13 @@ const tocHeadings = headings.filter((heading) => {
               </div>
             )}
             <div class="insight-post-meta-card__item">
-              <span>Thời lượng</span>
+              <span>{ui.duration}</span>
               <strong>{readingTime} {ui.readingTime}</strong>
             </div>
           </aside>
 
           {tags.length > 0 && (
-            <div class="insight-post-tags" aria-label="Chủ đề bài viết">
+            <div class="insight-post-tags" aria-label={ui.topics}>
               {tags.map((tag) => (
                 <span>{tag}</span>
               ))}
@@ -169,11 +200,11 @@ const tocHeadings = headings.filter((heading) => {
           <p>{ui.closingBody}</p>
           <div class="insight-post-closing__actions">
             <a class="btn btn--primary" href={backHref}>{ui.backToInsights}</a>
-            <a class="btn btn--ghost" href="/nghien-cuu/">{ui.researchLabel}</a>
-            <a class="btn btn--ghost" href="/lien-he/">{ui.contactLabel}</a>
+            <a class="btn btn--ghost" href={ui.researchHref}>{ui.researchLabel}</a>
+            <a class="btn btn--ghost" href={ui.contactHref}>{ui.contactLabel}</a>
           </div>
         </footer>}
-        <a class="btn btn--secondary insight-post-to-top" href="#dau-bai">Về đầu bài</a>
+        <a class="btn btn--secondary insight-post-to-top" href="#dau-bai">{ui.toTop}</a>
       </article>
     </div>
   </section>

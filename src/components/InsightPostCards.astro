@@ -1,33 +1,42 @@
 ---
+import { langFromPath } from '../i18n/routes';
 import { changeManagementStartLabel, getPostRouteSlug, getPostUrl, type PostEntry } from '../utils/posts';
+import { changeManagementStartLabelEn, getPostRouteSlugEn, getPostUrlEn, type PostEnEntry } from '../utils/posts-en';
 
 interface Props {
-  posts: PostEntry[];
+  posts: Array<PostEntry | PostEnEntry>;
   featuredId?: string;
   headingLevel: 2 | 3;
 }
 
 const { posts, featuredId, headingLevel } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
-const dateFormat = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeZone: 'UTC' });
+const isEn = langFromPath(Astro.url.pathname) === 'en';
+const dateFormat = new Intl.DateTimeFormat(isEn ? 'en-GB' : 'vi-VN', { dateStyle: 'long', timeZone: 'UTC' });
+const routeSlug = (post: PostEntry | PostEnEntry) =>
+  post.collection === 'postsEn' ? getPostRouteSlugEn(post) : getPostRouteSlug(post);
+const postUrl = (post: PostEntry | PostEnEntry) =>
+  post.collection === 'postsEn' ? getPostUrlEn(post) : getPostUrl(post);
+const startLabel = isEn ? changeManagementStartLabelEn : changeManagementStartLabel;
+const readMore = isEn ? 'Read more' : 'Đọc tiếp';
 ---
 
 <ol class:list={['post-cards', { 'post-cards--single': posts.length === 1 }]}>
   {posts.map((post) => {
-    const headingId = `card-${getPostRouteSlug(post)}`;
+    const headingId = `card-${routeSlug(post)}`;
     return (
       <li>
-        <a class="post-card" href={getPostUrl(post)} aria-labelledby={headingId}>
+        <a class="post-card" href={postUrl(post)} aria-labelledby={headingId}>
           {post.data.ogImage && post.data.imageAlt && (
             <img src={post.data.ogImage} alt={post.data.imageAlt} width="1200" height="675" loading="lazy" decoding="async" />
           )}
           <div class="post-card__meta">
-            {post.id === featuredId && <span>{changeManagementStartLabel}</span>}
+            {post.id === featuredId && <span>{startLabel}</span>}
             <time datetime={post.data.date.toISOString()}>{dateFormat.format(post.data.date)}</time>
           </div>
           <Heading id={headingId} class="post-card__title">{post.data.title}</Heading>
           <p>{post.data.excerpt ?? post.data.description}</p>
-          <span class="post-card__readmore" aria-hidden="true">Đọc tiếp</span>
+          <span class="post-card__readmore" aria-hidden="true">{readMore}</span>
         </a>
       </li>
     );

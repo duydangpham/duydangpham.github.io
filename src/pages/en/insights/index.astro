@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChangeManagementCta from '../../../components/ChangeManagementCta.astro';
+import InsightPostCards from '../../../components/InsightPostCards.astro';
+import {
+  changeManagementPathEn,
+  changeManagementTitleEn,
+  getChangeManagementPostsEn,
+  getPostUrlEn,
+  getPublishedPostsEn,
+} from '../../../utils/posts-en';
+
+const title = 'Insights';
+const description =
+  'Change management, digital transformation and organizational network analysis (ONA): who really holds influence, how change spreads and how to measure it with data.';
+const canonicalUrl = '/en/insights/';
+
+const listedPosts = (await getPublishedPostsEn()).filter((post) => post.data.listed);
+const series = getChangeManagementPostsEn(listedPosts);
+const pillar = series[0];
+const posts = pillar ? [pillar, ...listedPosts.filter((post) => post.id !== pillar.id)] : listedPosts;
+const hasContent = posts.length > 0;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang="en"
+  canonicalUrl={canonicalUrl}
+>
+  <div class="container insights-page">
+    <header class="insights-hero">
+      <div class="insights-hero__copy">
+        <p class="insights-eyebrow">Insights</p>
+        <h1>See how your organization really works</h1>
+        <p class="insights-hero__lead">Who colleagues go to for help, which paths change travels along, why a newly launched system still sits unused. Each article answers one question like these with research and data.</p>
+        {pillar && (
+          <div class="insights-actions">
+            <a class="btn btn--primary" href={changeManagementPathEn}>{changeManagementTitleEn}</a>
+            <a class="btn btn--secondary" href={getPostUrlEn(pillar)}>Start with the overview</a>
+          </div>
+        )}
+      </div>
+
+      {pillar && (
+        <aside class="insights-card" aria-label="Series summary">
+          <span>Series</span>
+          <strong>{series.length}<small> articles</small></strong>
+          <p>Read them in order, from diagnosing the network to measuring change.</p>
+        </aside>
+      )}
+    </header>
+
+    {pillar && (
+      <section class="insights-section insights-section--topics">
+        <div>
+          <p class="insights-eyebrow">Topics</p>
+          <h2>Browse by topic</h2>
+        </div>
+        <div class="topic-strip">
+          <a href={changeManagementPathEn}>{changeManagementTitleEn}</a>
+        </div>
+      </section>
+    )}
+
+    {hasContent ? (
+      <section class="insights-section">
+        <div class="section-header section-header--inline">
+          <div>
+            {pillar && <p class="insights-eyebrow">Series</p>}
+            <h2>{pillar ? 'Managing change with network data' : 'Latest articles'}</h2>
+          </div>
+        </div>
+
+        <InsightPostCards posts={posts} featuredId={pillar?.id} headingLevel={3} />
+      </section>
+    ) : (
+      <section class="insights-empty">
+        <p class="insights-eyebrow">Coming soon</p>
+        <h2>New articles are on the way</h2>
+        <p>
+          A series on ONA, AI champion programs, information security management and digital
+          transformation in Vietnamese organizations is in preparation. In the meantime, you can
+          browse the publications or the research areas.
+        </p>
+        <div class="insights-actions">
+          <a class="btn btn--primary" href="/en/publications/">View publications</a>
+          <a class="btn btn--secondary" href="/en/research/">Research areas</a>
+        </div>
+      </section>
+    )}
+    <ChangeManagementCta />
+  </div>
+</BaseLayout>
+
+<style>
+.insights-page {
+  display: grid;
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+}
+
+.insights-hero,
+.insights-section,
+.insights-empty {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.72);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.insights-hero::before,
+.insights-section::before,
+.insights-empty::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: calc(var(--radius-lg) - 1px);
+  background: #fff;
+  pointer-events: none;
+}
+
+.insights-hero {
+  display: grid;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  align-items: stretch;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+}
+
+.insights-hero__copy {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+}
+
+.insights-eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--color-primary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.insights-hero h1,
+.insights-section h2,
+.insights-empty h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.insights-hero h1 {
+  max-width: 15ch;
+  font-size: clamp(3rem, 6vw, 5.4rem);
+  text-wrap: balance;
+}
+
+.insights-hero__lead {
+  max-width: 58rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: clamp(1.05rem, 1.55vw, 1.22rem);
+  line-height: 1.65;
+}
+
+.insights-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+.insights-card {
+  display: grid;
+  align-content: end;
+  min-height: 22rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.insights-card span {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.insights-card strong {
+  margin: 0.5rem 0;
+  color: var(--color-text-primary);
+  font-size: clamp(4rem, 12vw, 7rem);
+  line-height: 0.86;
+  letter-spacing: -0.08em;
+}
+
+.insights-card strong small {
+  font-size: 0.42em;
+  letter-spacing: -0.035em;
+}
+
+.insights-card p {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.62;
+}
+
+.insights-section,
+.insights-empty {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.35rem);
+  padding: clamp(1.25rem, 3vw, 2.35rem);
+}
+
+.insights-section h2,
+.insights-empty h2 {
+  max-width: 22ch;
+  text-wrap: balance;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+}
+
+.insights-section--topics {
+  align-items: center;
+}
+
+.topic-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.topic-strip a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid rgb(20 24 33 / 0.1);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.72);
+  color: var(--color-primary-dark);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.section-header {
+  max-width: 54rem;
+  margin-bottom: 0.2rem;
+}
+
+.section-header--inline {
+  display: grid;
+  gap: 1rem;
+  max-width: none;
+  align-items: end;
+}
+
+.section-header--inline p:last-child {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.insights-empty {
+  justify-items: start;
+  background: #fff;
+}
+
+.insights-empty p {
+  max-width: 58rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  line-height: 1.72;
+}
+
+@media (min-width: 760px) {
+  .insights-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
+  }
+
+  .insights-section--topics {
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .section-header--inline {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .insights-hero h1,
+  .insights-section h2,
+  .insights-empty h2 {
+    max-width: 100%;
+  }
+
+  .insights-card {
+    min-height: 16rem;
+  }
+}
+</style>
