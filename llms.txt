@@ -10,8 +10,8 @@ analysis, AI adoption, information security, and digital transformation.
 - Sitemap: https://drduydangpham.com/sitemap.xml
 - Robots policy: https://drduydangpham.com/robots.txt
 - Teaching and speaking: https://drduydangpham.com/dao-tao/
-- Consulting and solutions: https://drduydangpham.com/tu-van/
-- Events and Ambrosia: https://drduydangpham.com/su-kien/
+- Consulting and solutions: https://drduydangpham.com/netiq/
+- Events and Ambrosia: https://drduydangpham.com/ambrosia/
 - Research: https://drduydangpham.com/nghien-cuu/
 - Resources hub: https://drduydangpham.com/tai-nguyen/
 - Publications: https://drduydangpham.com/cong-bo-khoa-hoc/

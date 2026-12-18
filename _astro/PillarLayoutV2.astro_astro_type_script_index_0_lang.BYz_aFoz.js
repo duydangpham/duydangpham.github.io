@@ -1,0 +1,1 @@
+import{n as e,t}from"./viewport.BvQYcmSy.js";document.documentElement.classList.contains(`js-motion`)&&t(`[data-reveal]`,t=>{e(t,{opacity:[0,1],transform:[`translateY(18px)`,`none`]},{duration:.7,ease:[.22,1,.36,1]})},{amount:.15});
