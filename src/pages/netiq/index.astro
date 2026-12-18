@@ -1,0 +1,388 @@
+---
+import PillarLayoutV2 from '../../layouts/PillarLayoutV2.astro';
+import {
+  BLUE_CORAL_ID,
+  NETIQ_ID,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  netiqNode,
+  serviceNode,
+  webPageNode,
+  type FaqItem,
+} from '../../data/schema-pillars';
+
+const canonicalUrl = '/netiq/';
+const title = 'NetIQ: Tư vấn ONA và đào tạo AI cho doanh nghiệp';
+const description =
+  'NetIQ đo mạng lưới quan hệ trong tổ chức bằng dữ liệu để biết ai đang có ảnh hưởng, rồi bắt đầu chương trình thay đổi và đào tạo AI từ những người đó.';
+const crumbs = [{ title: 'NetIQ', path: canonicalUrl }];
+const netiqWebsite = 'https://www.netiq.vn';
+
+const services = [
+  {
+    tag: 'Quản trị thay đổi',
+    title: 'Tư vấn ONA cho quản trị thay đổi',
+    text: 'Dành cho doanh nghiệp vừa và lớn đang chuyển đổi số, tái cơ cấu, sáp nhập hoặc triển khai một chương trình thay đổi lớn.',
+    questions: [
+      'Ai được đồng nghiệp tin cậy để dẫn dắt thay đổi?',
+      'Kháng cự đang lan qua những kết nối nào?',
+      'Khi tái cơ cấu, kết nối chủ chốt nào có nguy cơ bị cắt?',
+    ],
+    href: '/netiq/tu-van-ona/',
+    link: 'Xem dịch vụ tư vấn ONA',
+  },
+  {
+    tag: 'Đào tạo AI',
+    title: 'Đào tạo AI và chương trình AI Champion',
+    text: 'Dành cho doanh nghiệp muốn nhân viên dùng AI trong việc hằng ngày, và muốn biết sau khóa học AI có lan ra ngoài lớp hay không.',
+    questions: [
+      'Ai trong tổ chức là người đồng nghiệp tìm đến khi gặp khó với AI?',
+      'Nội dung đào tạo nào phù hợp với vai trò và quy trình của từng nhóm?',
+      'Sau khóa học, có thêm ai dùng AI không, hay chỉ những người đi học?',
+    ],
+    href: '/netiq/dao-tao-ai/',
+    link: 'Xem chương trình đào tạo AI',
+    extraHref: '/netiq/ai-champion/',
+    extraLink: 'Chương trình AI Champion',
+  },
+];
+
+const onaQuestions = [
+  {
+    q: 'Nhân viên mới tìm đến ai khi cần hỗ trợ?',
+    a: 'ONA cho thấy nhân viên mới hay hỏi ai trong mấy tháng đầu. Nhiều khi đó không phải người được giao kèm cặp, mà là một anh chị ngồi gần, sẵn lòng chỉ việc.',
+  },
+  {
+    q: 'Những phòng ban nào ít phối hợp với nhau?',
+    a: 'Bản đồ mạng lưới chỉ ra các cụm làm việc khép kín và vài cá nhân đang một mình gánh việc nối các cụm. Đó là nơi thông tin dễ tắc khi thay đổi bắt đầu.',
+  },
+  {
+    q: 'Nếu một người chủ chốt rời đi, kết nối nào có thể mất?',
+    a: 'Một số người giữ vai trò cầu nối mà chức danh không phản ánh. ONA đo được mức tổ chức phụ thuộc vào họ, để chuẩn bị trước khi tái cơ cấu hay có người nghỉ việc.',
+  },
+  {
+    q: 'Ai được đồng nghiệp tin cậy để dẫn dắt thay đổi?',
+    a: 'Người có ảnh hưởng là người được nhiều đồng nghiệp tìm đến xin lời khuyên, không nhất thiết là quản lý. ONA đếm được điều đó từ dữ liệu, thay vì dựa vào đề cử.',
+  },
+];
+
+const caseStats = [
+  { value: '+256%', label: 'trao đổi hai chiều trong mạng lưới tư vấn an ninh mạng' },
+  { value: '+1.067%', label: 'trao đổi hai chiều trong mạng lưới hỗ trợ kỹ thuật' },
+  { value: '−44,5%', label: 'mức phụ thuộc vào một nhóm nhỏ trong mạng lưới tư vấn' },
+];
+
+const differences = [
+  {
+    title: 'Đo bằng số liệu',
+    text: 'NetIQ dựng bản đồ quan hệ từ câu trả lời của nhân viên về việc họ hỏi ý kiến ai, tin ai. Những người có ảnh hưởng mà không giữ chức vụ gì cũng hiện ra trên bản đồ.',
+  },
+  {
+    title: 'Chọn chỉ số theo từng bối cảnh thay đổi',
+    text: 'Không có một bộ chỉ số dùng chung cho mọi tổ chức. Một chương trình chuyển đổi số, một cuộc sáp nhập và một chương trình an ninh mạng cần nhìn vào những kiểu ảnh hưởng khác nhau, nên NetIQ chọn chỉ số riêng cho từng trường hợp.',
+  },
+  {
+    title: 'Chỉ số và thuật toán riêng',
+    text: 'Ngoài các chỉ số nền tảng của ONA, NetIQ phát triển các chỉ số và thuật toán riêng, đã cho kết quả tốt hơn chỉ số chuẩn trong các dự án trước.',
+  },
+  {
+    title: 'Biết thay đổi đến từ đâu',
+    text: 'Khi đo trước và sau, NetIQ tách được hai chuyện: nhân viên vốn đã thân với những người giống mình, hay họ thay đổi vì Champion. Con số trong báo cáo vì vậy không bị thổi phồng.',
+  },
+];
+
+const steps = [
+  { title: 'Làm rõ mục tiêu thay đổi', text: 'Thống nhất với ban lãnh đạo điều cần thay đổi và câu hỏi ONA phải trả lời.' },
+  { title: 'Đo mạng lưới', text: 'Thu thập dữ liệu quan hệ và dựng bản đồ mạng lưới của tổ chức.' },
+  { title: 'Khuyến nghị và triển khai', text: 'Chọn người dẫn dắt, nhóm cần hỗ trợ và cách lan tỏa phù hợp.' },
+  { title: 'Đo lại', text: 'So sánh mạng lưới trước và sau để biết thay đổi đã thấm hay chưa.' },
+];
+
+const library = [
+  {
+    title: 'Quản trị thay đổi',
+    items: [
+      ['ONA trong quản trị thay đổi: hướng dẫn toàn diện cho lãnh đạo', '/goc-nhin/ona-quan-tri-thay-doi/'],
+      ['Chọn change agent: vì sao danh sách đề cử thường bỏ sót người có ảnh hưởng', '/goc-nhin/chon-change-agent/'],
+      ['Tổ chức phi chính thức: lớp quan hệ mà sơ đồ tổ chức không cho bạn thấy', '/goc-nhin/to-chuc-phi-chinh-thuc/'],
+      ['Kháng cự thay đổi lan truyền qua ai?', '/goc-nhin/khang-cu-thay-doi-mang-luoi/'],
+      ['Kết hợp ONA với ADKAR và mô hình 8 bước của Kotter', '/goc-nhin/ona-adkar-kotter/'],
+      ['Sáp nhập, tái cơ cấu: dùng ONA để không đánh mất các kết nối chủ chốt', '/goc-nhin/sap-nhap-tai-co-cau-ona/'],
+      ['Thay đổi đã thấm chưa? Đo lường bằng so sánh mạng lưới trước và sau', '/goc-nhin/do-luong-thay-doi-truoc-sau/'],
+    ],
+  },
+  {
+    title: 'Khái niệm nền tảng',
+    items: [
+      ['Phân tích mạng lưới tổ chức (ONA) là gì?', '/khai-niem/phan-tich-mang-luoi-to-chuc/'],
+      ['Khái niệm ONA ở ba cấp độ', '/khai-niem/ona/'],
+      ['Độ trung tâm (centrality): bốn cách đọc vị trí của một người', '/khai-niem/ona/do-trung-tam/'],
+      ['Người tiên phong AI (AI Champion)', '/khai-niem/nguoi-tien-phong-ai/'],
+    ],
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'NetIQ là công ty gì?',
+    answer:
+      'NetIQ là công ty tư vấn phân tích mạng lưới tổ chức (ONA) và đào tạo AI tại Việt Nam. NetIQ giúp doanh nghiệp biết ai đang có ảnh hưởng trong tổ chức, để khi triển khai thay đổi hay AI thì bắt đầu từ những người đó. NetIQ không liên quan tới phần mềm quản trị danh tính cùng tên của OpenText.',
+  },
+  {
+    question: 'Phân tích mạng lưới tổ chức (ONA) khác khảo sát gắn kết nhân viên thế nào?',
+    answer:
+      'Khảo sát gắn kết hỏi mỗi người cảm thấy thế nào về công việc. ONA hỏi mỗi người tìm đến ai, tin ai và trao đổi với ai, rồi ghép các câu trả lời thành bản đồ quan hệ của cả tổ chức. Nhờ đó, ONA cho biết ảnh hưởng nằm ở đâu, điều mà khảo sát cá nhân không thể thấy.',
+  },
+  {
+    question: 'Doanh nghiệp bao nhiêu người thì nên làm ONA?',
+    answer:
+      'ONA phát huy tốt nhất ở doanh nghiệp từ 50 nhân viên trở lên, vì khi đó mạng lưới đủ lớn để người có ảnh hưởng, các cụm làm việc và điểm nghẽn hiện rõ trong số liệu. Với doanh nghiệp dưới 50 người, NetIQ tư vấn chuyên sâu bằng nghiên cứu và phân tích định tính (qualitative), như phỏng vấn và quan sát.',
+  },
+  {
+    question: 'Một dự án ONA thường mất bao lâu?',
+    answer:
+      'Đo một ảnh chụp mạng lưới tổ chức (snapshot) mất khoảng một tháng làm việc. Nếu doanh nghiệp muốn biết thay đổi đã thấm hay chưa, NetIQ làm phân tích theo thời gian (longitudinal): đo trước và sau can thiệp, hai lần đo cách nhau từ 3 đến 6 tháng.',
+  },
+  {
+    question: 'Dữ liệu cá nhân của nhân viên được bảo vệ thế nào?',
+    answer:
+      'Dữ liệu nhân viên được lưu trữ và bảo mật theo quy định của quốc gia nơi doanh nghiệp hoạt động. Với doanh nghiệp tại Việt Nam, đó là các quy định hiện hành về bảo vệ dữ liệu cá nhân.',
+  },
+  {
+    question: 'Đào tạo AI của NetIQ khác các khóa học AI khác ở đâu?',
+    answer:
+      'Nội dung được thiết kế theo vai trò và quy trình thật của doanh nghiệp, thay vì một giáo trình chung. Ngoài ra, nhờ ONA, NetIQ có thể đo xem kiến thức AI có lan ra trong tổ chức sau khóa học hay không.',
+  },
+  {
+    question: 'AI Champion là ai và được chọn thế nào?',
+    answer:
+      'AI Champion là người được đồng nghiệp tìm đến khi gặp khó với AI. NetIQ chọn họ bằng dữ liệu mạng lưới, không theo chức danh hay tự ứng cử, vì người được tin cậy mới là người kéo được đồng nghiệp dùng AI.',
+  },
+  {
+    question: 'Làm sao biết thay đổi đã thấm vào tổ chức?',
+    answer:
+      'Đo lại mạng lưới sau can thiệp và so với lần đo đầu. Nếu trao đổi hai chiều tăng, các nhóm bớt phụ thuộc vào vài đầu mối và kiến thức mới đến được các cụm ít kết nối, thì thay đổi đang thấm.',
+  },
+];
+
+const jsonLd = graph([
+  webPageNode(canonicalUrl, title, description, {
+    about: { '@id': NETIQ_ID },
+    mentions: [{ '@id': BLUE_CORAL_ID }, { '@id': 'https://ambrosia.vn/#venue' }],
+  }),
+  netiqNode,
+  serviceNode(
+    canonicalUrl,
+    'tu-van-ona',
+    'Tư vấn phân tích mạng lưới tổ chức (ONA) cho quản trị thay đổi',
+    'Đo mạng lưới quan hệ trong tổ chức để chọn người dẫn dắt thay đổi, phát hiện điểm nghẽn và đo mức thay đổi đã thấm.',
+    NETIQ_ID,
+  ),
+  serviceNode(
+    canonicalUrl,
+    'dao-tao-ai',
+    'Đào tạo AI cho doanh nghiệp và chương trình AI Champion',
+    'Đào tạo AI theo vai trò và quy trình của doanh nghiệp, chọn AI Champion bằng dữ liệu mạng lưới và đo mức lan tỏa sau đào tạo.',
+    NETIQ_ID,
+  ),
+  { '@type': 'Organization', '@id': BLUE_CORAL_ID, name: 'Blue Coral' },
+  breadcrumbNode(canonicalUrl, crumbs),
+  faqNode(canonicalUrl, faqs),
+]);
+---
+
+<PillarLayoutV2 title={title} description={description} canonicalUrl={canonicalUrl} crumbs={crumbs} jsonLd={jsonLd} pillar="netiq">
+  <section class="wrap grid items-end gap-12 pb-20 pt-12 lg:grid-cols-12 lg:pt-20">
+    <div class="lg:col-span-7" data-reveal>
+      <p class="eyebrow">NetIQ · Tư vấn ONA và đào tạo AI</p>
+      <h1 class="display mt-5">Trong công ty bạn, ai đang hỏi ý kiến ai?</h1>
+      <p class="lead mt-7">
+        NetIQ là công ty tư vấn phân tích mạng lưới tổ chức (ONA) và đào tạo AI tại Việt Nam. NetIQ đo xem trong tổ chức ai hỏi ý kiến ai, ai được tin cậy và thông tin đi qua đâu, rồi dùng dữ liệu đó để chọn người dẫn dắt thay đổi, thiết kế chương trình đào tạo AI và đo xem thay đổi đã thấm hay chưa.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <a class="btn" href="mailto:hello@netiq.vn?subject=Trao%20doi%20voi%20NetIQ">Trao đổi với NetIQ</a>
+        <a class="link-arrow" href={netiqWebsite} target="_blank" rel="noopener">Website NetIQ</a>
+      </div>
+      <p class="mt-4 text-[14px] text-muted">hello@netiq.vn</p>
+    </div>
+    <figure class="figure aspect-[4/5] lg:col-span-5" data-reveal>
+      <img src="/images/tu-van/hero-ona-network-720x900.jpg" alt="Bản đồ mạng lưới quan hệ trong một tổ chức, mỗi điểm là một nhân viên" loading="eager" />
+    </figure>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="dich-vu">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Dịch vụ</p>
+      <h2 id="dich-vu" class="h2 mt-4">Hai mảng dịch vụ</h2>
+    </div>
+    <div class="body grid gap-12 sm:grid-cols-2">
+      {services.map((s) => (
+        <article class="item flex flex-col" data-reveal>
+          <p class="eyebrow">{s.tag}</p>
+          <h3 class="h3 mt-3 !text-[1.35rem]">{s.title}</h3>
+          <p class="prose-muted mt-3">{s.text}</p>
+          <ul class="mt-5 space-y-2.5 text-[15.5px]">
+            {s.questions.map((q) => <li class="flex gap-3"><span aria-hidden="true" class="text-muted">—</span>{q}</li>)}
+          </ul>
+          <div class="mt-7 flex flex-col items-start gap-3">
+            <a class="link-arrow" href={s.href}>{s.link}</a>
+            {s.extraHref && <a class="link-arrow" href={s.extraHref}>{s.extraLink}</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="ona-tra-loi">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Phân tích mạng lưới tổ chức</p>
+      <h2 id="ona-tra-loi" class="h2 mt-4">ONA trả lời những câu hỏi nào?</h2>
+      <p class="prose-muted mt-5">Sơ đồ tổ chức cho biết ai báo cáo cho ai. Còn khi gặp chuyện khó, nhân viên đi hỏi ai thì sơ đồ không ghi. ONA đo đúng phần đó.</p>
+    </div>
+    <div class="body grid gap-x-12 gap-y-10 sm:grid-cols-2">
+      {onaQuestions.map((item) => (
+        <div class="item" data-reveal>
+          <h3 class="h3">{item.q}</h3>
+          <p class="prose-muted mt-3">{item.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="dinh-luong">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Định lượng</p>
+      <h2 id="dinh-luong" class="h2 mt-4">Vì sao phải đo, thay vì hỏi ý kiến quản lý?</h2>
+    </div>
+    <div class="body space-y-6 text-[1.12rem] leading-relaxed" data-reveal>
+      <p>Khi cần người dẫn dắt thay đổi, nhiều doanh nghiệp nhờ các trưởng phòng/trưởng bộ phận đề cử. Danh sách đó thường gồm những người chăm chỉ, nói tốt và được cấp trên tin. Còn người mà đồng nghiệp hay tìm đến lúc bí việc có khi lại là một chuyên viên ít nói ở phòng khác, không có tên trong danh sách nào.</p>
+      <p class="text-muted">ONA đo ảnh hưởng bằng định lượng, từ câu trả lời của chính nhân viên về việc họ hỏi ai và tin ai. Vì vậy, kết quả không phụ thuộc vào cảm nhận của một vài người quản lý.</p>
+      <a class="link-arrow" href="/goc-nhin/chon-change-agent/">Vì sao danh sách đề cử thường bỏ sót người có ảnh hưởng</a>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="case-study">
+    <div class="wrap py-24 sm:py-32">
+      <div class="max-w-[54rem]" data-reveal>
+        <p class="eyebrow">Nghiên cứu tình huống</p>
+        <h2 id="case-study" class="h2 mt-4">Một nhà thầu xây dựng chọn 50 Champion an ninh mạng bằng dữ liệu mạng lưới</h2>
+        <p class="lead mt-6">
+          Doanh nghiệp xây dựng và nội thất này có hơn 300 nhân viên văn phòng, hơn 1.000 công nhân kỹ thuật, hai văn phòng và ba nhà máy. Mọi câu hỏi về an ninh mạng đều dồn về hai người của phòng IT. NetIQ khảo sát mạng lưới, chọn 50 Champion theo mức được đồng nghiệp tìm đến, rồi đo lại sau chương trình.
+        </p>
+      </div>
+      <dl class="mt-16 grid gap-10 border-t border-white/25 pt-10 sm:grid-cols-3">
+        {caseStats.map((s) => (
+          <div data-reveal>
+            <dt class="sr-only">{s.label}</dt>
+            <dd class="stat-value">{s.value}</dd>
+            <dd class="mt-3 max-w-[24ch] text-[15px] text-white/80">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+      <a class="btn mt-14" href="/netiq/case-study/ona-an-ninh-mang/">Đọc toàn bộ case study</a>
+    </div>
+  </section>
+
+  <section class="section wrap section-grid !border-t-0" aria-labelledby="khac-biet">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Cách NetIQ làm</p>
+      <h2 id="khac-biet" class="h2 mt-4">Làm trọn gói, chọn chỉ số theo từng bài toán</h2>
+      <p class="prose-muted mt-5">Từ thiết kế khảo sát, thu thập dữ liệu, phân tích đến khuyến nghị và đo lại sau can thiệp. Doanh nghiệp không cần đội phân tích riêng.</p>
+    </div>
+    <div class="body grid gap-x-12 gap-y-10 sm:grid-cols-2">
+      {differences.map((d) => (
+        <div class="item" data-reveal>
+          <h3 class="h3">{d.title}</h3>
+          <p class="prose-muted mt-3">{d.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="quy-trinh">
+    <div class="max-w-[46rem]" data-reveal>
+      <p class="eyebrow">Quy trình</p>
+      <h2 id="quy-trinh" class="h2 mt-4">Một dự án với NetIQ diễn ra thế nào?</h2>
+      <p class="prose-muted mt-5">Đo một ảnh chụp mạng lưới (snapshot) mất khoảng một tháng làm việc. Nếu cần biết thay đổi đã thấm hay chưa, lần đo thứ hai diễn ra sau 3 đến 6 tháng.</p>
+    </div>
+    <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s, i) => (
+        <li class="item" data-reveal>
+          <span class="item-num">{i + 1}</span>
+          <h3 class="h3 mt-3">{s.title}</h3>
+          <p class="prose-muted mt-2 text-[15.5px]">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="thu-vien">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Thư viện ONA</p>
+      <h2 id="thu-vien" class="h2 mt-4">Đọc trước khi bắt đầu</h2>
+      <p class="prose-muted mt-5">Chuỗi bài về ONA trong quản trị thay đổi, chuyển đổi số và AI, cùng các khái niệm nền tảng.</p>
+    </div>
+    <div class="body space-y-14">
+      {library.map((group) => (
+        <div data-reveal>
+          <h3 class="text-[13px] font-medium text-muted">{group.title}</h3>
+          <ul class="mt-4 border-t border-line">
+            {group.items.map(([label, href]) => (
+              <li class="border-b border-line">
+                <a href={href} class="group flex items-baseline justify-between gap-6 py-4 transition hover:pl-1">
+                  <span class="group-hover:underline underline-offset-4">{label}</span>
+                  <span aria-hidden="true" class="text-muted transition group-hover:translate-x-1" style="color:var(--accent)">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="text-[15px] text-muted" data-reveal>Sắp ra mắt: chuyển đổi số và AI (7 bài), thực hành ONA (5 bài), nền tảng và bảng thuật ngữ Anh–Việt.</p>
+    </div>
+  </section>
+
+  <section class="tint" aria-labelledby="he-sinh-thai">
+    <div class="wrap grid gap-12 py-24 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow">Khi thay đổi cần một hệ thống mới</p>
+        <h2 id="he-sinh-thai" class="h2 mt-4">NetIQ × Blue Coral</h2>
+        <p class="prose-muted mt-5">Nhiều chương trình thay đổi đi kèm một phần mềm, một nền tảng dữ liệu hay một trợ lý AI. NetIQ làm việc cùng Blue Coral, thương hiệu chuyên về phát triển phần mềm và IT outsourcing. NetIQ lo phần con người và cách thay đổi lan trong tổ chức, Blue Coral xây và vận hành hệ thống, khách hàng chỉ cần một đầu mối.</p>
+        <a class="link-arrow mt-6" href="/blue-coral/">Tìm hiểu Blue Coral</a>
+      </div>
+      <div data-reveal>
+        <p class="eyebrow">Training và workshop</p>
+        <h2 class="h2 mt-4">Tại Ambrosia</h2>
+        <p class="prose-muted mt-5">NetIQ đã tổ chức training và workshop chuyên đề tại Ambrosia, một biệt thự kiến trúc Đông Dương ở trung tâm Sài Gòn, với không gian riêng từ 8 đến 100 khách.</p>
+        <a class="link-arrow mt-6" href="/ambrosia/su-kien-doanh-nghiep/">Không gian đào tạo tại Ambrosia</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap section-grid !border-t-0" aria-labelledby="faq">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Câu hỏi thường gặp</p>
+      <h2 id="faq" class="h2 mt-4">Trước khi làm ONA</h2>
+    </div>
+    <div class="body faq border-t border-line" data-reveal>
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary><h3 class="h3">{f.question}</h3></summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap pb-28" aria-labelledby="cta">
+    <div class="max-w-[52rem]" data-reveal>
+      <h2 id="cta" class="display !text-[clamp(2.2rem,5vw,4rem)]">Chương trình thay đổi của bạn đang vướng ở đâu?</h2>
+      <p class="lead mt-6">Gửi vài dòng về tổ chức và điều bạn muốn thay đổi. NetIQ sẽ phản hồi để trao đổi cách tiếp cận phù hợp.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <a class="btn" href="mailto:hello@netiq.vn?subject=Trao%20doi%20voi%20NetIQ">Trao đổi với NetIQ</a>
+        <span class="text-[15px] text-muted">hello@netiq.vn</span>
+      </div>
+    </div>
+  </section>
+</PillarLayoutV2>

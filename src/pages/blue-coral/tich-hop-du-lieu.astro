@@ -1,0 +1,52 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { BLUE_CORAL_ID, serviceNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/blue-coral/tich-hop-du-lieu/';
+const title = 'Tích hợp dữ liệu và nền tảng dữ liệu doanh nghiệp';
+const description =
+  'Blue Coral nối các hệ thống rời rạc vào một nền tảng dữ liệu có quản trị, để các phòng ban dùng chung một cách định nghĩa số liệu. Yêu cầu gửi qua hello@netiq.vn.';
+
+const items = [
+  { title: 'Gom dữ liệu về một chỗ', text: 'Bán hàng, kế toán, nhân sự và kho thường nằm ở nhiều phần mềm khác nhau. Blue Coral nối chúng về một nền tảng chung.' },
+  { title: 'Thống nhất cách tính số liệu', text: 'Doanh thu, khách hàng hay tồn kho được định nghĩa một lần, để báo cáo của các phòng ban khớp nhau.' },
+  { title: 'Chất lượng dữ liệu', text: 'Kiểm tra trùng lặp, thiếu và sai lệch ngay khi dữ liệu đi vào, thay vì sửa tay trong file báo cáo.' },
+  { title: 'Phân quyền', text: 'Mỗi người thấy đúng phần dữ liệu họ cần. Đây cũng là nền để đưa AI vào sau này.', href: '/blue-coral/nen-tang-ai/', linkLabel: 'Nền tảng và ứng dụng AI' },
+];
+
+const projects = [
+  { title: 'VinaCapital', tag: 'Nền tảng dữ liệu', text: 'Nền tảng dữ liệu cho một trong những công ty quản lý đầu tư và phát triển bất động sản hàng đầu Việt Nam.' },
+  { title: 'Yoshita ERP', tag: 'Hệ thống doanh nghiệp', text: 'Nối bán hàng, tài chính, nhân sự và kho trong một hệ thống, có kết nối với máy bán hàng (POS).' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Vì sao báo cáo của các phòng ban hay lệch nhau?', answer: 'Vì mỗi phòng lấy dữ liệu từ một hệ thống và tính theo một cách. Tích hợp dữ liệu và thống nhất định nghĩa số liệu giải quyết phần gốc của chuyện này.' },
+  { question: 'Có phải thay hết phần mềm đang dùng không?', answer: 'Thường là không. Nền tảng dữ liệu đọc từ các hệ thống sẵn có; phần mềm nào cần thay sẽ được bàn riêng.' },
+  { question: 'Blue Coral đã đồng hành cùng khách hàng nào về dữ liệu?', answer: 'Blue Coral hân hạnh được xây nền tảng dữ liệu cùng VinaCapital và hệ thống ERP cùng Yoshita.' },
+];
+---
+
+<SubPageV2
+  pillar="bluecoral"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Blue Coral', path: '/blue-coral/' }}
+  crumbTitle="Tích hợp dữ liệu"
+  hero={{
+    eyebrow: 'Blue Coral · Tích hợp và nền tảng dữ liệu',
+    title: 'Khi mỗi phòng ban báo cáo một con số doanh thu khác nhau',
+    lead: 'Blue Coral nối các hệ thống rời rạc vào một nền tảng dữ liệu có quản trị. Các phòng ban dùng chung một cách tính số liệu, và báo cáo, phân tích hay AI đều đọc từ cùng một nguồn.',
+    image: '/images/tu-van/software-data-platforms-720x480.jpg',
+    imageAlt: 'Bảng điều khiển dữ liệu doanh nghiệp',
+  }}
+  sections={[
+    { id: 'lam-gi', eyebrow: 'Dịch vụ', title: 'Tích hợp dữ liệu gồm những gì', layout: 'grid', items },
+    { id: 'du-an', eyebrow: 'Khách hàng', title: 'Những khách hàng đã tin tưởng Blue Coral', layout: 'rows', items: projects },
+  ]}
+  faqs={faqs}
+  faqTitle="Về tích hợp dữ liệu"
+  closing={{ title: 'Dữ liệu của bạn đang nằm ở bao nhiêu nơi?', text: 'Gửi mô tả ngắn về các hệ thống đang dùng và báo cáo bạn cần. Bạn sẽ nhận phản hồi qua NetIQ.', label: 'Gửi yêu cầu', subject: 'Tich hop du lieu' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Tích hợp dữ liệu và nền tảng dữ liệu doanh nghiệp', description, BLUE_CORAL_ID)]}
+  webPageExtra={{ about: { '@id': BLUE_CORAL_ID } }}
+/>

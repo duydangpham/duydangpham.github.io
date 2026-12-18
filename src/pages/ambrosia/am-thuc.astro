@@ -1,0 +1,64 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { AMBROSIA_ID, serviceNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/ambrosia/am-thuc/';
+const title = 'Ẩm thực Ambrosia: set menu, buffet, cocktail và tea break';
+const description =
+  'Món Việt đương đại do đội ngũ đứng sau Dining Room (từ 2014) nấu. Set menu, buffet, cocktail và tea break, thiết kế theo ngân sách và nhu cầu ăn chay, dị ứng hay kiêng theo tôn giáo của từng khách.';
+
+const formats = [
+  { title: 'Set menu', text: 'Món phục vụ theo từng lượt, cho bữa trưa hoặc bữa tối. Hợp với tiệc tiếp khách và bữa tối ngồi bàn.' },
+  { title: 'Buffet', text: 'Món bày sẵn để khách tự chọn, điều chỉnh theo gói giá của từng khách hàng.' },
+  { title: 'Cocktail', text: 'Món nhỏ cầm tay và đồ uống, hợp cho buổi ra mắt hoặc phần giao lưu sau hội thảo.' },
+  { title: 'Tea break', text: 'Bánh, trái cây, trà và cà phê giữa giờ, đi kèm gói họp nửa ngày hoặc cả ngày.' },
+];
+
+const custom = [
+  { title: 'Ăn chay', text: 'Có thực đơn chay riêng cho cả bàn hoặc cho vài khách trong bàn.' },
+  { title: 'Dị ứng và chế độ ăn', text: 'Báo trước khách dị ứng món gì hoặc đang ăn kiêng, bếp sẽ làm món riêng cho người đó.' },
+  { title: 'Kiêng theo tôn giáo', text: 'Bếp chuẩn bị theo yêu cầu kiêng cữ của từng khách.' },
+  { title: 'Theo ngân sách', text: 'Cho biết ngân sách mỗi khách, Ambrosia đề xuất thực đơn vừa với số tiền đó. Có sẵn các nhóm món mẫu cho gói tiệc.' },
+];
+
+const walkin = [
+  'Ngoài sự kiện, Ambrosia nhận đặt bàn ăn tối. Bếp nấu theo từng lượt đặt và chọn nguyên liệu theo mùa, như hải sản hay hoa tươi, nên món lên bàn là món được chuẩn bị riêng cho nhóm của bạn.',
+  'Hợp nhất là nhóm từ 10 người, cùng ngồi ăn một lúc, ví dụ khi bạn mời khách hàng hay đối tác. Đặt trước vài ngày để bếp lên thực đơn đầy đủ nhất.',
+  'Một số thực đơn đang có trên trang Google Maps của Ambrosia, bạn có thể xem trước để hình dung.',
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Ambrosia nấu món gì?', answer: 'Món Việt đương đại, do đội ngũ đứng sau Dining Room (từ 2014) nấu. Thực đơn thiết kế theo từng dịp và từng khách.' },
+  { question: 'Có thực đơn chay không?', answer: 'Có. Ambrosia cũng lo được khách dị ứng, ăn kiêng hoặc kiêng theo tôn giáo, chỉ cần báo trước.' },
+  { question: 'Có nhận nấu tiệc tại nơi khác không?', answer: 'Có. Ambrosia nhận catering ở bất kỳ đâu, phí di chuyển tính theo khoảng cách. Tea break tại văn phòng quanh Quận 1 được miễn phí setup cơ bản từ 15 khách. Buffet bên ngoài có gói riêng, Ambrosia báo giá theo số khách.' },
+  { question: 'Tôi có thể mang đội ngũ riêng của mình vào không?', answer: 'Có. Bạn mang được agency trang trí, nhiếp ảnh hay MC riêng. Phần ăn uống do bếp Ambrosia phụ trách trọn gói.' },
+  { question: 'Giá thực đơn tính thế nào?', answer: 'Theo gói, giá trưa và tối khác nhau. Cách nhanh nhất là cho Ambrosia biết ngân sách mỗi khách để nhận đề xuất.' },
+];
+---
+
+<SubPageV2
+  pillar="ambrosia"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Ambrosia', path: '/ambrosia/' }}
+  crumbTitle="Ẩm thực"
+  hero={{
+    eyebrow: 'Ambrosia · Ẩm thực',
+    title: 'Món Việt đương đại, nấu theo từng bàn tiệc',
+    lead: 'Bếp của Ambrosia do đội ngũ đứng sau Dining Room vận hành, nấu cho khách từ năm 2014. Thực đơn được lên theo dịp, theo ngân sách và theo người ngồi ăn.',
+    image: '/images/su-kien/hero-cuisine-720x430.jpg',
+    imageAlt: 'Món ăn Việt đương đại tại Ambrosia',
+  }}
+  sections={[
+    { id: 'hinh-thuc', eyebrow: 'Hình thức', title: 'Set menu, buffet, cocktail hay tea break?', layout: 'grid', items: formats },
+    { id: 'theo-yeu-cau', eyebrow: 'Theo yêu cầu', title: 'Món riêng cho từng khách', intro: 'Đây là điểm mạnh của bếp Ambrosia: mỗi bàn tiệc có thể có vài món khác nhau cho người ăn chay, người dị ứng hay người kiêng.', layout: 'rows', items: custom, tint: true },
+    { id: 'an-toi', eyebrow: 'Bữa tối', title: 'Đặt bàn ăn tối tại Ambrosia', layout: 'prose', paragraphs: walkin },
+    { id: 'lien-quan', eyebrow: 'Xem thêm', title: 'Thông tin liên quan', layout: 'links', links: [['Sự kiện doanh nghiệp', '/ambrosia/su-kien-doanh-nghiep/'], ['Tiệc riêng và tiệc cưới', '/ambrosia/tiec-rieng-tiec-cuoi/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Về ẩm thực"
+  closing={{ title: 'Bàn tiệc của bạn có bao nhiêu khách?', text: 'Điền số khách, ngân sách và nhu cầu ăn uống đặc biệt nếu có. Ambrosia sẽ gửi thực đơn đề xuất.', label: 'Gửi yêu cầu đặt chỗ' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Ẩm thực và catering cho sự kiện', description, AMBROSIA_ID)]}
+  webPageExtra={{ about: { '@id': AMBROSIA_ID } }}
+/>

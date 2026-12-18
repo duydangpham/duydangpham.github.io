@@ -1,0 +1,128 @@
+---
+// Bố cục v2 (tối giản) cho ba trang trụ cột và các trang con.
+// Header và footer dùng chung với mọi trang (SiteHeaderV2, SiteFooterV2).
+import '../styles/pillars-v2.css';
+import SiteHeaderV2 from '../components/SiteHeaderV2.astro';
+import SiteFooterV2 from '../components/SiteFooterV2.astro';
+
+export interface Crumb {
+  title: string;
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  crumbs: Crumb[];
+  jsonLd?: Record<string, unknown>;
+  ogImage?: string;
+  pillar?: 'netiq' | 'bluecoral' | 'ambrosia';
+  /** Đuôi title. NetIQ giữ tên Duy (nhà sáng lập); Blue Coral và Ambrosia để trống. */
+  titleSuffix?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalUrl,
+  crumbs,
+  jsonLd,
+  ogImage = '/images/og-default.jpg',
+  pillar = 'netiq',
+  titleSuffix = '',
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://drduydangpham.com');
+const canonicalAbsolute = new URL(canonicalUrl, site).toString();
+const currentPath = new URL(canonicalAbsolute).pathname;
+const fullTitle = `${title}${titleSuffix}`;
+const resolvedOgImage = new URL(ogImage, site).toString();
+const GA_MEASUREMENT_ID = 'G-C8WPJ7CPWS';
+const shouldLoadAnalytics = import.meta.env.PROD;
+
+
+---
+
+<!doctype html>
+<html lang="vi" data-pillar={pillar}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbfaf8" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalAbsolute} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalAbsolute} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+    </script>
+    {shouldLoadAnalytics && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
+        <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', GA_MEASUREMENT_ID);
+        </script>
+      </>
+    )}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <link rel="sitemap" href="/sitemap.xml" />
+  </head>
+  <body>
+    <a href="#noi-dung" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">Bỏ qua để đến nội dung</a>
+
+    <SiteHeaderV2 currentPath={currentPath} />
+
+    <nav aria-label="Đường dẫn" class="wrap pt-6 text-[13px] text-muted">
+      <ol class="flex flex-wrap gap-2">
+        <li><a href="/" class="hover:text-ink">Trang chủ</a></li>
+        {crumbs.map((crumb, index) => (
+          <li class="flex gap-2">
+            <span aria-hidden="true">/</span>
+            {index === crumbs.length - 1 ? (
+              <span aria-current="page" class="text-ink">{crumb.title}</span>
+            ) : (
+              <a href={crumb.path} class="hover:text-ink">{crumb.title}</a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <main id="noi-dung">
+      <slot />
+    </main>
+
+    <SiteFooterV2 />
+
+    <script>
+      import { animate, inView } from 'motion';
+
+      // Hiệu ứng xuất hiện nhẹ khi cuộn tới. Tắt hẳn khi người dùng chọn giảm chuyển động.
+      if (document.documentElement.classList.contains('js-motion')) {
+        inView(
+          '[data-reveal]',
+          (el) => {
+            animate(el, { opacity: [0, 1], transform: ['translateY(18px)', 'none'] }, { duration: 0.7, ease: [0.22, 1, 0.36, 1] });
+          },
+          { amount: 0.15 },
+        );
+      }
+    </script>
+  </body>
+</html>

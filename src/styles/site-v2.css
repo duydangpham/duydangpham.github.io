@@ -1,0 +1,269 @@
+/* Giao diện v2 cho các trang hiện hữu (dùng BaseLayout / PostLayout).
+   Nạp SAU global.css: đổi token (màu, chữ, bo góc, bóng) sang hệ v2 và làm phẳng các khối kính mờ cũ.
+   CSS thuần, không có Tailwind, để không đụng tới tên lớp của các trang cũ. */
+@import '@fontsource/be-vietnam-pro/vietnamese-300.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+@import '@fontsource/be-vietnam-pro/latin-300.css';
+@import '@fontsource/be-vietnam-pro/latin-400.css';
+@import '@fontsource/be-vietnam-pro/latin-500.css';
+@import '@fontsource/be-vietnam-pro/latin-600.css';
+@import '@fontsource-variable/fraunces/opsz.css';
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --v2-paper: #fbfaf8;
+  --v2-ink: #17130f;
+  --v2-muted: #6c655d;
+  --v2-line: #e6e1da;
+  --v2-accent: #742b39;
+  --v2-accent-soft: #f4eeee;
+
+  --color-primary: #742b39;
+  --color-primary-light: #9a4a59;
+  --color-primary-dark: #5a1f2b;
+  --color-accent: #b8892e;
+  --color-accent-light: #d8b978;
+  --color-accent-dark: #8b642f;
+  --color-text-primary: var(--v2-ink);
+  --color-text-secondary: #4a443e;
+  --color-text-muted: var(--v2-muted);
+  --color-background: var(--v2-paper);
+  --color-background-secondary: #ffffff;
+  --color-background-tertiary: #f5f2ee;
+  --color-surface: #ffffff;
+  --color-surface-soft: #ffffff;
+  --color-border: var(--v2-line);
+  --color-border-strong: #d6cfc6;
+  --color-border-subtle: var(--v2-line);
+
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', Georgia, serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+
+  --container-max: 1200px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: none;
+  --shadow-soft: none;
+  --shadow-lift: none;
+  --glass-blur: 0px;
+
+  --text-lead: clamp(1.08rem, 1.6vw, 1.3rem);
+  --title-section: clamp(1.7rem, 3vw, 2.5rem);
+  --title-card: 1.15rem;
+  --space-section: clamp(2.5rem, 5vw, 4.5rem);
+  --space-card: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--v2-paper);
+  color: var(--v2-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+::selection {
+  background: rgb(116 43 57 / 0.16);
+}
+
+strong, b { font-weight: 500; }
+
+/* Bỏ hẳn bóng đổ và kính mờ trong phần nội dung: phong cách v2 dùng đường kẻ mảnh thay cho bóng. */
+.site-main:not([data-v2-skip]) *,
+.site-main:not([data-v2-skip]) *::before,
+.site-main:not([data-v2-skip]) *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Khung trang */
+.site-shell { min-height: 100vh; display: flex; flex-direction: column; background: none; }
+.site-main { flex: 1; padding-top: 0; }
+.container { width: 100%; max-width: 1200px; padding-left: 1.25rem; padding-right: 1.25rem; }
+@media (min-width: 640px) { .container { padding-left: 2rem; padding-right: 2rem; } }
+
+/* Chữ */
+h1, h2, h3, h4 { color: var(--v2-ink); }
+h1, h2 {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 96;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); font-variation-settings: 'opsz' 144; letter-spacing: -0.025em; line-height: 1.05; }
+h2 { font-size: var(--title-section); }
+h3, h4 { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.01em; line-height: 1.35; }
+.lead { font-weight: 300; color: var(--v2-muted); line-height: 1.65; max-width: 62ch; }
+.type-accent { font-family: var(--font-display); font-style: italic; color: var(--v2-accent); }
+
+a { color: var(--v2-ink); }
+a:hover { color: var(--v2-accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--v2-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Nút: chữ nhật bo nhẹ, nền đặc màu mực hoặc viền mảnh. */
+body :is(.btn, .cta-btn, .enquiry-btn) {
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0;
+  transform: none !important;
+}
+body :is(.btn--primary, .cta-btn--primary, .enquiry-btn, .btn--netiq) {
+  background: var(--v2-ink);
+  border-color: var(--v2-ink);
+  color: var(--v2-paper);
+}
+body :is(.btn--primary, .cta-btn--primary, .enquiry-btn, .btn--netiq):hover {
+  background: var(--v2-accent);
+  border-color: var(--v2-accent);
+  color: #fff;
+}
+body :is(.btn--secondary, .btn--outline, .cta-btn--outline, .btn--white, .btn--light, .btn--ghost) {
+  background: transparent;
+  border-color: var(--v2-line);
+  color: var(--v2-ink);
+}
+body :is(.btn--secondary, .btn--outline, .cta-btn--outline, .btn--white, .btn--light, .btn--ghost):hover {
+  background: transparent;
+  border-color: var(--v2-ink);
+  color: var(--v2-ink);
+}
+
+body :is(.tag, .post-tag, .badge) {
+  background: transparent;
+  border: 1px solid var(--v2-line);
+  color: var(--v2-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Đầu trang: bỏ khung, chữ lớn, nhiều khoảng trắng. */
+body :is(.page-header, .concept-header, .post-header) {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3.5rem);
+  overflow: visible;
+}
+body :is(.page-header, .concept-header, .post-header)::after { display: none; }
+body :is(.page-header .lead, .concept-header .lead, .post-lead) { color: var(--v2-muted); font-weight: 300; }
+
+/* Khối nội dung: không nền, không bo góc, ngăn cách bằng đường kẻ mảnh. */
+body :is(.research-area, .section-block, .prose-section, .concept-section, .year-group, .location-section, .contact-details, .contact-reasons, .empty-state, .methods-section) {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--v2-line);
+  border-radius: 0;
+  padding: var(--space-section) 0;
+}
+
+/* Thẻ: nền trắng, viền mảnh, bo nhẹ, không nổi lên khi rê chuột. */
+body :is(.metric-card, .card, .highlight, .service-card, .method-step, .why-item, .reason, .topic-card, .engagement, .pub-item, .award, .edu-item, .method, .metric, .archetype, .related-card, .connect-link, .post-item, .intuition-card, .role-card, .archetype-card) {
+  background: #fff;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--radius-md);
+}
+body :is(.related-card, .service-card, .card, .topic-card, .why-item, .pub-item, .highlight, .post-item):hover {
+  transform: none;
+  border-color: #cfc7bc;
+}
+body :is(.tag-nav, .scholar-cta, .speaking-cta, .netiq-cta, .upcoming, .post-toc__card, .response-note) {
+  background: #fff;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--radius-md);
+}
+
+body :is(.service-card__name, .topic-card__title, .research-area__title, .card__title, .pub-title, .engagement__event, .timeline__role, .award__title, .archetype-card__name, .role-card__name, .metric__name) {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Hình ảnh: bo nhẹ thay vì bo tròn lớn. */
+.site-main img { border-radius: var(--radius-md); }
+
+/* Đường dẫn (breadcrumb) */
+.site-main .resource-breadcrumbs, .site-main nav[aria-label*='readcrumb'] { font-size: 13px; color: var(--v2-muted); }
+
+/* Hiệu ứng xuất hiện khi cuộn (Motion), tắt khi người dùng chọn giảm chuyển động. */
+.js-motion [data-reveal] { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js-motion [data-reveal] { opacity: 1 !important; }
+}
+
+/* Thành phần v2 dùng chung cho các trang cũ */
+.v2-eyebrow { margin: 0; color: var(--v2-accent); font-size: 13px; font-weight: 500; letter-spacing: 0.02em; }
+.v2-link { color: var(--v2-ink); font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--v2-line); text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.v2-link:hover { color: var(--v2-accent); text-decoration-color: currentColor; }
+
+/* Các khối cấp trang (…-hero, …-section, …-cta) trước đây là tấm kính bo tròn.
+   Ở v2 chúng nằm thẳng trên nền giấy, cách nhau bằng đường kẻ mảnh. */
+.site-main:not([data-v2-skip]) :is([class$='-hero'], [class*='-hero '], [class$='-section'], [class*='-section '], [class$='-cta'], [class*='-cta '], [class$='-intro'], [class*='-intro '], .prose-section, .page-header):not(.btn, a, span) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.site-main:not([data-v2-skip]) :is([class$='-section'], [class*='-section '], [class$='-cta'], [class*='-cta '], [class$='-intro']:not(header), [class*='-intro ']:not(header), .prose-section):not(.btn, a, span) {
+  border-top: 1px solid var(--v2-line) !important;
+  padding-top: clamp(2.5rem, 5vw, 4rem) !important;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.site-main:not([data-v2-skip]) :is([class$='-hero'], [class*='-hero '], [class$='-section'], [class*='-section '], [class$='-cta'], [class*='-cta '], .prose-section, .page-header)::before,
+.site-main:not([data-v2-skip]) :is([class$='-hero'], [class*='-hero '], [class$='-section'], [class*='-section '], [class$='-cta'], [class*='-cta '], .prose-section, .page-header)::after {
+  background: none !important;
+}
+
+/* Nhãn nhỏ: chữ thường, không giãn chữ, không dùng phông mono. */
+:root { --font-mono: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; }
+
+/* Đầu trang (…-hero, …-intro): bỏ chiều cao tối thiểu và vòng tròn trang trí. */
+.site-main:not([data-v2-skip]) :is([class$='-hero'], [class*='-hero '], header[class$='-intro']) {
+  min-height: 0 !important;
+  padding-top: clamp(2.5rem, 6vw, 4.5rem) !important;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem) !important;
+}
+.site-main:not([data-v2-skip]) :is([class$='-hero'], [class*='-hero '], header[class$='-intro'])::before,
+.site-main:not([data-v2-skip]) :is([class$='-hero'], [class*='-hero '], header[class$='-intro'])::after {
+  display: none !important;
+}
+
+/* Bài viết (Góc nhìn), bài trong series ONA và trang trụ cột ONA: thân bài nằm thẳng trên nền giấy. */
+.site-main:not([data-v2-skip]) :is(.insight-post-hero, .insight-post-body, .insight-post-closing, .ona-series-article, .ona-series-hero, .ona-hook__intro) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.site-main:not([data-v2-skip]) :is(.insight-post-closing) { border-top: 1px solid var(--v2-line) !important; }
+.site-main:not([data-v2-skip]) :is(.insight-post-hero, .insight-post-body, .insight-post-closing, .ona-hook__intro)::before,
+.site-main:not([data-v2-skip]) :is(.insight-post-hero, .insight-post-body, .insight-post-closing, .ona-hook__intro)::after { display: none !important; }
+.site-main:not([data-v2-skip]) :is(.insight-post-lead, .ona-hook__sub) { font-weight: 300 !important; color: var(--v2-muted) !important; }
+.site-main .ona-series-panel { background: #fff; border-color: var(--v2-line); }
+.site-main:not([data-v2-skip]) :is(.insight-post-body, .ona-series-prose) { font-size: 18px; line-height: 1.8; }

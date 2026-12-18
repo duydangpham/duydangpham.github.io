@@ -16,7 +16,6 @@ export const netiqSchema: Record<string, unknown> = {
     'AI Champion Identification',
     'AI Strategy Consulting',
     'Network Science',
-    'Infomap Community Detection',
     'Betweenness Centrality Analysis',
     'Digital Transformation Advisory',
   ],

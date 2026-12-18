@@ -1,0 +1,67 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { AMBROSIA_ID, serviceNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/ambrosia/su-kien-doanh-nghiep/';
+const title = 'Sự kiện doanh nghiệp tại Ambrosia: họp, đào tạo, hội thảo, tiếp khách';
+const description =
+  'Họp lãnh đạo, off-site, đào tạo, hội thảo, ra mắt sản phẩm và tiếp đối tác trong biệt thự Đông Dương ở trung tâm Sài Gòn. Phòng từ 8 đến 100 khách, có gói họp nửa ngày và cả ngày kèm tea break.';
+
+const types = [
+  { title: 'Họp lãnh đạo và off-site', tag: 'Amber hoặc Ruby', text: 'Một ngày ra khỏi văn phòng để bàn kế hoạch năm, có phòng kín, cà phê giữa giờ và bữa trưa tại chỗ.' },
+  { title: 'Đào tạo và workshop', tag: 'Ruby hoặc Sapphire', text: 'Lớp học nửa ngày hoặc cả ngày, có máy chiếu, bảng và tea break. NetIQ đã tổ chức workshop tại đây.' },
+  { title: 'Hội thảo và tọa đàm', tag: 'Sapphire hoặc Diamond', text: 'Âm thanh tốt, máy chiếu cho nhóm đông, và tiệc cocktail cho phần giao lưu sau đó.' },
+  { title: 'Ra mắt sản phẩm và họp báo', tag: 'Sapphire hoặc Diamond', text: 'TV lên đúng màu cho hình ảnh thương hiệu, có thể mang agency trang trí và nhiếp ảnh của bạn vào.' },
+  { title: 'Tiếp đối tác', tag: 'Amber', text: 'Bữa tối riêng trong không gian Đông Dương, hợp khi đón đối tác nước ngoài đến Sài Gòn.' },
+  { title: 'Tiệc tất niên và tân niên', tag: 'Ruby đến Diamond', text: 'Tiệc cuối năm hoặc đầu năm cho cả công ty. Đây là mùa đông khách nhất, nên đặt càng sớm càng tốt.' },
+];
+
+const packages = [
+  { title: 'Gói họp nửa ngày', text: 'Phòng, trang thiết bị trình chiếu và tea break cho buổi họp nửa ngày.' },
+  { title: 'Gói họp cả ngày', text: 'Phòng, trang thiết bị và tea break cho cả ngày, có thể thêm bữa trưa tại chỗ.' },
+  { title: 'Gói tiệc', text: 'Set menu, buffet hoặc cocktail, giá trưa và tối khác nhau. Có sẵn các nhóm món mẫu để chọn nhanh.' },
+  { title: 'Tea break tại văn phòng', text: 'Ambrosia mang tea break đến văn phòng quanh Quận 1, miễn phí setup cơ bản từ 15 khách.' },
+];
+
+const steps = [
+  { title: 'Gửi yêu cầu', text: 'Điền form với ngày, số khách, loại sự kiện và ngân sách dự kiến.' },
+  { title: 'Nhận đề xuất', text: 'Ambrosia gợi ý phòng, cách bày và thực đơn theo ngân sách bạn đưa ra.' },
+  { title: 'Đặt cọc', text: 'Đặt cọc 70% trước sự kiện để giữ phòng. Phần còn lại 30% thanh toán ngay sau khi sự kiện kết thúc.' },
+  { title: 'Chốt chi tiết', text: 'Xác nhận số khách, thực đơn, trang thiết bị và lịch trình với đội ngũ Ambrosia.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Nên đặt trước bao lâu?', answer: 'Càng sớm càng tốt, nhất là sự kiện doanh nghiệp. Lịch phòng thay đổi theo mùa, cao điểm là dịp tất niên và tân niên.' },
+  { question: 'Có xuất hóa đơn VAT không?', answer: 'Có. Ambrosia xuất hóa đơn VAT đầy đủ.' },
+  { question: 'Nếu lịch của công ty thay đổi thì sao?', answer: 'Bạn báo trước ít nhất 3 ngày. Khoản cọc được giữ lại, và hai bên cùng chọn ngày mới trong lịch còn trống.' },
+  { question: 'Tôi có thể mang MC, nhiếp ảnh hoặc agency trang trí riêng không?', answer: 'Được. Bạn mang đội ngũ của mình, còn phần ăn uống do bếp Ambrosia phụ trách.' },
+  { question: 'Ambrosia có lo được thực đơn chay hoặc khách dị ứng không?', answer: 'Có. Báo trước nhu cầu ăn chay, dị ứng, chế độ ăn hay kiêng theo tôn giáo, đội bếp sẽ chuẩn bị riêng.' },
+];
+---
+
+<SubPageV2
+  pillar="ambrosia"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Ambrosia', path: '/ambrosia/' }}
+  crumbTitle="Sự kiện doanh nghiệp"
+  hero={{
+    eyebrow: 'Ambrosia · Sự kiện doanh nghiệp',
+    title: 'Họp, đào tạo và tiếp khách ở trung tâm Sài Gòn',
+    lead: 'Một phòng riêng, yên tĩnh, đủ trang thiết bị, có cà phê và bữa trưa tại chỗ. Bạn lo nội dung, phần còn lại Ambrosia chuẩn bị.',
+    image: '/images/su-kien/gallery-business-event-960x540.jpg',
+    imageAlt: 'Sự kiện doanh nghiệp tại Ambrosia',
+  }}
+  sections={[
+    { id: 'loai-su-kien', eyebrow: 'Loại sự kiện', title: 'Bạn đang tổ chức gì?', intro: 'Gợi ý phòng dưới đây dựa trên số khách thường gặp cho từng loại sự kiện.', layout: 'grid', items: types },
+    { id: 'goi', eyebrow: 'Gói dịch vụ', title: 'Gói họp và gói tiệc', intro: 'Giá trưa và tối khác nhau. Cho Ambrosia biết ngân sách, thực đơn sẽ được thiết kế theo đó.', layout: 'rows', items: packages, tint: true },
+    { id: 'quy-trinh', eyebrow: 'Đặt chỗ', title: 'Từ lúc gửi yêu cầu đến ngày sự kiện', layout: 'steps', items: steps },
+    { id: 'lien-quan', eyebrow: 'Xem thêm', title: 'Thông tin liên quan', layout: 'links', links: [['Chi tiết từng phòng', '/ambrosia/khong-gian/'], ['Ẩm thực và thực đơn', '/ambrosia/am-thuc/'], ['Đào tạo AI cho doanh nghiệp của NetIQ', '/netiq/dao-tao-ai/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Về sự kiện doanh nghiệp"
+  closing={{ title: 'Sự kiện của bạn vào ngày nào?', text: 'Điền ngày, số khách và loại sự kiện. Ambrosia sẽ báo phòng còn trống và gửi đề xuất.', label: 'Gửi yêu cầu đặt chỗ' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Tổ chức sự kiện doanh nghiệp', description, AMBROSIA_ID)]}
+  webPageExtra={{ about: { '@id': AMBROSIA_ID } }}
+/>

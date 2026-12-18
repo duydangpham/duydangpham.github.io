@@ -1,0 +1,300 @@
+---
+// Ranh giới nội dung (bắt buộc): Blue Coral là thương hiệu chuyên về phát triển phần mềm và IT outsourcing, làm việc cùng NetIQ.
+// Không viết hay ngụ ý NetIQ sở hữu Blue Coral (không "của NetIQ", không "by NetIQ", không parentOrganization/brand trong schema).
+// Không có liên kết hay thông tin liên hệ của Blue Coral, kể cả trong schema. Mọi yêu cầu gửi về hello@netiq.vn.
+import PillarLayoutV2 from '../../layouts/PillarLayoutV2.astro';
+import {
+  BLUE_CORAL_ID,
+  NETIQ_ID,
+  blueCoralNode,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  serviceNode,
+  webPageNode,
+  type FaqItem,
+} from '../../data/schema-pillars';
+
+const canonicalUrl = '/blue-coral/';
+const title = 'Blue Coral: Phát triển phần mềm và IT outsourcing';
+const description =
+  'Blue Coral chuyên phát triển phần mềm và IT outsourcing, hơn 7 năm và 50 dự án lớn về ERP, dữ liệu và AI. Làm cùng NetIQ khi dự án cần cả hệ thống lẫn người dùng.';
+const crumbs = [{ title: 'Blue Coral', path: canonicalUrl }];
+
+const stats = [
+  { value: '7+', label: 'năm hoạt động' },
+  { value: '50+', label: 'dự án lớn' },
+  { value: '30+', label: 'chuyên gia' },
+];
+
+const services = [
+  {
+    key: 'phat-trien-phan-mem',
+    title: 'Phát triển phần mềm theo yêu cầu',
+    en: 'Custom software development',
+    text: 'Website, ứng dụng web và di động, hệ thống quản trị doanh nghiệp (ERP), thiết kế quanh quy trình mà đội ngũ của bạn đang làm hằng ngày.',
+    example: 'Ví dụ: một hệ thống ERP nối bán hàng, tài chính, nhân sự và kho trong cùng một hệ thống.',
+    image: '/images/tu-van/software-custom-solutions-720x480.jpg',
+    alt: 'Đội ngũ thiết kế giao diện một hệ thống quản trị doanh nghiệp',
+    href: '/blue-coral/phat-trien-phan-mem/',
+  },
+  {
+    key: 'it-outsourcing',
+    title: 'Thuê ngoài phát triển và vận hành hệ thống',
+    en: 'IT outsourcing',
+    text: 'Gói vận hành hằng tháng từ 40 đến hơn 160 giờ, gồm kiểm tra tình trạng hệ thống, rà soát chi phí và lên kế hoạch cải tiến tiếp theo.',
+    example: 'Phù hợp khi doanh nghiệp muốn hệ thống luôn chạy ổn định và có một đội kỹ thuật đồng hành lâu dài.',
+    image: '/images/tu-van/software-digital-platforms-720x480.jpg',
+    alt: 'Bảng điều khiển giám sát tình trạng hệ thống',
+    href: '/blue-coral/it-outsourcing/',
+  },
+  {
+    key: 'nen-tang-ai',
+    title: 'Nền tảng và ứng dụng AI',
+    en: 'AI platform',
+    text: 'Trợ lý AI, AI agent và quy trình tự động, gắn vào những công việc cụ thể của doanh nghiệp, trên nền dữ liệu và phân quyền rõ ràng.',
+    example: 'Ví dụ: trợ lý tra cứu tài liệu nội bộ, tự động hóa một quy trình duyệt hồ sơ.',
+    image: '/images/tu-van/software-ai-applications-720x480.jpg',
+    alt: 'Giao diện trợ lý AI tra cứu tài liệu nội bộ',
+    href: '/blue-coral/nen-tang-ai/',
+  },
+  {
+    key: 'tich-hop-du-lieu',
+    title: 'Tích hợp và nền tảng dữ liệu',
+    en: 'Data integration',
+    text: 'Nối các hệ thống rời rạc vào một nền tảng có quản trị, để báo cáo, phân tích và AI dùng chung một cách định nghĩa số liệu.',
+    example: 'Ví dụ: nền tảng dữ liệu cho một công ty quản lý đầu tư và phát triển bất động sản.',
+    image: '/images/tu-van/software-data-platforms-720x480.jpg',
+    alt: 'Sơ đồ các nguồn dữ liệu được nối về một nền tảng chung',
+    href: '/blue-coral/tich-hop-du-lieu/',
+  },
+];
+
+const flow = [
+  { title: 'Hiểu con người', who: 'NetIQ', text: 'Ai sẽ dùng hệ thống, họ đang hỏi ai và làm việc qua đâu.' },
+  { title: 'Xây hệ thống', who: 'Blue Coral', text: 'Thiết kế và xây hệ thống quanh cách đội ngũ đang làm việc.' },
+  { title: 'Lan tỏa và đo mức sử dụng', who: 'NetIQ', text: 'Đưa hệ thống đi qua đúng người và đo xem nó có được dùng hay không.' },
+];
+
+const howTheyWork = [
+  {
+    q: 'Bắt đầu từ đâu?',
+    a: 'Từ mục tiêu kinh doanh của bạn. Buổi trao đổi đầu tiên xoay quanh việc doanh nghiệp muốn đạt được điều gì, sau đó Blue Coral mới đề xuất giải pháp công nghệ.',
+  },
+  {
+    q: 'Làm AI cần chuẩn bị gì?',
+    a: 'Trợ lý AI và quy trình tự động chạy tốt nhất khi dữ liệu gọn gàng và quyền truy cập rõ ràng. Blue Coral giúp doanh nghiệp chuẩn bị phần nền này, rồi đưa AI vào những công việc mà đội ngũ dùng mỗi ngày.',
+  },
+  {
+    q: 'Bàn giao gồm những gì?',
+    a: 'Tài sản, quyền truy cập và hướng dẫn vận hành được bàn giao theo thỏa thuận giữa hai bên.',
+  },
+  {
+    q: 'Sau khi bàn giao thì ai vận hành hệ thống?',
+    a: 'Doanh nghiệp có thể tự vận hành, hoặc dùng gói vận hành hằng tháng của Blue Coral, kèm kiểm tra định kỳ và kế hoạch cải tiến.',
+  },
+];
+
+const projects = [
+  {
+    client: 'VinaCapital',
+    kind: 'Nền tảng dữ liệu',
+    text: 'Nền tảng dữ liệu cho một trong những công ty quản lý đầu tư và phát triển bất động sản hàng đầu Việt Nam.',
+  },
+  {
+    client: 'Yoshita ERP',
+    kind: 'Hệ thống doanh nghiệp',
+    text: 'Hệ thống ERP nối bán hàng, tài chính, nhân sự và kho trong một hệ thống, có kết nối với máy bán hàng (POS).',
+  },
+  {
+    client: 'Silverland Hospitality',
+    kind: 'Sản phẩm số',
+    text: 'Một website đặt phòng chung cho tám khách sạn boutique ở trung tâm Sài Gòn.',
+  },
+];
+
+const otherClients = 'Talentnet Group, Vikki, Übank, FE Credit, The Shilla Hotels & Resorts, L7 West Lake Hanoi by Lotte';
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Blue Coral là công ty gì?',
+    answer:
+      'Blue Coral là thương hiệu chuyên về phát triển phần mềm và IT outsourcing tại TP.HCM, hơn 7 năm hoạt động, hơn 30 chuyên gia, làm phần mềm, hệ thống doanh nghiệp, nền tảng dữ liệu và AI. Blue Coral làm việc cùng NetIQ trong các dự án cần cả thay đổi con người lẫn hệ thống mới.',
+  },
+  {
+    question: 'Blue Coral và NetIQ làm việc cùng nhau thế nào?',
+    answer:
+      'Hai thương hiệu chia việc theo thế mạnh trong cùng một dự án. NetIQ phụ trách phân tích tổ chức, quản trị thay đổi và đào tạo AI; Blue Coral phụ trách xây, tích hợp và vận hành hệ thống. Khách hàng gửi yêu cầu qua NetIQ và có thể dùng từng phần hoặc cả hai.',
+  },
+  {
+    question: 'Blue Coral đã đồng hành cùng những doanh nghiệp nào?',
+    answer:
+      'Blue Coral hân hạnh được đồng hành cùng VinaCapital trong nền tảng dữ liệu, Yoshita trong hệ thống ERP, Silverland Hospitality trong website đặt phòng, cùng Talentnet Group, Vikki, Übank và nhiều doanh nghiệp khác.',
+  },
+  {
+    question: 'Làm phần mềm theo yêu cầu mất bao lâu và chi phí phụ thuộc vào gì?',
+    answer:
+      'Thời gian và chi phí phụ thuộc vào phạm vi tính năng, số hệ thống cần tích hợp, yêu cầu bảo mật và mô hình hợp tác. Cách nhanh nhất để có con số sát thực tế là gửi mô tả bài toán về hello@netiq.vn.',
+  },
+  {
+    question: 'Sau khi bàn giao, ai vận hành và hỗ trợ hệ thống?',
+    answer:
+      'Blue Coral có gói vận hành hằng tháng từ 40 đến hơn 160 giờ, gồm kiểm tra tình trạng hệ thống, rà soát chi phí và kế hoạch cải tiến.',
+  },
+  {
+    question: 'Dữ liệu doanh nghiệp có an toàn khi dùng AI không?',
+    answer:
+      'Blue Coral đặt nền tảng dữ liệu và phân quyền truy cập trước khi đưa AI vào, theo nguyên tắc AI hỗ trợ công việc còn con người vẫn chịu trách nhiệm.',
+  },
+  {
+    question: 'Vì sao nhân viên không dùng hệ thống mới dù đã được đào tạo?',
+    answer:
+      'Thường có hai lý do. Hệ thống không khớp với cách mọi người làm việc hằng ngày. Và lúc triển khai, người hướng dẫn không phải là người mà đồng nghiệp hay tìm đến khi bí. NetIQ và Blue Coral làm chung là để xử lý cả hai chuyện này.',
+  },
+];
+
+const jsonLd = graph([
+  webPageNode(canonicalUrl, title, description, { about: { '@id': BLUE_CORAL_ID }, mentions: [{ '@id': NETIQ_ID }] }),
+  blueCoralNode,
+  ...services.map((s) => serviceNode(canonicalUrl, s.key, s.title, s.text, BLUE_CORAL_ID)),
+  { '@type': 'ProfessionalService', '@id': NETIQ_ID, name: 'NetIQ', email: 'hello@netiq.vn' },
+  breadcrumbNode(canonicalUrl, crumbs),
+  faqNode(canonicalUrl, faqs),
+]);
+---
+
+<PillarLayoutV2 title={title} description={description} canonicalUrl={canonicalUrl} crumbs={crumbs} jsonLd={jsonLd} pillar="bluecoral" titleSuffix="">
+  <section class="wrap grid items-end gap-14 pb-20 pt-12 lg:grid-cols-12 lg:pt-20">
+    <div class="lg:col-span-8" data-reveal>
+      <p class="eyebrow">Blue Coral · Phát triển phần mềm và IT outsourcing</p>
+      <h1 class="display mt-5">Làm phần mềm cho doanh nghiệp, từ website đến ERP và nền tảng dữ liệu</h1>
+      <p class="lead mt-7">
+        Blue Coral là thương hiệu chuyên về phát triển phần mềm và IT outsourcing, với hơn 30 chuyên gia tại TP.HCM. Blue Coral xây phần mềm, hệ thống doanh nghiệp, nền tảng dữ liệu và ứng dụng AI, và đã đồng hành cùng các khách hàng như VinaCapital, Talentnet, Silverland Hospitality và ngân hàng số Vikki. Khi doanh nghiệp vừa cần hệ thống mới vừa cần đội ngũ dùng được nó, Blue Coral và NetIQ làm cùng nhau.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <a class="btn" href="mailto:hello@netiq.vn?subject=Yeu%20cau%20cong%20nghe">Gửi yêu cầu</a>
+        <a class="link-arrow" href="#dich-vu">Bốn dịch vụ</a>
+      </div>
+      <p class="mt-4 text-[14px] text-muted">Yêu cầu được tiếp nhận qua hello@netiq.vn</p>
+    </div>
+    <dl class="grid gap-8 border-t border-line pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0" data-reveal>
+      {stats.map((s) => (
+        <div>
+          <dt class="sr-only">{s.label}</dt>
+          <dd class="stat-value">{s.value}</dd>
+          <dd class="mt-1 text-[15px] text-muted">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="dich-vu" class="section wrap" aria-labelledby="dich-vu-title">
+    <div class="max-w-[46rem]" data-reveal>
+      <p class="eyebrow">Dịch vụ</p>
+      <h2 id="dich-vu-title" class="h2 mt-4">Bốn dịch vụ công nghệ</h2>
+    </div>
+    <div class="mt-14 grid gap-x-10 gap-y-16 sm:grid-cols-2">
+      {services.map((s) => (
+        <article class="flex flex-col" data-reveal>
+          <figure class="figure aspect-[3/2]"><img src={s.image} alt={s.alt} loading="lazy" /></figure>
+          <p class="eyebrow mt-6">{s.en}</p>
+          <h3 class="h3 mt-2 !text-[1.35rem]">{s.title}</h3>
+          <p class="prose-muted mt-3">{s.text}</p>
+          <p class="mt-3 text-[15px] italic text-muted">{s.example}</p>
+          <a class="link-arrow mt-5" href={s.href}>Xem chi tiết</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="tint" aria-labelledby="vi-sao">
+    <div class="wrap py-24 sm:py-28">
+      <div class="max-w-[50rem]" data-reveal>
+        <p class="eyebrow">NetIQ × Blue Coral</p>
+        <h2 id="vi-sao" class="h2 mt-4">Làm xong hệ thống mới chỉ là một nửa</h2>
+        <p class="prose-muted mt-5">Chuyện khá quen: hệ thống chạy được rồi, đào tạo cũng xong rồi, vậy mà vài tháng sau mọi người vẫn quay về file Excel cũ. Lỗi ít khi nằm ở code. Thường là hệ thống không khớp với cách mọi người làm việc, và lúc triển khai không ai để ý trong phòng ai là người hay được đồng nghiệp nhờ. NetIQ hiểu phần con người và cách thay đổi lan trong tổ chức; Blue Coral xây hệ thống. Với những dự án cần cả hai phần, hai thương hiệu làm chung một quy trình và khách hàng chỉ cần một đầu mối liên hệ.</p>
+      </div>
+      <ol class="mt-14 grid gap-10 md:grid-cols-3">
+        {flow.map((f, i) => (
+          <li class="item !border-ink/15" data-reveal>
+            <span class="item-num">{i + 1}</span>
+            <p class="mt-3 text-[13px] font-medium text-muted">{f.who}</p>
+            <h3 class="h3 mt-1">{f.title}</h3>
+            <p class="prose-muted mt-2 text-[15.5px]">{f.text}</p>
+          </li>
+        ))}
+      </ol>
+      <a class="link-arrow mt-12" href="/netiq/">Tìm hiểu NetIQ</a>
+    </div>
+  </section>
+
+  <section class="section wrap section-grid !border-t-0" aria-labelledby="cach-lam">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Cách làm việc</p>
+      <h2 id="cach-lam" class="h2 mt-4">Muốn làm AI, bắt đầu từ dữ liệu</h2>
+    </div>
+    <div class="body grid gap-x-12 gap-y-10 sm:grid-cols-2">
+      {howTheyWork.map((item) => (
+        <div class="item" data-reveal>
+          <h3 class="h3">{item.q}</h3>
+          <p class="prose-muted mt-3">{item.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="du-an">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Khách hàng</p>
+      <h2 id="du-an" class="h2 mt-4">Những khách hàng đã tin tưởng Blue Coral</h2>
+    </div>
+    <div class="body" data-reveal>
+      <ul class="border-t border-line">
+        {projects.map((p) => (
+          <li class="grid gap-2 border-b border-line py-7 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-8">
+            <div>
+              <p class="text-[1.2rem] font-medium">{p.client}</p>
+              <p class="eyebrow mt-1">{p.kind}</p>
+            </div>
+            <p class="prose-muted">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-7 text-[15px] text-muted">Blue Coral cũng hân hạnh được đồng hành cùng {otherClients}.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="nguyen-tac">
+    <div class="wrap py-24 sm:py-32" data-reveal>
+      <p class="eyebrow">Nguyên tắc khi dùng AI</p>
+      <h2 id="nguyen-tac" class="display mt-5 max-w-[18ch] !text-[clamp(2.2rem,5vw,4.2rem)]">AI hỗ trợ công việc. Con người vẫn chịu trách nhiệm.</h2>
+      <p class="lead mt-7">Đây là nguyên tắc Blue Coral dùng khi đưa AI vào doanh nghiệp, và cũng là cách NetIQ nói về AI trong các chương trình đào tạo.</p>
+    </div>
+  </section>
+
+  <section class="section wrap section-grid !border-t-0" aria-labelledby="faq">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Câu hỏi thường gặp</p>
+      <h2 id="faq" class="h2 mt-4">Trước khi bắt đầu một dự án</h2>
+    </div>
+    <div class="body faq border-t border-line" data-reveal>
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary><h3 class="h3">{f.question}</h3></summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap pb-28" aria-labelledby="cta">
+    <div class="max-w-[52rem]" data-reveal>
+      <h2 id="cta" class="display !text-[clamp(2.2rem,5vw,4rem)]">Mô tả bài toán của bạn</h2>
+      <p class="lead mt-6">Gửi mô tả ngắn về hệ thống bạn cần, dữ liệu đang có và thời điểm mong muốn. Bạn sẽ nhận phản hồi qua NetIQ, và đội ngũ Blue Coral tham gia khi bài toán cần.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <a class="btn" href="mailto:hello@netiq.vn?subject=Yeu%20cau%20cong%20nghe">Gửi yêu cầu</a>
+        <span class="text-[15px] text-muted">hello@netiq.vn</span>
+      </div>
+    </div>
+  </section>
+</PillarLayoutV2>

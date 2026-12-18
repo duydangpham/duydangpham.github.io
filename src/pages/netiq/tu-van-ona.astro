@@ -1,0 +1,78 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { NETIQ_ID, serviceNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/netiq/tu-van-ona/';
+const title = 'Tư vấn phân tích mạng lưới tổ chức (ONA) cho quản trị thay đổi';
+const description =
+  'NetIQ đo mạng lưới quan hệ trong doanh nghiệp để chọn người dẫn dắt thay đổi, tìm điểm nghẽn phối hợp và đo xem thay đổi đã thấm hay chưa.';
+
+const situations = [
+  { tag: 'Chuyển đổi số', title: 'Đưa hệ thống mới vào công ty', text: 'Phần mềm mới chỉ được dùng khi có người trong từng nhóm chịu chỉ cho đồng nghiệp. ONA cho biết những người đó là ai, ở phòng nào.', href: '/goc-nhin/ona-quan-tri-thay-doi/', linkLabel: 'ONA trong quản trị thay đổi' },
+  { tag: 'Chọn người dẫn dắt', title: 'Chọn change agent', text: 'Danh sách do quản lý đề cử thường thiếu những người mà đồng nghiệp hay tìm đến. ONA chọn bằng dữ liệu, không bằng cảm nhận.', href: '/goc-nhin/chon-change-agent/', linkLabel: 'Vì sao danh sách đề cử hay bỏ sót' },
+  { tag: 'Kháng cự', title: 'Khi thay đổi bị phản đối ngầm', text: 'Sự hoài nghi cũng lan qua quan hệ như mọi thông tin khác. ONA chỉ ra nó đang đi qua những ai để nói chuyện đúng người, đúng lúc.', href: '/goc-nhin/khang-cu-thay-doi-mang-luoi/', linkLabel: 'Kháng cự lan qua ai?' },
+  { tag: 'Sáp nhập, tái cơ cấu', title: 'Giữ những kết nối không nằm trên sơ đồ', text: 'Có những người âm thầm nối hai phòng ban với nhau. Cắt nhầm vị trí của họ khi tái cơ cấu thì công việc chậm hẳn mà khó biết vì sao.', href: '/goc-nhin/sap-nhap-tai-co-cau-ona/', linkLabel: 'ONA khi sáp nhập, tái cơ cấu' },
+  { tag: 'Phối hợp', title: 'Các phòng ban làm việc tách rời', text: 'Bản đồ mạng lưới cho thấy nhóm nào khép kín, ai đang một mình gánh việc nối các nhóm, và nên mở thêm đường trao đổi ở đâu.', href: '/goc-nhin/to-chuc-phi-chinh-thuc/', linkLabel: 'Tổ chức phi chính thức' },
+  { tag: 'Đo kết quả', title: 'Biết thay đổi đã thấm hay chưa', text: 'Đo mạng lưới trước và sau chương trình, cách nhau 3 đến 6 tháng, để thấy trao đổi có tăng và tổ chức có bớt phụ thuộc vào vài người hay không.', href: '/goc-nhin/do-luong-thay-doi-truoc-sau/', linkLabel: 'Đo thay đổi trước và sau' },
+];
+
+const deliverables = [
+  { title: 'Bản đồ mạng lưới', text: 'Hình ảnh các mối quan hệ hỏi ý kiến, tin cậy và phối hợp trong tổ chức, theo phòng ban và địa điểm.' },
+  { title: 'Danh sách người dẫn dắt', text: 'Những người được đồng nghiệp tìm đến nhiều nhất và những người nối các nhóm với nhau, kèm vai trò phù hợp của từng người.' },
+  { title: 'Điểm nghẽn và rủi ro', text: 'Các nhóm ít kết nối, những đầu mối mà nếu vắng thì cả nhóm bị ảnh hưởng, và nơi thông tin dễ tắc.' },
+  { title: 'Khuyến nghị triển khai', text: 'Bắt đầu từ nhóm nào, ai nói với ai, và đo lại vào lúc nào. Khuyến nghị gắn với mục tiêu thay đổi đã thống nhất từ đầu.' },
+];
+
+const steps = [
+  { title: 'Làm rõ mục tiêu', text: 'Thống nhất với ban lãnh đạo điều cần thay đổi và câu hỏi ONA phải trả lời.' },
+  { title: 'Đo mạng lưới', text: 'Khảo sát ngắn về việc mỗi người hỏi ý kiến ai, tin ai. Một lần đo mất khoảng một tháng làm việc.' },
+  { title: 'Phân tích và khuyến nghị', text: 'Chọn chỉ số theo bài toán, trình bày kết quả và cách triển khai cùng các trưởng phòng/trưởng bộ phận.' },
+  { title: 'Đo lại', text: 'Sau 3 đến 6 tháng, đo lần hai và so với lần đầu để biết thay đổi đã đi tới đâu.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Tư vấn ONA của NetIQ gồm những gì?', answer: 'Trọn gói từ thiết kế khảo sát, thu thập dữ liệu, phân tích đến khuyến nghị và đo lại sau can thiệp. Doanh nghiệp nhận bản đồ mạng lưới, danh sách người dẫn dắt, các điểm nghẽn và kế hoạch triển khai.' },
+  { question: 'Doanh nghiệp bao nhiêu người thì nên làm ONA?', answer: 'ONA phát huy tốt nhất ở doanh nghiệp từ 50 nhân viên trở lên. Với doanh nghiệp dưới 50 người, NetIQ tư vấn chuyên sâu bằng nghiên cứu định tính (qualitative) như phỏng vấn và quan sát.' },
+  { question: 'Một dự án ONA mất bao lâu?', answer: 'Một lần đo mạng lưới (snapshot) mất khoảng một tháng làm việc. Nếu cần đo thay đổi, lần đo thứ hai diễn ra sau 3 đến 6 tháng.' },
+  { question: 'Nhân viên phải làm gì?', answer: 'Mỗi người trả lời một khảo sát ngắn về việc họ hay hỏi ý kiến ai, tin ai và phối hợp với ai trong công việc.' },
+  { question: 'Dữ liệu nhân viên được bảo vệ thế nào?', answer: 'Dữ liệu được lưu trữ và bảo mật theo quy định của quốc gia nơi doanh nghiệp hoạt động. Với doanh nghiệp tại Việt Nam, đó là các quy định hiện hành về bảo vệ dữ liệu cá nhân.' },
+  { question: 'ONA khác khảo sát gắn kết nhân viên thế nào?', answer: 'Khảo sát gắn kết hỏi mỗi người cảm thấy thế nào. ONA hỏi mỗi người tìm đến ai, rồi ghép lại thành bản đồ của cả tổ chức, nên thấy được ảnh hưởng nằm ở đâu.' },
+];
+---
+
+<SubPageV2
+  pillar="netiq"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'NetIQ', path: '/netiq/' }}
+  crumbTitle="Tư vấn ONA"
+  hero={{
+    eyebrow: 'NetIQ · Tư vấn ONA',
+    title: 'Biết ai đang kéo cả tổ chức đi theo, trước khi bắt đầu thay đổi',
+    lead: 'Phân tích mạng lưới tổ chức (ONA) đo xem nhân viên hỏi ý kiến ai, tin ai và phối hợp với ai. NetIQ dùng số liệu đó để chọn người dẫn dắt, tìm điểm nghẽn và đo xem thay đổi đã thấm tới đâu. Phù hợp với doanh nghiệp từ 50 nhân viên trở lên.',
+    image: '/images/tu-van/hero-ona-network-720x900.jpg',
+    imageAlt: 'Bản đồ mạng lưới quan hệ trong một tổ chức',
+  }}
+  sections={[
+    { id: 'tinh-huong', eyebrow: 'Khi nào cần ONA', title: 'Sáu tình huống doanh nghiệp hay gặp', layout: 'grid', items: situations },
+    { id: 'ket-qua', eyebrow: 'Doanh nghiệp nhận được gì', title: 'Kết quả của một dự án ONA', intro: 'Mọi kết quả đều tính từ câu trả lời của nhân viên, nên không phụ thuộc vào cảm nhận của một vài người quản lý.', layout: 'rows', items: deliverables },
+    { id: 'quy-trinh', eyebrow: 'Quy trình', title: 'Bốn bước, khoảng một tháng cho mỗi lần đo', layout: 'steps', items: steps },
+    { id: 'bao-mat', eyebrow: 'Dữ liệu', title: 'Bảo mật dữ liệu nhân viên', layout: 'prose', paragraphs: [
+      'Dữ liệu mạng lưới nói về quan hệ giữa người với người, nên cần được giữ cẩn thận. NetIQ lưu trữ và bảo mật dữ liệu nhân viên theo quy định của quốc gia nơi doanh nghiệp hoạt động.',
+      'Mục đích sử dụng dữ liệu và phạm vi người được xem kết quả được thống nhất với doanh nghiệp trước khi khảo sát.',
+    ] },
+  ]}
+  band={{
+    eyebrow: 'Nghiên cứu tình huống',
+    title: '50 Champion an ninh mạng, chọn bằng dữ liệu mạng lưới',
+    text: 'Một nhà thầu xây dựng và nội thất có mọi câu hỏi về an ninh mạng đều dồn về hai người của phòng IT. Sau chương trình, trao đổi hai chiều trong mạng lưới tư vấn an ninh mạng tăng 256%.',
+    href: '/netiq/case-study/ona-an-ninh-mang/',
+    linkLabel: 'Đọc case study',
+  }}
+  faqs={faqs}
+  faqTitle="Trước khi làm ONA"
+  closing={{ title: 'Chương trình thay đổi của bạn đang vướng ở đâu?', text: 'Gửi vài dòng về tổ chức và điều bạn muốn thay đổi. NetIQ sẽ phản hồi để trao đổi cách làm phù hợp.', label: 'Trao đổi với NetIQ', subject: 'Tu van ONA' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Tư vấn phân tích mạng lưới tổ chức (ONA)', description, NETIQ_ID)]}
+  webPageExtra={{ about: { '@id': NETIQ_ID } }}
+/>

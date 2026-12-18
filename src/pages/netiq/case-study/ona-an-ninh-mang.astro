@@ -1,0 +1,84 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { NETIQ_ID, PERSON_ID, SITE, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/netiq/case-study/ona-an-ninh-mang/';
+const title = 'Case study: chọn 50 Champion an ninh mạng bằng phân tích mạng lưới tổ chức';
+const description =
+  'Một nhà thầu xây dựng và nội thất dùng ONA để chọn 50 Champion an ninh mạng. Trao đổi hai chiều tăng tới 1.067%, mức phụ thuộc vào nhóm nhỏ giảm tới 44,5%.';
+
+const questions = [
+  { title: 'Ai có ảnh hưởng?', text: 'Đồng nghiệp dễ làm theo lời khuyên của những người giữ vai trò phi chính thức hơn là theo thông báo.' },
+  { title: 'Thông tin đi theo đường nào?', text: 'Các mối quan hệ hằng ngày cho thấy kiến thức và thói quen mới sẽ lan ra sao.' },
+  { title: 'Điểm nghẽn nằm ở đâu?', text: 'Một số phòng ban ít kết nối với phần còn lại, nên khó chia sẻ thông tin và phối hợp.' },
+  { title: 'Nên bắt đầu từ ai?', text: 'Chọn những người truyền được kiến thức và sẵn lòng hỗ trợ đồng nghiệp.' },
+];
+
+const steps = [
+  { title: 'Lập bản đồ quan hệ', text: 'Khảo sát hơn 300 nhân viên văn phòng: ai được hỏi ý kiến về an ninh mạng, ai ảnh hưởng tới cách làm của đồng nghiệp.' },
+  { title: 'Đối chiếu nhiều loại quan hệ', text: 'Mỗi loại quan hệ (xin lời khuyên, hỗ trợ kỹ thuật, ảnh hưởng hành vi) được dựng thành một bản đồ riêng để so sánh.' },
+  { title: 'Chọn 50 Champion', text: 'Kết hợp tần suất được hỏi ý kiến, mức kết nối và quan hệ với những người có ảnh hưởng khác, theo cách chấm điểm của NetIQ.' },
+  { title: 'Triển khai và đo lại', text: 'Chương trình đi qua các Champion, sau đó NetIQ đo lại mạng lưới nhiều lần để xem điều gì đã thay đổi.' },
+];
+
+const results = [
+  { title: 'Trao đổi hai chiều', tag: '+256% · +1.067% · +100%', text: 'Lần lượt trong mạng lưới tư vấn an ninh mạng, mạng lưới hỗ trợ kỹ thuật và mạng lưới ảnh hưởng hành vi.' },
+  { title: 'Mức phụ thuộc vào nhóm nhỏ', tag: '−44,5% · −42,2% · −31,6%', text: 'Lần lượt trong mạng lưới tư vấn, hỗ trợ kỹ thuật và ảnh hưởng hành vi. Nhân viên có thêm người để hỏi khi một đầu mối vắng mặt.' },
+  { title: 'Nhận thức an ninh mạng', tag: 'Tăng qua nhiều lần đo', text: 'Đồng nghiệp có kết nối với Champion tiến bộ dần qua các lần đo.' },
+];
+
+const networks = [
+  { title: 'Trước chương trình', text: 'Hai đầu mối IT xử lý phần lớn trao đổi. Nhiều phòng ban gần như không nối với nhau, và thông tin khó tới các nhóm ít kết nối.', image: '/images/tu-van/case-study/network-before.jpg', imageAlt: 'Mạng lưới tư vấn an ninh mạng trước chương trình, tập trung quanh hai đầu mối IT' },
+  { title: 'Sau chương trình', text: 'Nhiều phòng ban đã có người hỗ trợ tại chỗ. Trao đổi đi qua nhiều đường hơn, giữa các phòng ban cũng có thêm kết nối.', image: '/images/tu-van/case-study/network-after.jpg', imageAlt: 'Mạng lưới tư vấn an ninh mạng sau chương trình, có nhiều đầu mối hỗ trợ ở các phòng ban' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Doanh nghiệp trong case study là ai?', answer: 'Một nhà thầu xây dựng và nội thất tại Việt Nam, với hơn 300 nhân viên văn phòng, hơn 1.000 công nhân kỹ thuật, hai văn phòng và ba nhà máy. Tên doanh nghiệp được giữ kín.' },
+  { question: 'Làm sao biết kết quả là nhờ Champion?', answer: 'NetIQ tách hai khả năng: Champion vốn đã gắn với những người có nhận thức cao từ trước, hay Champion giúp đồng nghiệp tiến bộ. Dữ liệu không cho thấy khả năng thứ nhất, và đồng nghiệp kết nối với Champion tiến bộ qua các lần đo.' },
+  { question: 'Yếu tố nào dự đoán ai sẽ có ảnh hưởng?', answer: 'Mạnh nhất là việc được đồng nghiệp tìm đến xin lời khuyên. Cùng phòng ban, cấp bậc hoặc thâm niên cao hơn một chút cũng giúp lời khuyên dễ được tiếp nhận.' },
+];
+
+const article = {
+  '@type': 'Article',
+  '@id': `${SITE}${canonicalUrl}#article`,
+  headline: title,
+  description,
+  inLanguage: 'vi',
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': NETIQ_ID },
+  about: { '@id': NETIQ_ID },
+  image: `${SITE}/images/tu-van/case-study/network-after.jpg`,
+  mainEntityOfPage: `${SITE}${canonicalUrl}`,
+};
+---
+
+<SubPageV2
+  pillar="netiq"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'NetIQ', path: '/netiq/' }}
+  crumbTitle="Case study an ninh mạng"
+  hero={{
+    eyebrow: 'Case study · ONA và an ninh mạng',
+    title: 'Mọi câu hỏi về an ninh mạng đều dồn về hai người',
+    lead: 'Một nhà thầu xây dựng và nội thất tại Việt Nam có hơn 300 nhân viên văn phòng, hơn 1.000 công nhân kỹ thuật, hai văn phòng và ba nhà máy. Công ty muốn nhân viên cẩn thận hơn với an ninh mạng, nhưng mọi câu hỏi đều đổ về hai người của phòng IT. NetIQ dùng phân tích mạng lưới tổ chức (ONA) để tìm những người có thể chia việc đó ra.',
+    image: '/images/tu-van/case-study/network-before.jpg',
+    imageAlt: 'Mạng lưới tư vấn an ninh mạng trước chương trình',
+  }}
+  sections={[
+    { id: 'bai-toan', eyebrow: 'Bài toán', title: 'Kiến thức an ninh mạng sẽ lan qua ai?', layout: 'grid', items: questions },
+    { id: 'cach-lam', eyebrow: 'Cách làm', title: 'Lập bản đồ, chọn Champion, rồi đo lại', layout: 'steps', items: steps },
+    { id: 'mang-luoi', eyebrow: 'Mạng lưới thay đổi', title: 'Trước và sau chương trình', layout: 'cards', imageAspect: 'aspect-square', items: networks },
+    { id: 'ket-qua', eyebrow: 'Kết quả đo lường', title: 'Trao đổi tăng, phụ thuộc vào đầu mối giảm', layout: 'rows', items: results },
+    { id: 'kiem-chung', eyebrow: 'Kiểm chứng', title: 'Kết quả có phải nhờ Champion không?', layout: 'prose', paragraphs: [
+      'Có một khả năng cần loại trừ: có thể Champion chỉ là những người vốn đã có nhận thức cao, và quanh họ cũng là những người như vậy. Khi đó, con số đẹp không nói lên điều gì về chương trình.',
+      'NetIQ theo dõi nhận thức qua nhiều lần đo và tách hai khả năng này ra. Dữ liệu không cho thấy Champion ưu tiên người có nhận thức cao từ trước. Ngược lại, Champion chia sẻ kiến thức nhiều hơn, và đồng nghiệp kết nối với họ tiến bộ dần qua các lần đo.',
+    ], links: [['Đo thay đổi bằng so sánh mạng lưới trước và sau', '/goc-nhin/do-luong-thay-doi-truoc-sau/'], ['Chương trình AI Champion', '/netiq/ai-champion/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Về case study này"
+  closing={{ title: 'Tổ chức của bạn đang phụ thuộc vào vài người?', text: 'Gửi vài dòng về chương trình bạn muốn triển khai. NetIQ sẽ trao đổi cách tìm người lan tỏa phù hợp.', label: 'Trao đổi với NetIQ', subject: 'Case study ONA' }}
+  schemaNodes={[article]}
+  webPageExtra={{ about: { '@id': NETIQ_ID } }}
+/>

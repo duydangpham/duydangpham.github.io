@@ -1,0 +1,59 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { NETIQ_ID, serviceNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/netiq/dao-tao-ai/';
+const title = 'Đào tạo AI cho doanh nghiệp và đội ngũ văn phòng';
+const description =
+  'NetIQ đào tạo AI theo vai trò và quy trình của từng doanh nghiệp: AI cho lãnh đạo, tự động hóa quy trình, an ninh thông tin khi dùng AI và dẫn dắt thay đổi.';
+
+const topics = [
+  { tag: 'Chiến lược', title: 'AI cho lãnh đạo', text: 'Chọn bài toán ưu tiên, xem tổ chức đã sẵn sàng tới đâu và thống nhất cách đo kết quả trước khi đầu tư.' },
+  { tag: 'Thực hành', title: 'AI và tự động hóa quy trình', text: 'Làm trên tình huống công việc của chính người học, từ viết prompt đến thiết kế quy trình tự động và thử AI agent.' },
+  { tag: 'Bảo mật', title: 'An ninh thông tin khi dùng AI', text: 'Dữ liệu nào được đưa vào công cụ AI, dữ liệu nào không, và bộ nguyên tắc sử dụng hợp với công việc của từng nhóm.' },
+  { tag: 'Quản trị thay đổi', title: 'Dẫn dắt thay đổi khi đưa AI vào', text: 'Dùng phân tích mạng lưới tổ chức (ONA) để tìm người đồng nghiệp tin, rồi xây mạng lưới hỗ trợ quanh họ.', href: '/netiq/ai-champion/', linkLabel: 'Chương trình AI Champion' },
+];
+
+const formats = [
+  { title: 'Workshop nửa ngày', text: 'Cho ban lãnh đạo hoặc một nhóm cần bắt đầu nhanh với một chủ đề cụ thể.' },
+  { title: 'Chương trình nhiều buổi', text: 'Cho đội ngũ cần thực hành đều đặn, mỗi buổi gắn với một quy trình đang chạy trong công ty.' },
+  { title: 'Tại doanh nghiệp hoặc tại Ambrosia', text: 'Đào tạo ngay tại văn phòng, hoặc ở Ambrosia, nơi NetIQ đã tổ chức các buổi training và workshop chuyên đề.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Đào tạo AI của NetIQ khác các khóa học AI khác ở đâu?', answer: 'Nội dung theo vai trò và quy trình của từng doanh nghiệp, không dùng một giáo trình chung. Nhờ ONA, NetIQ còn đo được kiến thức AI có lan ra ngoài lớp sau khóa học hay không.' },
+  { question: 'Khóa học phù hợp với ai?', answer: 'Ban lãnh đạo cần chọn hướng đi cho AI, và đội ngũ văn phòng muốn dùng AI trong việc hằng ngày. Doanh nghiệp nhỏ thường bắt đầu từ đào tạo; doanh nghiệp vừa và lớn hay kết hợp đào tạo với ONA.' },
+  { question: 'Có cần biết lập trình không?', answer: 'Không. Người học làm việc với công cụ AI và quy trình của chính mình. Phần AI agent và tự động hóa được thiết kế cho người không chuyên kỹ thuật.' },
+  { question: 'Làm sao biết khóa học có hiệu quả?', answer: 'Ngoài đánh giá sau buổi học, NetIQ có thể đo mạng lưới trước và sau để xem ai đã trở thành người được đồng nghiệp hỏi về AI.' },
+  { question: 'Có tổ chức đào tạo tại Ambrosia không?', answer: 'Có. NetIQ đã tổ chức training và workshop chuyên đề tại Ambrosia, một biệt thự Đông Dương ở trung tâm Sài Gòn.' },
+];
+---
+
+<SubPageV2
+  pillar="netiq"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'NetIQ', path: '/netiq/' }}
+  crumbTitle="Đào tạo AI"
+  hero={{
+    eyebrow: 'NetIQ · Đào tạo AI',
+    title: 'Đào tạo AI trên chính công việc của đội ngũ bạn',
+    lead: 'Mỗi chương trình bắt đầu từ vai trò và quy trình của người học. Sau khóa học, NetIQ có thể đo xem kiến thức AI có lan ra trong công ty hay vẫn nằm lại trong phòng học.',
+    image: '/images/dao-tao/hero-workshop-720x900.jpg',
+    imageAlt: 'Một buổi workshop đào tạo AI cho doanh nghiệp',
+  }}
+  sections={[
+    { id: 'chu-de', eyebrow: 'Chủ đề', title: 'Bốn chủ đề đào tạo', intro: 'Nội dung và bài tập được điều chỉnh theo vai trò người học, quy trình hiện tại và mục tiêu của doanh nghiệp.', layout: 'grid', items: topics },
+    { id: 'hinh-thuc', eyebrow: 'Hình thức', title: 'Học bao lâu, học ở đâu', layout: 'rows', items: formats },
+    { id: 'do-hieu-qua', eyebrow: 'Đo hiệu quả', title: 'Sau khóa học, có thêm ai dùng AI không?', layout: 'prose', paragraphs: [
+      'Một lớp học thường có vài người hào hứng và nhiều người quay lại cách làm cũ sau một tuần. Điều doanh nghiệp cần biết là những người hào hứng đó có kéo được đồng nghiệp theo hay không.',
+      'NetIQ đo mạng lưới trước và sau chương trình để xem ai đã trở thành người được hỏi về AI, và kiến thức đã tới được những nhóm nào.',
+    ], links: [['AI Champion là ai?', '/khai-niem/nguoi-tien-phong-ai/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Trước khi đăng ký"
+  closing={{ title: 'Đội ngũ của bạn muốn dùng AI vào việc gì?', text: 'Gửi vài dòng về đội ngũ và công việc hiện tại. NetIQ sẽ đề xuất chủ đề và hình thức phù hợp.', label: 'Trao đổi với NetIQ', subject: 'Dao tao AI' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Đào tạo AI cho doanh nghiệp', description, NETIQ_ID)]}
+  webPageExtra={{ about: { '@id': NETIQ_ID } }}
+/>

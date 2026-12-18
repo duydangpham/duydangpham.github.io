@@ -1,0 +1,58 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { BLUE_CORAL_ID, serviceNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/blue-coral/phat-trien-phan-mem/';
+const title = 'Phát triển phần mềm theo yêu cầu: website, ứng dụng và ERP';
+const description =
+  'Blue Coral làm website, ứng dụng web và di động, hệ thống quản trị doanh nghiệp (ERP) theo quy trình của từng doanh nghiệp. Yêu cầu gửi qua hello@netiq.vn.';
+
+const services = [
+  { title: 'Website và ứng dụng web', text: 'Website doanh nghiệp, cổng đặt dịch vụ, trang quản trị nội bộ. Ví dụ: một website đặt phòng chung cho tám khách sạn boutique của Silverland Hospitality.' },
+  { title: 'Ứng dụng di động', text: 'Ứng dụng cho khách hàng hoặc cho nhân viên làm việc ngoài văn phòng, nối với hệ thống sẵn có.' },
+  { title: 'Hệ thống quản trị doanh nghiệp (ERP)', text: 'Nối bán hàng, tài chính, nhân sự và kho vào cùng một hệ thống. Ví dụ: Yoshita ERP, có kết nối với máy bán hàng (POS).' },
+  { title: 'Tích hợp với hệ thống cũ', text: 'Phần mềm mới hiếm khi đứng một mình. Blue Coral nối nó với kế toán, CRM hay kho dữ liệu doanh nghiệp đang dùng.', href: '/blue-coral/tich-hop-du-lieu/', linkLabel: 'Tích hợp dữ liệu' },
+];
+
+const costFactors = [
+  { title: 'Phạm vi tính năng', text: 'Bao nhiêu nhóm người dùng, bao nhiêu quy trình, và quy trình nào cần làm trước.' },
+  { title: 'Số hệ thống cần nối', text: 'Mỗi hệ thống cũ cần đọc hoặc ghi dữ liệu là thêm một phần việc tích hợp và kiểm thử.' },
+  { title: 'Yêu cầu bảo mật', text: 'Phân quyền, lưu vết thao tác, nơi đặt dữ liệu và các quy định ngành mà doanh nghiệp phải tuân theo.' },
+  { title: 'Cách hợp tác', text: 'Làm trọn gói theo phạm vi đã chốt, hay làm từng giai đoạn rồi điều chỉnh theo phản hồi của người dùng.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Làm phần mềm theo yêu cầu mất bao lâu và tốn bao nhiêu?', answer: 'Tùy phạm vi tính năng, số hệ thống cần nối, yêu cầu bảo mật và cách hợp tác. Cách nhanh nhất để có con số sát thực tế là gửi mô tả bài toán về hello@netiq.vn.' },
+  { question: 'Bàn giao gồm những gì?', answer: 'Tài sản, quyền truy cập và hướng dẫn vận hành được bàn giao theo thỏa thuận giữa hai bên.' },
+  { question: 'Sau khi bàn giao thì ai vận hành?', answer: 'Doanh nghiệp có thể tự vận hành, hoặc dùng gói vận hành hằng tháng của Blue Coral từ 40 đến hơn 160 giờ.' },
+  { question: 'Blue Coral đã đồng hành cùng những khách hàng nào?', answer: 'Blue Coral hân hạnh được đồng hành cùng Yoshita trong hệ thống ERP, Silverland Hospitality trong website đặt phòng chung cho các khách sạn, cùng Übank và nhiều doanh nghiệp khác.' },
+];
+---
+
+<SubPageV2
+  pillar="bluecoral"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Blue Coral', path: '/blue-coral/' }}
+  crumbTitle="Phát triển phần mềm"
+  hero={{
+    eyebrow: 'Blue Coral · Phát triển phần mềm theo yêu cầu',
+    title: 'Phần mềm làm theo quy trình bạn đang chạy',
+    lead: 'Blue Coral làm website, ứng dụng web và di động, và hệ thống quản trị doanh nghiệp (ERP). Phần mềm được thiết kế quanh cách đội ngũ của bạn làm việc, để không ai phải đổi thói quen chỉ vì công cụ.',
+    image: '/images/tu-van/software-custom-solutions-720x480.jpg',
+    imageAlt: 'Đội ngũ phát triển phần mềm đang làm việc',
+  }}
+  sections={[
+    { id: 'lam-gi', eyebrow: 'Dịch vụ', title: 'Blue Coral làm những gì', layout: 'grid', items: services },
+    { id: 'chi-phi', eyebrow: 'Chi phí và thời gian', title: 'Điều gì quyết định giá và tiến độ?', layout: 'rows', items: costFactors },
+    { id: 'nguoi-dung', eyebrow: 'Cùng NetIQ', title: 'Khi phần mềm mới cần cả người dùng', layout: 'prose', paragraphs: [
+      'Một hệ thống mới thường đụng tới thói quen của nhiều phòng ban. Với những dự án như vậy, NetIQ tìm những người đồng nghiệp hay hỏi để họ dùng trước và chỉ lại cho người khác, còn Blue Coral lo phần hệ thống.',
+    ], links: [['Tư vấn ONA cho quản trị thay đổi', '/netiq/tu-van-ona/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Trước khi bắt đầu"
+  closing={{ title: 'Bạn đang cần phần mềm cho việc gì?', text: 'Gửi mô tả ngắn về quy trình, số người dùng và hệ thống đang có. Bạn sẽ nhận phản hồi qua NetIQ.', label: 'Gửi yêu cầu', subject: 'Phat trien phan mem' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Phát triển phần mềm theo yêu cầu', description, BLUE_CORAL_ID)]}
+  webPageExtra={{ about: { '@id': BLUE_CORAL_ID } }}
+/>

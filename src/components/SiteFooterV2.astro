@@ -1,0 +1,47 @@
+---
+// Footer v2 dùng chung (CSS thuần, scoped) cho mọi trang.
+import { footerColsV2 } from './SiteNavV2';
+---
+
+<footer class="v2f">
+  <div class="v2f__grid">
+    <div>
+      <a href="/" class="v2f__brand">Dr. Duy Đặng</a>
+      <p class="v2f__tag">Phân tích mạng lưới tổ chức, đào tạo AI và chuyển đổi số.</p>
+    </div>
+    {footerColsV2.map((col) => (
+      <div>
+        <h2 class="v2f__title">{col.title}</h2>
+        <ul>
+          {col.links.map(([label, href]) => (
+            <li>
+              <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="v2f__bottom">© 2026 Duy Đặng Phạm</div>
+</footer>
+
+<style>
+  .v2f {
+    border-top: 1px solid #e6e1da;
+    background: transparent;
+    color: #17130f;
+    font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  }
+  .v2f__grid, .v2f__bottom { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  @media (min-width: 640px) { .v2f__grid, .v2f__bottom { padding-left: 2rem; padding-right: 2rem; } }
+  .v2f__grid { display: grid; gap: 3rem; padding-top: 4rem; padding-bottom: 4rem; }
+  @media (min-width: 640px) { .v2f__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .v2f__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .v2f__brand { color: #17130f; font-weight: 500; text-decoration: none; }
+  .v2f__tag { max-width: 28ch; margin: 0.75rem 0 0; color: #6c655d; font-size: 15px; line-height: 1.6; }
+  .v2f__title { margin: 0; color: #6c655d; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0; }
+  .v2f ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.625rem; font-size: 15px; }
+  .v2f ul a { color: #17130f; text-decoration: none; text-underline-offset: 4px; }
+  .v2f ul a:hover { text-decoration: underline; }
+  .v2f__bottom { border-top: 1px solid #e6e1da; padding-top: 1.5rem; padding-bottom: 1.5rem; color: #6c655d; font-size: 13px; }
+</style>

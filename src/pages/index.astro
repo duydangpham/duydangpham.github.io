@@ -12,49 +12,49 @@ const canonicalUrl = '/';
 
 const pillars = [
   {
-    eyebrow: 'Đào tạo / Chia sẻ',
+    name: 'NetIQ',
     summary:
-      'Giảng dạy, diễn thuyết và đào tạo doanh nghiệp về AI, chuyển đổi số và an ninh thông tin.',
-    href: '/dao-tao',
-    cta: 'Xem chương trình đào tạo',
-    tone: 'scholar',
+      'Phân tích mạng lưới tổ chức (ONA) để đo lường định lượng cách nhân viên phối hợp, và đào tạo AI cho doanh nghiệp.',
+    href: '/netiq/',
+    cta: 'Xem NetIQ',
   },
   {
-    eyebrow: 'Tư vấn / Giải pháp',
+    name: 'Blue Coral',
     summary:
-      'NetIQ dùng phân tích mạng lưới tổ chức (ONA) để tư vấn quản trị nhân sự và triển khai thay đổi.',
-    href: '/tu-van',
-    cta: 'Xem dịch vụ NetIQ',
-    tone: 'network',
+      'Thương hiệu chuyên về phát triển phần mềm và IT outsourcing, làm việc cùng NetIQ khi doanh nghiệp cần triển khai hệ thống.',
+    href: '/blue-coral/',
+    cta: 'Xem Blue Coral',
   },
   {
-    eyebrow: 'Sự kiện',
-    summary:
-      'Không gian hội họp, tiệc riêng và gặp gỡ khách hàng tại Ambrosia.',
-    href: '/su-kien',
-    cta: 'Ghé Ambrosia',
-    tone: 'venue',
+    name: 'Ambrosia',
+    summary: 'Không gian hội họp, hội thảo và tiệc riêng trong một biệt thự Đông Dương ở trung tâm Sài Gòn.',
+    href: '/ambrosia/',
+    cta: 'Xem Ambrosia',
   },
   {
-    eyebrow: 'Nghiên cứu',
-    summary:
-      'Nghiên cứu và phân tích dữ liệu về cách tổ chức ứng dụng công nghệ.',
-    href: '/nghien-cuu',
+    name: 'Đào tạo',
+    summary: 'Giảng dạy, diễn thuyết và đào tạo doanh nghiệp về AI, chuyển đổi số và an ninh thông tin.',
+    href: '/dao-tao/',
+    cta: 'Xem chương trình',
+  },
+  {
+    name: 'Nghiên cứu',
+    summary: 'Nghiên cứu và phân tích dữ liệu về cách tổ chức ứng dụng công nghệ.',
+    href: '/nghien-cuu/',
     cta: 'Đọc nghiên cứu',
-    tone: 'research',
   },
 ];
 
 const supportingLinks = [
   {
     label: 'Định hướng nghiên cứu',
-    href: '/nghien-cuu',
+    href: '/nghien-cuu/',
     kicker: 'Nền tảng học thuật',
     text: 'Hệ thống thông tin, mạng lưới tổ chức, AI và chuyển đổi số.',
   },
   {
     label: 'Công bố khoa học',
-    href: '/cong-bo-khoa-hoc',
+    href: '/cong-bo-khoa-hoc/',
     kicker: 'Công trình nghiên cứu',
     text: 'Bài báo, chương sách và các công bố đã qua bình duyệt.',
   },
@@ -99,663 +99,167 @@ const ecosystemTiles = [
   canonicalUrl={canonicalUrl}
   jsonLd={homeSchema}
 >
-  <section class="home-hero">
-    <div class="container home-hero__inner">
-      <div class="home-hero__content">
-        <h1>Tiến sĩ Duy Đặng</h1>
-        <p class="home-hero__lead">
-          Tôi giảng dạy và nghiên cứu về hệ thống thông tin, đồng sáng lập NetIQ và phát triển không gian sự kiện Ambrosia.
+  <section class="hh">
+    <div class="container hh__grid">
+      <div class="hh__copy">
+        <p class="v2-eyebrow">Hệ thống thông tin · Mạng lưới tổ chức · AI</p>
+        <h1 class="hh__title">Tiến sĩ Duy Đặng</h1>
+        <p class="hh__lead">
+          Tôi giảng dạy và nghiên cứu về hệ thống thông tin, và đồng sáng lập NetIQ, công ty tư vấn phân tích mạng lưới tổ chức (ONA) tại Việt Nam.
         </p>
-        <div class="home-hero__actions">
-        <a class="btn btn--primary" href="/lien-he/">Liên hệ</a>
-        <a class="btn btn--secondary" href="/gioi-thieu/">Về Tiến sĩ Duy Đặng</a>
-          <a class="btn btn--secondary" href="/goc-nhin/">Góc nhìn</a>
-        </div>
-
-        <div class="pillar-grid pillar-grid--hero" id="pillars" aria-label="Các lĩnh vực hoạt động">
-          {pillars.map((pillar) => (
-            <a class={`pillar-card pillar-card--${pillar.tone}`} href={pillar.href}>
-              <h3>{pillar.eyebrow}</h3>
-              <p>{pillar.summary}</p>
-              <span class="pillar-card__cta">{pillar.cta}</span>
-            </a>
-          ))}
+        <div class="hh__actions">
+          <a class="btn btn--primary" href="/lien-he/">Liên hệ</a>
+          <a class="btn btn--secondary" href="/gioi-thieu/">Giới thiệu</a>
+          <a class="v2-link" href="/goc-nhin/">Đọc Góc nhìn</a>
         </div>
       </div>
-
-      <div class="home-hero__media">
+      <div class="hh__media">
         {hasProfilePortrait && profilePortraitSrc ? (
-          <img
-            class="home-hero__portrait"
-            src={profilePortraitSrc}
-            alt="Chân dung Tiến sĩ Duy Đặng"
-            width="560"
-            height="700"
-            loading="eager"
-          />
+          <img src={profilePortraitSrc} alt="Chân dung Tiến sĩ Duy Đặng" width="560" height="700" loading="eager" />
         ) : (
-          <div class="home-hero__portrait-fallback" aria-hidden="true">DD</div>
+          <div class="hh__fallback" aria-hidden="true">DD</div>
         )}
       </div>
     </div>
   </section>
 
-  <section class="home-ecosystem">
-    <div class="container home-ecosystem__inner">
-      <div class="home-ecosystem__copy">
-        <p class="home-eyebrow">Một hệ sinh thái</p>
-        <h2>Từ giảng dạy đến thực tiễn</h2>
-        <p>
-          Các dự án tư vấn và lớp học đặt ra những câu hỏi mới cho nghiên cứu của tôi.
-        </p>
+  <section class="hs" aria-labelledby="linh-vuc">
+    <div class="container">
+      <div class="hs__head">
+        <p class="v2-eyebrow">Lĩnh vực</p>
+        <h2 id="linh-vuc">Những việc tôi đang làm</h2>
       </div>
+      <ol class="hp">
+        {pillars.map((pillar, index) => (
+          <li data-reveal>
+            <a class="hp__row" href={pillar.href}>
+              <span class="hp__num">{String(index + 1).padStart(2, '0')}</span>
+              <span class="hp__name">{pillar.name}</span>
+              <span class="hp__text">{pillar.summary}</span>
+              <span class="hp__cta">{pillar.cta}<span aria-hidden="true"> →</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
-      <div class="ecosystem-stories" aria-label="Các hoạt động nổi bật">
+  <section class="hs hs--tint" aria-labelledby="he-sinh-thai">
+    <div class="container">
+      <div class="hs__head">
+        <p class="v2-eyebrow">Một hệ sinh thái</p>
+        <h2 id="he-sinh-thai">Từ giảng dạy đến thực tiễn</h2>
+        <p class="hs__intro">Các dự án tư vấn và lớp học đặt ra những câu hỏi mới cho nghiên cứu của tôi.</p>
+      </div>
+      <div class="he">
         {ecosystemTiles.map((item, index) => (
-          <article
-            class:list={[
-              'ecosystem-story',
-              `ecosystem-story--${item.tone}`,
-              index % 2 === 1 && 'ecosystem-story--reverse',
-            ]}
-          >
-            <div class="ecosystem-story__image">
-              {item.image ? (
-                <img src={item.image} alt={item.alt} loading="lazy" />
-              ) : (
-                <div class="ecosystem-story__placeholder" aria-hidden="true">
-                  <span>Ambrosia</span>
-                </div>
-              )}
-            </div>
-            <div class="ecosystem-story__body">
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
+          <article class="he__item" data-reveal>
+            <div class="he__img"><img src={item.image} alt={item.alt} loading="lazy" width="720" height="480" /></div>
+            <span class="hp__num">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="home-context">
-    <div class="container home-context__inner">
-      <div class="home-context__intro">
-        <p class="home-eyebrow">Nền tảng nghiên cứu</p>
-        <h2>Con người và công nghệ trong tổ chức</h2>
-        <p>
-          Tôi nghiên cứu cách đồng nghiệp chia sẻ kiến thức, ứng dụng AI và thực hành an ninh thông tin.
-        </p>
+  <section class="hs" aria-labelledby="nen-tang">
+    <div class="container hg">
+      <div>
+        <p class="v2-eyebrow">Nền tảng nghiên cứu</p>
+        <h2 id="nen-tang">Con người và công nghệ trong tổ chức</h2>
+        <p class="hs__intro">Tôi nghiên cứu cách đồng nghiệp chia sẻ kiến thức, ứng dụng AI và thực hành an ninh thông tin.</p>
       </div>
-
-      <div class="support-grid" aria-label="Tài nguyên nghiên cứu">
-        {supportingLinks.map((item, index) => (
-          <a class="support-card" href={item.href}>
-            <span class="support-card__index">{String(index + 1).padStart(2, '0')}</span>
-            <span class="support-card__kicker">{item.kicker}</span>
-            <strong>{item.label}</strong>
-            <p>{item.text}</p>
-          </a>
+      <ul class="hl">
+        {supportingLinks.map((item) => (
+          <li data-reveal>
+            <a href={item.href}>
+              <span class="hl__kicker">{item.kicker}</span>
+              <strong>{item.label}</strong>
+              <span class="hl__text">{item.text}</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
+
   {latestPosts.length > 0 && (
-    <section class="home-context">
+    <section class="hs" aria-labelledby="goc-nhin-moi">
       <div class="container">
-        <div class="section-header">
-          <h2>Góc nhìn mới nhất</h2>
+        <div class="hs__head hs__head--row">
+          <h2 id="goc-nhin-moi">Góc nhìn mới nhất</h2>
+          <a class="v2-link" href="/goc-nhin/">Tất cả bài viết</a>
         </div>
-        <div class="support-grid">
+        <div class="hn">
           {latestPosts.map((post) => (
-            <a class="support-card" href={getPostUrl(post)}>
+            <a class="hn__item" href={getPostUrl(post)} data-reveal>
               <strong>{post.data.title}</strong>
-              <p>{post.data.description}</p>
+              <span>{post.data.description}</span>
             </a>
           ))}
         </div>
-        <p class="home-insights-link"><a href="/goc-nhin/">Tất cả bài viết Góc nhìn</a></p>
       </div>
     </section>
   )}
 </BaseLayout>
 
 <style>
-.home-insights-link { margin-top: 1rem; }
-
-.home-hero {
-  padding-block: 0.5rem 0.7rem;
-}
-
-.home-hero__inner {
-  display: grid;
-  gap: clamp(1.1rem, 3vw, 2rem);
-  align-items: start;
-}
-
-.home-hero__media {
-  position: relative;
-  overflow: hidden;
-  min-height: min(105vw, 560px);
-  border-radius: 28px;
-  background:
-    linear-gradient(180deg, rgb(41 35 35 / 0.02), rgb(41 35 35 / 0.12)),
-    var(--color-background-tertiary);
-  box-shadow: var(--shadow-card);
-}
-
-.home-hero__media::after {
-  position: absolute;
-  inset: auto 1rem 1rem 1rem;
-  height: 34%;
-  border-radius: 24px;
-  background: linear-gradient(180deg, transparent, rgb(20 24 33 / 0.54));
-  content: '';
-  pointer-events: none;
-}
-
-.home-hero__portrait,
-.home-hero__portrait-fallback {
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
-}
-
-.home-hero__portrait {
-  object-fit: cover;
-  object-position: center top;
-}
-
-.home-hero__portrait-fallback {
-  display: grid;
-  place-items: center;
-  color: var(--color-primary);
-  font-size: clamp(4rem, 18vw, 8rem);
-  font-weight: 800;
-  letter-spacing: -0.08em;
-}
-
-.home-hero__content {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: start;
-  padding: clamp(0.25rem, 2vw, 0.8rem) 0;
-}
-
-.home-hero h1 {
-  max-width: 100%;
-  margin-bottom: 0.85rem;
-  font-size: clamp(2.15rem, 4.15vw, 3.85rem);
-  line-height: 1.02;
-}
-
-.home-hero__lead {
-  max-width: min(100%, 56rem);
-  margin-bottom: 0.85rem;
-  color: #3f4b5d;
-  font-size: clamp(1rem, 1.55vw, 1.15rem);
-  font-weight: 520;
-  line-height: 1.55;
-}
-
-.home-hero__actions {
-  order: 4;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 0.85rem;
-  margin-bottom: 0;
-}
-
-.pillar-grid {
-  display: grid;
-  gap: 0.8rem;
-}
-
-.pillar-grid--hero {
-  order: 3;
-}
-
-.pillar-card {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 0;
-  min-height: 12.6rem;
-  align-content: stretch;
-  padding: clamp(1.1rem, 2.5vw, 1.55rem);
-  border: 1px solid rgb(255 255 255 / 0.68);
-  border-radius: 26px;
-  background:
-    radial-gradient(circle at top right, rgb(185 137 68 / 0.16), transparent 32%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.7));
-  box-shadow: var(--shadow-soft);
-  color: var(--color-text-primary);
-}
-
-.pillar-card::before {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, transparent 0%, rgb(20 24 33 / 0.05) 100%),
-    radial-gradient(circle at 20% 16%, var(--pillar-glow), transparent 34%);
-  content: '';
-  pointer-events: none;
-}
-
-.pillar-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-.pillar-card--scholar { --pillar-glow: rgb(116 43 57 / 0.2); }
-.pillar-card--network { --pillar-glow: rgb(62 86 119 / 0.18); }
-.pillar-card--venue { --pillar-glow: rgb(185 137 68 / 0.22); }
-.pillar-card--lounge { --pillar-glow: rgb(41 35 45 / 0.18); }
-.pillar-card--research { --pillar-glow: rgb(116 43 57 / 0.18); }
-
-.pillar-card:hover {
-  color: var(--color-text-primary);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lift);
-}
-
-.pillar-card h3 {
-  max-width: 18ch;
-  margin-bottom: 0.58rem;
-  font-size: clamp(1.7rem, 3vw, 2.35rem);
-  line-height: 1.05;
-}
-
-.pillar-card p {
-  max-width: 32rem;
-  margin-bottom: 0.92rem;
-  color: var(--color-text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-
-.pillar-card__cta {
-  align-self: end;
-  width: fit-content;
-  color: var(--color-primary-dark);
-  font-size: 0.92rem;
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.2em;
-}
-
-.home-ecosystem {
-  padding-block: 0.35rem 0.75rem;
-}
-
-.home-ecosystem__inner {
-  display: grid;
-  gap: 0.9rem;
-  padding: clamp(1rem, 2.3vw, 1.45rem);
-  border: 1px solid rgb(255 255 255 / 0.72);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at top left, rgb(116 43 57 / 0.1), transparent 24%),
-    radial-gradient(circle at bottom right, rgb(185 137 68 / 0.12), transparent 28%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.68));
-  box-shadow: var(--shadow-soft);
-}
-
-.home-ecosystem__copy {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(1rem, 2.4vw, 1.6rem);
-  border: 1px solid rgb(255 255 255 / 0.72);
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at top right, rgb(185 137 68 / 0.16), transparent 24%),
-    linear-gradient(135deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.58));
-}
-
-.home-eyebrow {
-  margin-bottom: 0.55rem;
-  color: var(--color-primary);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.home-ecosystem h2 {
-  max-width: 100%;
-  margin-bottom: 0.65rem;
-  font-size: clamp(2rem, 3.9vw, 3.55rem);
-  line-height: 1;
-}
-
-.home-ecosystem__copy p:last-child {
-  max-width: 68rem;
-  margin-bottom: 0;
-  color: var(--color-text-secondary);
-  font-size: clamp(1rem, 1.4vw, 1.14rem);
-  line-height: 1.56;
-}
-
-.ecosystem-stories {
-  display: grid;
-  gap: 0.72rem;
-}
-
-.ecosystem-story {
-  overflow: hidden;
-  display: grid;
-  gap: 0;
-  border: 1px solid rgb(20 24 33 / 0.09);
-  border-radius: 18px;
-  background:
-    linear-gradient(135deg, rgb(255 255 255 / 0.76), rgb(255 255 255 / 0.56)),
-    radial-gradient(circle at 15% 20%, var(--story-glow), transparent 34%);
-  box-shadow: 0 14px 34px rgb(15 23 42 / 0.06);
-}
-
-.ecosystem-story__image {
-  position: relative;
-  overflow: hidden;
-  height: 10.5rem;
-  min-height: 0;
-  background: var(--story-bg);
-}
-
-.ecosystem-story__image::after {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, transparent 52%, rgb(20 24 33 / 0.28)),
-    radial-gradient(circle at 18% 20%, var(--story-glow), transparent 38%);
-  content: '';
-  pointer-events: none;
-}
-
-.ecosystem-story__image img,
-.ecosystem-story__placeholder {
-  width: 100%;
-  height: 100%;
-}
-
-.ecosystem-story__image img {
-  display: block;
-  object-fit: cover;
-  transition: transform 420ms ease;
-}
-
-.ecosystem-story:hover .ecosystem-story__image img {
-  transform: scale(1.04);
-}
-
-.ecosystem-story__placeholder {
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 20% 18%, var(--story-glow), transparent 34%),
-    linear-gradient(135deg, rgb(54 42 35 / 0.96), rgb(19 35 32 / 0.94));
-}
-
-.ecosystem-story__placeholder span {
-  color: rgb(255 255 255 / 0.78);
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-style: italic;
-}
-
-.ecosystem-story__body {
-  display: grid;
-  gap: 0.38rem;
-  align-content: center;
-  padding: clamp(0.9rem, 1.8vw, 1.15rem);
-}
-
-.ecosystem-story__body span {
-  color: var(--color-primary);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
-.ecosystem-story h3 {
-  margin: 0;
-  font-size: clamp(1.08rem, 1.6vw, 1.36rem);
-  line-height: 1.14;
-}
-
-.ecosystem-story p {
-  max-width: 42rem;
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: clamp(0.9rem, 1.1vw, 0.98rem);
-  line-height: 1.48;
-}
-
-.ecosystem-story--scholar {
-  --story-bg: rgb(116 43 57 / 0.08);
-  --story-glow: rgb(116 43 57 / 0.24);
-}
-
-.ecosystem-story--network {
-  --story-bg: rgb(62 86 119 / 0.08);
-  --story-glow: rgb(62 86 119 / 0.22);
-}
-
-.ecosystem-story--venue {
-  --story-bg: rgb(185 137 68 / 0.1);
-  --story-glow: rgb(185 137 68 / 0.28);
-}
-
-.ecosystem-story--research {
-  --story-bg: rgb(20 24 33 / 0.06);
-  --story-glow: rgb(116 43 57 / 0.2);
-}
-
-.home-context {
-  padding-block: 0.75rem 0;
-}
-
-.home-context__inner {
-  display: grid;
-  gap: 0.9rem;
-  padding: clamp(1.1rem, 2.4vw, 1.65rem);
-  border: 1px solid rgb(255 255 255 / 0.7);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at top right, rgb(185 137 68 / 0.12), transparent 28%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.84), rgb(255 255 255 / 0.7));
-  box-shadow: var(--shadow-soft);
-}
-
-.home-context h2 {
-  max-width: 16ch;
-  margin-bottom: 0.55rem;
-  font-size: clamp(1.55rem, 2.6vw, 2.25rem);
-}
-
-.home-context__intro p {
-  max-width: 48rem;
-  margin-bottom: 0;
-  color: var(--color-text-secondary);
-  line-height: 1.62;
-}
-
-.support-grid {
-  display: grid;
-  gap: 0.7rem;
-}
-
-.support-card {
-  position: relative;
-  display: grid;
-  min-height: 12rem;
-  gap: 0.42rem;
-  align-content: start;
-  padding: 1.25rem 1.2rem 1.25rem 4rem;
-  border: 1px solid rgb(20 24 33 / 0.1);
-  border-radius: 18px;
-  background: rgb(255 255 255 / 0.6);
-  color: var(--color-text-primary);
-}
-
-.support-card::after {
-  position: absolute;
-  inset: 0.65rem;
-  border-radius: 14px;
-  border: 1px solid transparent;
-  content: '';
-  pointer-events: none;
-  transition: border-color var(--transition-base);
-}
-
-.support-card:hover {
-  color: var(--color-text-primary);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-soft);
-}
-
-.support-card:hover::after {
-  border-color: rgb(116 43 57 / 0.16);
-}
-
-.support-card__index {
-  position: absolute;
-  top: 1.22rem;
-  left: 1.15rem;
-  display: inline-grid;
-  width: 2.25rem;
-  height: 2.25rem;
-  place-items: center;
-  border-radius: 50%;
-  background: rgb(116 43 57 / 0.08);
-  color: var(--color-primary-dark);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.support-card__kicker {
-  color: var(--color-primary);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.support-card strong {
-  font-size: clamp(1.12rem, 1.6vw, 1.28rem);
-  line-height: 1.22;
-}
-
-.support-card p {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: 0.94rem;
-  line-height: 1.58;
-}
-
-:global(.site-footer) {
-  margin-top: 1.25rem;
-}
-
-:global(.site-main) {
-  padding-bottom: 0.75rem;
-}
-
-@media (min-width: 760px) {
-  .home-hero__inner {
-    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  .hh { padding: clamp(2.5rem, 6vw, 5.5rem) 0 clamp(3rem, 6vw, 5rem); }
+  .hh__grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .hh__grid { grid-template-columns: 7fr 4fr; gap: 5rem; } }
+  .hh__title {
+    margin: 1rem 0 0;
+    font-size: clamp(2.8rem, 7vw, 5.6rem);
+    line-height: 1.02;
   }
+  .hh__lead { max-width: 34ch; margin: 1.75rem 0 0; color: var(--v2-muted); font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 300; line-height: 1.55; }
+  .hh__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 2.25rem; }
+  .hh__media img, .hh__fallback { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; background: #eee9e2; }
+  .hh__fallback { display: grid; place-items: center; font: 400 4rem/1 var(--font-display); color: var(--v2-muted); }
 
-  .home-hero__media {
-    min-height: 560px;
-  }
+  .hs { padding: clamp(3.5rem, 8vw, 7rem) 0; border-top: 1px solid var(--v2-line); }
+  .hs--tint { background: #f5f2ee; border-top: 0; }
+  .hs__head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .hs__head h2 { margin: 0.75rem 0 0; }
+  .hs__head--row { display: flex; max-width: none; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .hs__head--row h2 { margin: 0; }
+  .hs__intro { margin: 1.25rem 0 0; color: var(--v2-muted); font-size: 1.1rem; font-weight: 300; max-width: 52ch; }
 
-  .pillar-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .hp { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v2-line); }
+  .hp li { border-bottom: 1px solid var(--v2-line); }
+  .hp__row { display: grid; gap: 0.35rem 1.5rem; padding: 1.6rem 0; color: var(--v2-ink); }
+  @media (min-width: 900px) { .hp__row { grid-template-columns: 3.5rem 12rem 1fr auto; align-items: baseline; } }
+  .hp__num { color: var(--v2-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .hp__name { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -0.015em; line-height: 1.2; }
+  .hp__text { color: var(--v2-muted); max-width: 58ch; }
+  .hp__cta { font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .hp__row:hover .hp__name, .hp__row:hover .hp__cta { color: var(--v2-accent); }
 
-  .ecosystem-story {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .he { display: grid; gap: 3rem 2.5rem; }
+  @media (min-width: 768px) { .he { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .he__img { overflow: hidden; border-radius: 12px; margin-bottom: 1.25rem; }
+  .he__img img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  .he__item:hover .he__img img { transform: scale(1.03); }
+  .he__item h3 { margin: 0.4rem 0 0.5rem; font-size: 1.2rem; }
+  .he__item p { margin: 0; color: var(--v2-muted); max-width: 52ch; }
 
-  .ecosystem-story--reverse .ecosystem-story__body {
-    order: -1;
-  }
-}
+  .hg { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .hg { grid-template-columns: 5fr 7fr; gap: 4rem; } }
+  .hg h2 { margin: 0.75rem 0 0; }
+  .hl { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v2-line); }
+  .hl li { border-bottom: 1px solid var(--v2-line); }
+  .hl a { display: grid; gap: 0.3rem; padding: 1.5rem 0; color: var(--v2-ink); }
+  .hl__kicker { color: var(--v2-accent); font-size: 13px; font-weight: 500; }
+  .hl strong { font-size: 1.25rem; font-weight: 500; }
+  .hl__text { color: var(--v2-muted); }
+  .hl a:hover strong { color: var(--v2-accent); }
 
-@media (min-width: 1020px) {
-  .home-hero__inner {
-    grid-template-columns: minmax(0, 1.58fr) minmax(320px, 0.62fr);
-  }
-
-  .ecosystem-stories {
-    gap: 0.78rem;
-  }
-
-  .ecosystem-story {
-    min-height: 13rem;
-  }
-
-  .ecosystem-story__image {
-    height: 13rem;
-  }
-
-  .home-context__inner {
-    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
-    align-items: center;
-  }
-
-  .support-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pillar-card {
-    min-height: 14.2rem;
-    padding: 0.92rem;
-  }
-
-  .pillar-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .pillar-card h3 {
-    font-size: clamp(1.16rem, 1.75vw, 1.52rem);
-  }
-
-  .pillar-card p {
-    font-size: 0.82rem;
-    line-height: 1.42;
-  }
-}
-
-@media (max-width: 560px) {
-  .home-hero__media {
-    height: 300px;
-    min-height: 300px;
-  }
-
-  .home-hero h1 {
-    max-width: 100%;
-    font-size: 2.05rem;
-  }
-
-  .home-hero__lead {
-    font-size: 1rem;
-    line-height: 1.52;
-  }
-
-  .home-hero__actions {
-    margin-top: 0.85rem;
-  }
-
-  .pillar-card {
-    min-height: 12rem;
-  }
-}
+  .hn { display: grid; gap: 2rem; }
+  @media (min-width: 768px) { .hn { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .hn__item { display: grid; align-content: start; gap: 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--v2-ink); color: var(--v2-ink); }
+  .hn__item strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1.25; }
+  .hn__item span { color: var(--v2-muted); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .hn__item:hover strong { color: var(--v2-accent); }
 </style>

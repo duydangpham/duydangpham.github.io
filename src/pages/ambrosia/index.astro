@@ -1,0 +1,233 @@
+---
+// Không nêu vai trò của Duy ở Ambrosia, trong nội dung lẫn schema.
+import PillarLayoutV2 from '../../layouts/PillarLayoutV2.astro';
+import AmbrosiaBookingDialogV2 from '../../components/AmbrosiaBookingDialogV2.astro';
+import {
+  AMBROSIA_ID,
+  NETIQ_ID,
+  ambrosiaNode,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  isFilled,
+  webPageNode,
+  type FaqItem,
+} from '../../data/schema-pillars';
+
+const canonicalUrl = '/ambrosia/';
+const title = 'Ambrosia: Phòng họp, hội thảo và tiệc riêng ở trung tâm Sài Gòn';
+const description =
+  'Bốn không gian riêng trong một biệt thự Đông Dương ở trung tâm Sài Gòn, từ 8 đến 100 khách, cho họp, hội thảo, tiếp khách và tiệc riêng, với ẩm thực Việt đương đại.';
+const crumbs = [{ title: 'Ambrosia', path: canonicalUrl }];
+const TODO = '[DUY BỔ SUNG SAU]';
+
+const eventTypes = [
+  { title: 'Họp và đào tạo', text: 'Họp lãnh đạo, off-site, đào tạo nội bộ và workshop trong một phòng riêng, yên tĩnh.', href: '/ambrosia/su-kien-doanh-nghiep/' },
+  { title: 'Tiếp khách và đối tác', text: 'Bữa tối tiếp khách hoặc tiệc cocktail trong không gian Đông Dương, hợp để đón đối tác nước ngoài.', href: '/ambrosia/su-kien-doanh-nghiep/' },
+  { title: 'Hội thảo và ra mắt', text: 'Tọa đàm, hội thảo, ra mắt sản phẩm hoặc họp báo đến 100 khách.', href: '/ambrosia/su-kien-doanh-nghiep/' },
+  { title: 'Tiệc riêng', text: 'Sinh nhật, kỷ niệm, tiệc tri ân, lễ gia tiên và tiệc cưới thân mật, đến 100 khách.', href: '/ambrosia/tiec-rieng-tiec-cuoi/' },
+];
+
+const rooms = [
+  { name: 'Amber', capacity: '8–10 khách', fit: 'Họp nhóm, họp lãnh đạo, bữa tối tri ân khách hàng', image: '/images/su-kien/room-amber-720x480.jpg' },
+  { name: 'Ruby', capacity: '20–25 khách', fit: 'Tọa đàm, đào tạo, tiệc tối và lễ kỷ niệm', image: '/images/su-kien/room-ruby-720x480.jpg' },
+  { name: 'Sapphire', capacity: '40–50 khách', fit: 'Hội thảo, ra mắt sản phẩm, gặp gỡ đối tác, tiệc cocktail', image: '/images/su-kien/room-sapphire-720x480.jpg' },
+  { name: 'Diamond', capacity: '80–100 khách', fit: 'Sự kiện lớn, họp báo, hội thảo, tiệc riêng', image: '/images/su-kien/room-diamond-720x480.jpg' },
+];
+
+const gallery = [
+  { label: 'Phòng họp riêng', image: '/images/su-kien/gallery-private-meeting-room-720x540.jpg', alt: 'Phòng họp riêng tại Ambrosia bố trí bàn dài cho buổi họp lãnh đạo' },
+  { label: 'Sự kiện doanh nghiệp', image: '/images/su-kien/gallery-business-event-960x540.jpg', alt: 'Không gian Ambrosia bố trí cho một sự kiện doanh nghiệp' },
+  { label: 'Bàn tiệc', image: '/images/su-kien/gallery-fine-dining-detail-720x540.jpg', alt: 'Chi tiết bàn tiệc tối với món Việt đương đại tại Ambrosia' },
+  { label: 'Tiệc cocktail', image: '/images/su-kien/gallery-cocktail-reception-720x1080.jpg', alt: 'Tiệc cocktail đón khách tại biệt thự Ambrosia' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Ambrosia ở đâu?', answer: 'Ambrosia ở 29/9 D-E-F Nguyễn Bỉnh Khiêm, phường Sài Gòn, TP.HCM, thuộc khu vực quận 1 cũ.' },
+  { question: 'Ambrosia có những phòng nào, sức chứa bao nhiêu?', answer: 'Ambrosia có bốn không gian: Amber cho 8–10 khách, Ruby cho 20–25 khách, Sapphire cho 40–50 khách và Diamond cho 80–100 khách.' },
+  { question: 'Ambrosia mở cửa giờ nào?', answer: 'Ambrosia mở cửa từ thứ Hai đến thứ Bảy, 8:30–22:30, và Chủ nhật, 8:30–16:00.' },
+  { question: 'Nên đặt lịch trước bao lâu?', answer: 'Càng sớm càng tốt, nhất là với tiệc doanh nghiệp, vì lịch trống của từng phòng thay đổi theo thời điểm. Vào mùa cao điểm như tiệc tất niên và tân niên, đặt sớm giúp bạn dễ chọn ngày và phòng hơn.' },
+  { question: 'Ambrosia có những gói giá nào?', answer: 'Ambrosia có sẵn gói họp và gói tiệc, giá buổi trưa và buổi tối khác nhau. Bạn cho biết ngân sách dự kiến, Ambrosia sẽ đề xuất gói và thực đơn vừa với số tiền đó.' },
+  { question: 'Chính sách đặt cọc, hủy và đổi lịch thế nào?', answer: 'Đặt cọc 70% trước sự kiện và thanh toán 30% còn lại ngay sau khi sự kiện kết thúc. Nếu kế hoạch thay đổi, bạn chỉ cần báo trước ít nhất 3 ngày. Khoản cọc được giữ lại để dùng cho lần đặt sau, và hai bên cùng chọn ngày mới trong lịch còn trống.' },
+  { question: 'Ambrosia có xuất hóa đơn không?', answer: 'Có, Ambrosia xuất hóa đơn thuế đầy đủ.' },
+  { question: 'Ambrosia có phục vụ món chay hoặc điều chỉnh món theo dị ứng không?', answer: 'Có. Thế mạnh của Ambrosia là thiết kế thực đơn theo nhu cầu riêng của từng khách và từng bữa tiệc, nên các yêu cầu về dị ứng, ăn chay, ăn kiêng hay thực hành tôn giáo đều được xử lý.' },
+  { question: 'Ambrosia có những kiểu thực đơn nào?', answer: 'Ambrosia có set menu cho bữa trưa và bữa tối, buffet được tinh chỉnh theo gói giá của khách, tiệc cocktail và tea break. Tea break đi kèm gói họp nửa ngày hoặc nguyên ngày. Một số thực đơn có sẵn trên trang Google Maps của Ambrosia, và tiệc có các nhóm thực đơn mẫu để tham khảo.' },
+  { question: 'Có thiết bị trình chiếu và âm thanh cho hội thảo không?', answer: 'Có. Ambrosia có cả màn chiếu lẫn TV, cùng hệ thống âm thanh chất lượng cao vì nơi đây cũng phục vụ DJ riêng và biểu diễn âm nhạc. TV hợp với nội dung cần thể hiện đúng màu sắc thương hiệu; máy chiếu hợp với nhóm lớn. Wi-Fi được tách riêng cho từng phòng để đủ mạnh, và âm thanh được điều chỉnh riêng từng phòng để không ảnh hưởng lẫn nhau.' },
+  { question: 'Có thể mang nhà cung cấp riêng vào không?', answer: 'Có. Bạn có thể mời agency trang trí, nhiếp ảnh gia hay MC riêng. Phần ăn uống do bếp Ambrosia phụ trách.' },
+  { question: 'Có thể đặt bàn ăn tối mà không tổ chức sự kiện không?', answer: 'Có. Bếp Ambrosia nấu theo từng lượt đặt và chọn nguyên liệu theo mùa, như hải sản hay hoa tươi, nên bạn đặt trước thì bếp chuẩn bị được đủ món. Bữa tối hợp nhất với nhóm từ 10 khách, cùng dùng bữa một lúc, ví dụ khi tiếp khách hàng hay đối tác.' },
+  { question: 'Ambrosia có tổ chức tiệc tất niên cho công ty nhỏ không?', answer: 'Có. Ambrosia có phòng cho tiệc từ 8 đến 100 khách, với thực đơn tiệc tối hoặc cocktail. Gửi số khách và ngân sách, Ambrosia sẽ gợi ý phòng và thực đơn phù hợp.' },
+  { question: 'Ambrosia có nhận tiệc cưới không?', answer: 'Có, Ambrosia nhận tiệc cưới thân mật, như lễ gia tiên có hoặc không đãi khách, hay tiệc sau lễ cưới (after party), với sức chứa từ 8 đến 100 khách.' },
+  { question: 'Ambrosia có phục vụ catering bên ngoài không?', answer: 'Có, Ambrosia phục vụ ở mọi khu vực, chi phí di chuyển tính theo khoảng cách. Với tea break tại văn phòng quanh khu vực quận 1, Ambrosia miễn phí setup cơ bản cho từ 15 khách. Buffet tại công ty có gói riêng; cho Ambrosia biết số khách và hình thức bạn muốn để nhận báo giá.' },
+  { question: 'Có chỗ đỗ xe không?', answer: 'Có. Xe máy đỗ ngay tại Ambrosia, tối đa khoảng 20 chiếc, ngoài ra còn các điểm giữ xe xung quanh. Ô tô có 3 bãi gần đó, chỉ khoảng 5 phút đi bộ, trong đó có bãi nhận đỗ qua đêm. Ambrosia có bản đồ chỉ đường đến từng bãi.' },
+  { question: 'Người cao tuổi hoặc người dùng xe lăn có đi lại thuận tiện không?', answer: 'Lối vào có vài bậc thềm, và đội ngũ Ambrosia hỗ trợ đưa xe lăn lên. Bạn báo trước số khách cần hỗ trợ để đội ngũ chuẩn bị sẵn.' },
+];
+
+const jsonLd = graph([
+  webPageNode(canonicalUrl, title, description, { about: { '@id': AMBROSIA_ID }, mentions: [{ '@id': NETIQ_ID }] }),
+  ambrosiaNode,
+  breadcrumbNode(canonicalUrl, crumbs),
+  faqNode(canonicalUrl, faqs.filter(isFilled)),
+]);
+---
+
+<PillarLayoutV2 title={title} description={description} canonicalUrl={canonicalUrl} crumbs={crumbs} jsonLd={jsonLd} pillar="ambrosia" titleSuffix="">
+  <section class="wrap grid items-end gap-12 pb-20 pt-12 lg:grid-cols-12 lg:pt-20">
+    <div class="lg:col-span-7" data-reveal>
+      <p class="eyebrow">Ambrosia Venue &amp; Dining</p>
+      <h1 class="display mt-5">Họp, tiếp khách và làm tiệc trong một biệt thự Đông Dương giữa Sài Gòn</h1>
+      <p class="lead mt-7">
+        Ambrosia Venue &amp; Dining là một biệt thự kiến trúc Đông Dương ở trung tâm Sài Gòn, có bốn không gian riêng cho họp, hội thảo, tiếp khách và tiệc từ 8 đến 100 khách. Ẩm thực Việt đương đại do đội ngũ đứng sau nhà hàng Dining Room thực hiện, với kinh nghiệm phục vụ khách quốc tế từ năm 2014.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <button class="btn" type="button" data-event-booking-open>Hỏi lịch sự kiện</button>
+        <a class="link-arrow" href="https://ambrosia.vn" target="_blank" rel="noopener">ambrosia.vn</a>
+      </div>
+    </div>
+    <figure class="figure aspect-[4/5] lg:col-span-5" data-reveal>
+      <img src="/images/su-kien/hero-event-space-720x900.jpg" alt="Không gian sự kiện trong biệt thự Đông Dương của Ambrosia" loading="eager" />
+    </figure>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="loai-su-kien">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Dịp tổ chức</p>
+      <h2 id="loai-su-kien" class="h2 mt-4">Bạn đang tổ chức sự kiện gì?</h2>
+    </div>
+    <div class="body grid gap-x-12 gap-y-10 sm:grid-cols-2">
+      {eventTypes.map((e) => (
+        <div class="item flex flex-col" data-reveal>
+          <h3 class="h3 !text-[1.3rem]">{e.title}</h3>
+          <p class="prose-muted mt-3">{e.text}</p>
+          <a class="link-arrow mt-4" href={e.href}>Xem gợi ý</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="khong-gian" class="section wrap" aria-labelledby="khong-gian-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4" data-reveal>
+        <p class="eyebrow">Không gian</p>
+        <h2 id="khong-gian-title" class="h2 mt-4">Bốn phòng, từ 8 đến 100 khách</h2>
+      </div>
+      <div class="overflow-x-auto lg:col-span-8" data-reveal>
+        <table class="table">
+          <thead><tr><th>Phòng</th><th>Sức chứa</th><th>Phù hợp cho</th></tr></thead>
+          <tbody>
+            {rooms.map((r) => (
+              <tr><td class="font-medium">{r.name}</td><td class="whitespace-nowrap" style="color:var(--accent)">{r.capacity}</td><td class="text-muted">{r.fit}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="mt-16 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+      {rooms.map((r) => (
+        <figure data-reveal>
+          <div class="figure aspect-[4/5]"><img src={r.image} alt={`Phòng ${r.name} tại Ambrosia, sức chứa ${r.capacity}`} loading="lazy" /></div>
+          <figcaption class="mt-3 flex items-baseline justify-between gap-3">
+            <span class="font-medium">{r.name}</span><span class="text-[14px] text-muted">{r.capacity}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <a class="link-arrow mt-10" href="/ambrosia/khong-gian/">Chi tiết từng phòng</a>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="am-thuc">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Ẩm thực</p>
+      <h2 id="am-thuc" class="h2 mt-4">Món Việt đương đại, theo từng dịp</h2>
+    </div>
+    <div class="body grid items-start gap-10 sm:grid-cols-2" data-reveal>
+      <div>
+        <p class="text-[1.12rem] leading-relaxed">Ambrosia phục vụ tiệc trà cho hội thảo, tiệc cocktail cho buổi đón khách và bữa tối với món Việt và Âu theo mùa.</p>
+        <p class="prose-muted mt-5">Đội ngũ bếp là những người đứng sau Dining Room, nhà hàng fine dining Việt hiện đại phục vụ khách quốc tế từ năm 2014.</p>
+        <a class="link-arrow mt-6" href="/ambrosia/am-thuc/">Ẩm thực và thực đơn</a>
+      </div>
+      <figure class="figure aspect-[4/3]"><img src="/images/su-kien/hero-cuisine-720x430.jpg" alt="Món Việt đương đại được bày trên bàn tiệc tại Ambrosia" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="mua-nay">
+    <div class="wrap grid items-end gap-10 py-24 sm:py-28 lg:grid-cols-12">
+      <div class="lg:col-span-8" data-reveal>
+        <p class="eyebrow">Tiệc công ty</p>
+        <h2 id="mua-nay" class="display mt-5 !text-[clamp(2.2rem,5vw,4.2rem)]">Tiệc cuối năm, tiệc khai xuân, tiệc tri ân</h2>
+        <p class="lead mt-6">Từ bữa tối 10 người của ban lãnh đạo đến tiệc 100 khách cho cả công ty, Ambrosia có phòng và thực đơn cho từng quy mô. Dịp tất niên và tân niên là mùa đông khách nhất, nên đặt càng sớm càng tốt.</p>
+      </div>
+      <div class="lg:col-span-4 lg:text-right" data-reveal>
+        <a class="btn" href="/ambrosia/su-kien-doanh-nghiep/">Xem sự kiện doanh nghiệp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap !border-t-0" aria-labelledby="hinh-anh">
+    <h2 id="hinh-anh" class="sr-only">Hình ảnh không gian</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {gallery.map((g) => (
+        <figure data-reveal>
+          <div class="figure aspect-[3/4]"><img src={g.image} alt={g.alt} loading="lazy" /></div>
+          <figcaption class="mt-3 text-[14px] text-muted">{g.label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="thong-tin">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Thông tin thực tế</p>
+      <h2 id="thong-tin" class="h2 mt-4">Đến Ambrosia</h2>
+    </div>
+    <dl class="body border-t border-line" data-reveal>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Địa chỉ</dt><dd>29/9 D-E-F Nguyễn Bỉnh Khiêm, phường Sài Gòn, TP.HCM (khu vực quận 1 cũ)</dd></div>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Giờ mở cửa</dt><dd>Thứ Hai đến thứ Bảy 8:30–22:30 · Chủ nhật 8:30–16:00</dd></div>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Đỗ xe</dt><dd>Xe máy đỗ tại Ambrosia (khoảng 20 chiếc). Ô tô có 3 bãi gần đó, khoảng 5 phút đi bộ, có bãi nhận đỗ qua đêm.</dd></div>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Đặt lịch</dt><dd>Gửi loại sự kiện, ngày dự kiến, số khách và ngân sách dự kiến. Nên đặt càng sớm càng tốt, nhất là mùa tất niên và tân niên.</dd></div>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Thanh toán</dt><dd>Cọc 70% trước sự kiện, 30% sau sự kiện. Đổi lịch linh hoạt khi báo trước ít nhất 3 ngày. Có hóa đơn thuế đầy đủ.</dd></div>
+      <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt class="text-muted">Lối vào</dt><dd>Đội ngũ hỗ trợ đưa xe lăn qua bậc thềm ở lối vào, vui lòng báo trước.</dd></div>
+      <a class="link-arrow mt-6" href="https://www.google.com/maps/search/?api=1&query=10.7890149,106.7026" target="_blank" rel="noopener">Mở bản đồ</a>
+    </dl>
+  </section>
+
+  <section class="tint" aria-labelledby="netiq-workshop">
+    <div class="wrap grid items-end gap-10 py-24 lg:grid-cols-12">
+      <div class="lg:col-span-8" data-reveal>
+        <p class="eyebrow">Training và workshop</p>
+        <h2 id="netiq-workshop" class="h2 mt-4">Workshop chuyên đề cùng NetIQ tại Ambrosia</h2>
+        <p class="prose-muted mt-5">NetIQ, công ty tư vấn ONA và đào tạo AI tại Việt Nam, đã tổ chức training và workshop chuyên đề tại Ambrosia. Nếu doanh nghiệp của bạn cần một chương trình đào tạo AI cho đội ngũ, NetIQ có thể thiết kế và tổ chức ngay tại đây.</p>
+      </div>
+      <div class="lg:col-span-4 lg:text-right" data-reveal>
+        <a class="link-arrow" href="/netiq/dao-tao-ai/">Đào tạo AI cùng NetIQ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap section-grid !border-t-0" aria-labelledby="faq">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Câu hỏi thường gặp</p>
+      <h2 id="faq" class="h2 mt-4">Trước khi đặt lịch</h2>
+    </div>
+    <div class="body faq border-t border-line" data-reveal>
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary><h3 class="h3">{f.question}</h3></summary>
+          <p set:html={f.answer.replace(TODO, `<span class="todo">${TODO}</span>`)} />
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap pb-28" aria-labelledby="cta">
+    <div class="max-w-[52rem]" data-reveal>
+      <h2 id="cta" class="display !text-[clamp(2.2rem,5vw,4rem)]">Trao đổi về sự kiện của bạn</h2>
+      <p class="lead mt-6">Gửi loại sự kiện, ngày dự kiến và số khách để Ambrosia kiểm tra lịch và gợi ý không gian phù hợp.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <button class="btn" type="button" data-event-booking-open>Hỏi lịch sự kiện</button>
+        <a class="link-arrow" href="https://ambrosia.vn" target="_blank" rel="noopener">ambrosia.vn</a>
+      </div>
+    </div>
+  </section>
+
+  <AmbrosiaBookingDialogV2 />
+</PillarLayoutV2>

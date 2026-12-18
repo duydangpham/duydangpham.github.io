@@ -1,0 +1,91 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { AMBROSIA_ID, ambrosiaNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/ambrosia/khong-gian/';
+const title = 'Không gian Ambrosia: bốn phòng riêng từ 8 đến 100 khách';
+const description =
+  'Bốn phòng Amber, Ruby, Sapphire và Diamond trong biệt thự Đông Dương ở trung tâm Sài Gòn, cho họp, hội thảo, tiếp khách và tiệc từ 8 đến 100 khách. Máy chiếu, TV, âm thanh và Wi-Fi riêng từng phòng.';
+
+const rooms = [
+  {
+    id: 'amber',
+    title: 'Amber',
+    tag: '8–10 khách',
+    text: 'Phòng nhỏ nhất, kín đáo. Hợp cho cuộc họp ban lãnh đạo, buổi làm việc với đối tác hoặc bữa tối tri ân vài khách hàng thân.',
+    image: '/images/su-kien/room-amber-720x480.jpg',
+    imageAlt: 'Phòng Amber tại Ambrosia với bàn dài cho khoảng mười khách',
+  },
+  {
+    id: 'ruby',
+    title: 'Ruby',
+    tag: '20–25 khách',
+    text: 'Đủ rộng cho một lớp đào tạo, một buổi tọa đàm hoặc tiệc tối của cả phòng ban.',
+    image: '/images/su-kien/room-ruby-720x480.jpg',
+    imageAlt: 'Phòng Ruby tại Ambrosia bày bàn tiệc tối',
+  },
+  {
+    id: 'sapphire',
+    title: 'Sapphire',
+    tag: '40–50 khách',
+    text: 'Dùng cho hội thảo, ra mắt sản phẩm, gặp gỡ đối tác hoặc tiệc cocktail cuối buổi.',
+    image: '/images/su-kien/room-sapphire-720x480.jpg',
+    imageAlt: 'Phòng Sapphire tại Ambrosia bày cho hội thảo',
+  },
+  {
+    id: 'diamond',
+    title: 'Diamond',
+    tag: '80–100 khách',
+    text: 'Phòng lớn nhất, cho họp báo, hội thảo đông người, tiệc tất niên hoặc tiệc riêng.',
+    image: '/images/su-kien/room-diamond-720x480.jpg',
+    imageAlt: 'Phòng Diamond tại Ambrosia bày cho sự kiện đông khách',
+  },
+];
+
+const av = [
+  { title: 'Máy chiếu và TV', text: 'Phòng có cả máy chiếu lẫn TV, chọn theo nội dung. TV cho hình sắc nét, đúng màu, hợp khi trình chiếu hình ảnh thương hiệu. Máy chiếu cho màn hình lớn, để cả phòng đông người cùng nhìn rõ.' },
+  { title: 'Âm thanh', text: 'Hệ thống âm thanh chất lượng cao. Âm thanh chỉnh riêng từng phòng, nên phòng bên mở nhạc cũng không lọt sang phòng đang họp.' },
+  { title: 'Wi-Fi riêng từng phòng', text: 'Mỗi phòng một mạng Wi-Fi, khách của sự kiện này không dùng chung mạng với sự kiện khác.' },
+  { title: 'DJ và nhạc sống', text: 'Có thể sắp xếp DJ riêng hoặc nhạc sống cho buổi tiệc.' },
+];
+
+const practical = [
+  { title: 'Đỗ xe', text: 'Xe máy để ngay tại Ambrosia, khoảng 20 chiếc, và có thêm các điểm giữ xe xung quanh. Ô tô có ba bãi gần đó, chỉ khoảng 5 phút đi bộ, một bãi cho gửi qua đêm. Ambrosia có bản đồ chỉ đường đến từng bãi.' },
+  { title: 'Lối vào', text: 'Đội ngũ Ambrosia hỗ trợ khách đi xe lăn qua vài bậc thềm ở lối vào. Bạn báo trước để đội ngũ chuẩn bị sẵn.' },
+  { title: 'Giờ mở cửa', text: 'Thứ Hai đến thứ Bảy từ 8:30 đến 22:30, Chủ nhật từ 8:30 đến 16:00.' },
+  { title: 'Địa chỉ', text: '29/9 D-E-F Nguyễn Bỉnh Khiêm, phường Sài Gòn, TP.HCM.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Ambrosia nhận tối đa bao nhiêu khách?', answer: 'Phòng lớn nhất là Diamond, nhận từ 80 đến 100 khách. Các phòng nhỏ hơn nhận từ 8 đến 50 khách.' },
+  { question: 'Phòng có sẵn máy chiếu và âm thanh không?', answer: 'Có. Phòng có máy chiếu, TV, âm thanh chất lượng cao và Wi-Fi riêng. Âm thanh chỉnh riêng từng phòng.' },
+  { question: 'Có chỗ đỗ ô tô không?', answer: 'Có. Ô tô có ba bãi gần đó, chỉ khoảng 5 phút đi bộ, trong đó một bãi cho gửi qua đêm. Xe máy để ngay tại Ambrosia.' },
+];
+---
+
+<SubPageV2
+  pillar="ambrosia"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Ambrosia', path: '/ambrosia/' }}
+  crumbTitle="Không gian"
+  hero={{
+    eyebrow: 'Ambrosia · Không gian',
+    title: 'Bốn phòng riêng trong một biệt thự Đông Dương',
+    lead: 'Mỗi phòng có âm thanh riêng và Wi-Fi riêng. Chọn phòng theo số khách: từ cuộc họp mười người đến hội thảo một trăm người.',
+    image: '/images/su-kien/hero-event-space-720x900.jpg',
+    imageAlt: 'Không gian sự kiện trong biệt thự Ambrosia',
+  }}
+  sections={[
+    { id: 'phong', eyebrow: 'Các phòng', title: 'Chọn phòng theo số khách', intro: 'Sức chứa dưới đây là số khách phòng nhận thoải mái. Nếu số khách nằm giữa hai phòng, cứ ghi rõ trong form, Ambrosia sẽ gợi ý cách bày phù hợp.', layout: 'cards', imageAspect: 'aspect-[3/2]', items: rooms },
+    { id: 'trang-thiet-bi', eyebrow: 'Trang thiết bị', title: 'Trình chiếu, âm thanh và Wi-Fi', layout: 'grid', items: av, tint: true },
+    { id: 'thong-tin', eyebrow: 'Trước khi đến', title: 'Đỗ xe, lối vào và giờ mở cửa', layout: 'rows', items: practical },
+    { id: 'lien-quan', eyebrow: 'Xem thêm', title: 'Dùng phòng cho dịp nào', layout: 'links', links: [['Sự kiện doanh nghiệp', '/ambrosia/su-kien-doanh-nghiep/'], ['Tiệc riêng và tiệc cưới', '/ambrosia/tiec-rieng-tiec-cuoi/'], ['Ẩm thực và thực đơn', '/ambrosia/am-thuc/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Về không gian"
+  closing={{ title: 'Bạn cần phòng cho bao nhiêu khách?', text: 'Điền ngày, số khách và loại sự kiện. Ambrosia sẽ báo phòng còn trống và gợi ý cách bày.', label: 'Gửi yêu cầu đặt chỗ' }}
+  schemaNodes={[ambrosiaNode]}
+  webPageExtra={{ about: { '@id': AMBROSIA_ID } }}
+/>

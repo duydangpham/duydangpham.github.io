@@ -1,0 +1,52 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { BLUE_CORAL_ID, serviceNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/blue-coral/it-outsourcing/';
+const title = 'IT outsourcing: thuê ngoài phát triển và vận hành hệ thống';
+const description =
+  'Gói vận hành hằng tháng từ 40 đến hơn 160 giờ của Blue Coral: kiểm tra tình trạng hệ thống, rà soát chi phí và lên kế hoạch cải tiến. Yêu cầu gửi qua hello@netiq.vn.';
+
+const when = [
+  { title: 'Nên thuê ngoài khi', text: 'Hệ thống cần chạy ổn định nhưng chưa đủ việc để nuôi một đội kỹ thuật riêng, hoặc doanh nghiệp cần thêm người trong một giai đoạn ngắn.' },
+  { title: 'Khi đang xây đội nội bộ', text: 'Nếu phần mềm là sản phẩm cốt lõi và doanh nghiệp muốn có đội riêng, Blue Coral giúp khởi động nhanh, làm cùng đội nội bộ và chuyển giao dần.' },
+];
+
+const monthly = [
+  { title: 'Kiểm tra tình trạng hệ thống', text: 'Theo dõi hệ thống chạy ra sao, xử lý sự cố và cập nhật định kỳ.' },
+  { title: 'Rà soát chi phí', text: 'Xem lại chi phí hạ tầng và dịch vụ mỗi tháng để không trả tiền cho thứ không dùng.' },
+  { title: 'Kế hoạch cải tiến', text: 'Thống nhất việc cần làm tiếp theo cho tháng sau, theo ưu tiên của doanh nghiệp.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Gói vận hành hằng tháng gồm bao nhiêu giờ?', answer: 'Từ 40 đến hơn 160 giờ mỗi tháng, tùy quy mô hệ thống và nhu cầu thay đổi của doanh nghiệp.' },
+  { question: 'Blue Coral có vận hành hệ thống do bên khác làm không?', answer: 'Hãy gửi mô tả hệ thống hiện tại về hello@netiq.vn. Blue Coral sẽ xem mã nguồn, hạ tầng và tài liệu đang có trước khi đề xuất.' },
+  { question: 'Khác gì với thuê một lập trình viên tự do?', answer: 'Gói vận hành có kiểm tra định kỳ, rà soát chi phí và kế hoạch cải tiến hằng tháng, nên hệ thống không phụ thuộc vào một người.' },
+];
+---
+
+<SubPageV2
+  pillar="bluecoral"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Blue Coral', path: '/blue-coral/' }}
+  crumbTitle="IT outsourcing"
+  hero={{
+    eyebrow: 'Blue Coral · IT outsourcing',
+    title: 'Có người lo hệ thống mỗi tháng, mà chưa cần tuyển đội kỹ thuật',
+    lead: 'Blue Coral nhận phát triển và vận hành hệ thống theo gói hằng tháng, từ 40 đến hơn 160 giờ. Mỗi tháng có kiểm tra tình trạng hệ thống, rà soát chi phí và kế hoạch cho việc tiếp theo.',
+    image: '/images/tu-van/software-digital-platforms-720x480.jpg',
+    imageAlt: 'Màn hình theo dõi vận hành hệ thống',
+  }}
+  sections={[
+    { id: 'khi-nao', eyebrow: 'Lựa chọn', title: 'Thuê ngoài trọn gói hay làm cùng đội nội bộ?', layout: 'grid', items: when },
+    { id: 'hang-thang', eyebrow: 'Gói vận hành', title: 'Mỗi tháng, Blue Coral làm gì?', layout: 'rows', items: monthly },
+    { id: 'lien-quan', eyebrow: 'Xem thêm', title: 'Các dịch vụ liên quan', layout: 'links', links: [['Phát triển phần mềm theo yêu cầu', '/blue-coral/phat-trien-phan-mem/'], ['Tích hợp và nền tảng dữ liệu', '/blue-coral/tich-hop-du-lieu/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Về gói vận hành"
+  closing={{ title: 'Hệ thống của bạn đang do ai lo?', text: 'Gửi mô tả ngắn về hệ thống và việc cần làm hằng tháng. Bạn sẽ nhận phản hồi qua NetIQ.', label: 'Gửi yêu cầu', subject: 'IT outsourcing' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Thuê ngoài phát triển và vận hành hệ thống (IT outsourcing)', description, BLUE_CORAL_ID)]}
+  webPageExtra={{ about: { '@id': BLUE_CORAL_ID } }}
+/>

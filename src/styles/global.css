@@ -455,7 +455,7 @@ em,
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .site-footer__nav {
@@ -469,7 +469,7 @@ em,
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .site-footer__links {

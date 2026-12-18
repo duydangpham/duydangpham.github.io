@@ -1,10 +1,13 @@
 import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://drduydangpham.com',
   base: '/',
   output: 'static',
   outDir: './dist',
+  // Tailwind chỉ có hiệu lực ở file CSS nào @import "tailwindcss" (hiện chỉ pillars-v2.css của ba trang trụ cột).
+  vite: { plugins: [tailwindcss()] },
   redirects: {
     '/awards-and-press': '/truyen-thong/',
     '/blog': '/goc-nhin/',
@@ -58,7 +61,6 @@ export default defineConfig({
     '/concepts/organizational-network-analysis': '/khai-niem/phan-tich-mang-luoi-to-chuc/',
     '/concepts/ai-champions': '/khai-niem/nguoi-tien-phong-ai/',
     '/thuong-thuc': '/su-kien/',
-    '/netiq': '/tu-van/',
     '/khai-niem/do-trung-tam-trung-gian': '/khai-niem/ona/do-trung-tam/',
     '/concepts/betweenness-centrality': '/khai-niem/ona/do-trung-tam/',
   },

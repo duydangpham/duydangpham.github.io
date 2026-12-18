@@ -13,9 +13,7 @@
 }
 
 .ona-series-hero {
-  background:
-    radial-gradient(ellipse at top right, rgb(185 137 68 / 0.17), transparent 55%),
-    rgb(255 255 255 / 0.9);
+  background: rgb(255 255 255 / 0.9);
 }
 
 .ona-series h1 {

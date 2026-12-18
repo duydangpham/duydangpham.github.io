@@ -1,0 +1,49 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { BLUE_CORAL_ID, serviceNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/blue-coral/nen-tang-ai/';
+const title = 'Nền tảng và ứng dụng AI cho doanh nghiệp';
+const description =
+  'Blue Coral xây trợ lý AI, AI agent và quy trình tự động cho doanh nghiệp, trên nền dữ liệu gọn gàng và phân quyền rõ ràng. Yêu cầu gửi qua hello@netiq.vn.';
+
+const order = [
+  { title: 'Dọn dữ liệu', text: 'Xác định dữ liệu nào AI được đọc, nằm ở đâu, ai chịu trách nhiệm cho độ chính xác.' },
+  { title: 'Phân quyền', text: 'Trợ lý AI chỉ hiển thị những thông tin mà người hỏi được phép xem, ngay từ ngày đầu sử dụng.' },
+  { title: 'Chọn việc đầu tiên', text: 'Một quy trình lặp lại, tốn thời gian và đo được trước và sau, ví dụ tra cứu tài liệu nội bộ hay duyệt hồ sơ.' },
+  { title: 'Mở rộng', text: 'Khi việc đầu tiên đã chạy ổn, Blue Coral cùng doanh nghiệp mở rộng AI agent và tự động hóa sang các quy trình khác.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Dữ liệu doanh nghiệp có an toàn khi dùng AI không?', answer: 'Có. Blue Coral thiết lập nền tảng dữ liệu và phân quyền truy cập cho AI ngay từ đầu, theo nguyên tắc AI hỗ trợ công việc còn con người giữ quyền quyết định.' },
+  { question: 'Nên bắt đầu với AI từ đâu?', answer: 'Từ một việc cụ thể, lặp lại và đo được. Bắt đầu nhỏ giúp doanh nghiệp thấy rõ hiệu quả trước khi mở rộng.' },
+  { question: 'Có cần đào tạo nhân viên không?', answer: 'Có. Công cụ AI chỉ có ích khi người dùng biết khi nào nên dùng và khi nào nên kiểm tra lại. NetIQ đào tạo AI theo vai trò và quy trình của từng nhóm.' },
+];
+---
+
+<SubPageV2
+  pillar="bluecoral"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Blue Coral', path: '/blue-coral/' }}
+  crumbTitle="Nền tảng AI"
+  hero={{
+    eyebrow: 'Blue Coral · Nền tảng và ứng dụng AI',
+    title: 'Trợ lý AI cho doanh nghiệp, trên nền dữ liệu đáng tin cậy',
+    lead: 'Blue Coral xây trợ lý AI, AI agent và quy trình tự động cho doanh nghiệp. Đi kèm là phần nền giúp AI trả lời chính xác: dữ liệu gọn gàng, phân quyền rõ ràng và một công việc phù hợp để bắt đầu.',
+    image: '/images/tu-van/software-ai-applications-720x480.jpg',
+    imageAlt: 'Ứng dụng AI trong vận hành doanh nghiệp',
+  }}
+  sections={[
+    { id: 'thu-tu', eyebrow: 'Cách làm', title: 'Bốn bước triển khai AI', layout: 'steps', items: order },
+    { id: 'nguoi-dung', eyebrow: 'Cùng NetIQ', title: 'Có công cụ rồi, ai sẽ chỉ cho đồng nghiệp?', layout: 'prose', paragraphs: [
+      'AI được dùng rộng hay không phụ thuộc nhiều vào việc trong mỗi nhóm có ai chịu thử trước và chỉ lại cho người khác. NetIQ đào tạo đội ngũ và chọn AI Champion bằng dữ liệu mạng lưới, song song với phần Blue Coral dựng hệ thống.',
+    ], links: [['Đào tạo AI cho doanh nghiệp', '/netiq/dao-tao-ai/'], ['Chương trình AI Champion', '/netiq/ai-champion/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Trước khi làm AI"
+  closing={{ title: 'Việc nào trong công ty bạn muốn AI làm đỡ?', text: 'Gửi mô tả ngắn về quy trình và dữ liệu đang có. Bạn sẽ nhận phản hồi qua NetIQ.', label: 'Gửi yêu cầu', subject: 'Nen tang AI' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Nền tảng và ứng dụng AI cho doanh nghiệp', description, BLUE_CORAL_ID)]}
+  webPageExtra={{ about: { '@id': BLUE_CORAL_ID } }}
+/>

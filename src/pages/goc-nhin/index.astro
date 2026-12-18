@@ -107,9 +107,7 @@ const hasContent = posts.length > 0;
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.72);
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 100% 0%, rgb(185 137 68 / 0.16), transparent 30%),
-    linear-gradient(135deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.72));
+  background: #fff;
   box-shadow: var(--shadow-soft);
 }
 
@@ -121,7 +119,7 @@ const hasContent = posts.length > 0;
   inset: 1px;
   z-index: -1;
   border-radius: calc(var(--radius-lg) - 1px);
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.72), transparent 56%);
+  background: #fff;
   pointer-events: none;
 }
 
@@ -142,9 +140,9 @@ const hasContent = posts.length > 0;
   margin: 0 0 0.25rem;
   color: var(--color-primary);
   font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .insights-hero h1,
@@ -183,20 +181,17 @@ const hasContent = posts.length > 0;
   min-height: 22rem;
   padding: clamp(1rem, 2.4vw, 1.5rem);
   border: 1px solid var(--color-border-subtle);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 20% 16%, rgb(116 43 57 / 0.16), transparent 30%),
-    radial-gradient(circle at 84% 12%, rgb(185 137 68 / 0.22), transparent 28%),
-    linear-gradient(145deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.38));
+  border-radius: 14px;
+  background: #fff;
 }
 
 .insights-card span {
   color: var(--color-primary);
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .insights-card strong {
@@ -253,7 +248,7 @@ const hasContent = posts.length > 0;
   background: rgb(255 255 255 / 0.72);
   color: var(--color-primary-dark);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .section-header {
@@ -277,9 +272,7 @@ const hasContent = posts.length > 0;
 
 .insights-empty {
   justify-items: start;
-  background:
-    radial-gradient(circle at 0% 0%, rgb(116 43 57 / 0.1), transparent 34%),
-    linear-gradient(135deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.72));
+  background: #fff;
 }
 
 .insights-empty p {

@@ -1,0 +1,71 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { NETIQ_ID, serviceNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/netiq/ai-champion/';
+const title = 'Chương trình AI Champion: chọn người lan tỏa AI bằng dữ liệu mạng lưới';
+const description =
+  'NetIQ chọn AI Champion theo mức được đồng nghiệp tìm đến, không theo chức danh hay tự ứng cử, rồi đo xem AI đã lan ra trong tổ chức tới đâu.';
+
+const roles = [
+  { title: 'Chuyên gia (Expert)', text: 'Người đồng nghiệp tìm đến khi cần lời khuyên chuyên môn đáng tin.' },
+  { title: 'Người kết nối (Connector)', text: 'Chuyển thông tin giữa các nhóm ít làm việc với nhau.' },
+  { title: 'Người phá vỡ cô lập (Silo Buster)', text: 'Chủ động mở kênh phối hợp giữa những nhóm đang làm việc tách biệt.' },
+  { title: 'Người lan tỏa (Amplifier)', text: 'Đưa cách làm mới đi nhanh trong một nhóm có nhiều quan hệ gần gũi.' },
+  { title: 'Chuyên gia trong nhóm (Local Expert)', text: 'Được tin nhờ chuyên môn trong một nhóm hoặc một mảng việc cụ thể.' },
+  { title: 'Người dẫn dắt (Mentor)', text: 'Hay hướng dẫn và đỡ đồng nghiệp, kể cả khi không giữ vai trò quản lý.' },
+];
+
+const steps = [
+  { title: 'Đo mạng lưới', text: 'Khảo sát xem ai được hỏi ý kiến về công việc và về AI, ai ảnh hưởng tới cách làm của đồng nghiệp.' },
+  { title: 'Chọn Champion', text: 'Chọn theo mức được tìm đến và vị trí trong mạng lưới, sao cho nhóm nào cũng có người để hỏi.' },
+  { title: 'Trang bị và triển khai', text: 'Đào tạo Champion trước, rồi để họ hỗ trợ đồng nghiệp trong công việc hằng ngày.' },
+  { title: 'Đo lại', text: 'Sau 3 đến 6 tháng, đo lần hai để xem AI đã lan tới đâu và tổ chức có bớt phụ thuộc vào vài người không.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'AI Champion là ai?', answer: 'AI Champion là người được đồng nghiệp tìm đến khi gặp khó với AI. Họ không nhất thiết là quản lý hay người giỏi công nghệ nhất, mà là người được tin và hay giúp người khác.' },
+  { question: 'Vì sao không chọn theo đề cử hay tự ứng cử?', answer: 'Đề cử thường nghiêng về người nói tốt và được cấp trên biết tới. Tự ứng cử thì nghiêng về người thích công nghệ. Cả hai đều có thể bỏ sót người mà đồng nghiệp thường hỏi.' },
+  { question: 'Một chương trình cần bao nhiêu Champion?', answer: 'Tùy quy mô và cấu trúc mạng lưới. Mục tiêu là nhóm nào cũng có người để hỏi; trong case study an ninh mạng, doanh nghiệp hơn 300 nhân viên văn phòng chọn 50 Champion.' },
+  { question: 'Làm sao biết chương trình có hiệu quả?', answer: 'So sánh mạng lưới trước và sau: trao đổi hai chiều có tăng không, và tổ chức có bớt phụ thuộc vào một nhóm nhỏ không. NetIQ cũng tách được thay đổi nhờ Champion với những gì vốn đã có sẵn.' },
+];
+---
+
+<SubPageV2
+  pillar="netiq"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'NetIQ', path: '/netiq/' }}
+  crumbTitle="AI Champion"
+  hero={{
+    eyebrow: 'NetIQ · AI Champion',
+    title: 'Khi gặp khó với AI, nhân viên của bạn sẽ hỏi ai?',
+    lead: 'AI lan trong công ty theo đường quan hệ, giống mọi cách làm mới khác. Chương trình AI Champion của NetIQ chọn những người đồng nghiệp hay hỏi, trang bị cho họ trước, rồi đo xem AI đã đi tới đâu.',
+  }}
+  sections={[
+    { id: 'vi-sao', eyebrow: 'Vấn đề', title: 'Chọn theo chức danh thường chọn sai người', layout: 'prose', paragraphs: [
+      'Khi cần người dẫn đầu về AI, nhiều công ty chọn trưởng nhóm hoặc người rành công nghệ nhất. Nhưng người mà đồng nghiệp hay nhắn hỏi "cái này làm sao" có khi là một chị kế toán, hay một bạn ở phòng hành chính.',
+      'NetIQ chọn Champion bằng dữ liệu mạng lưới: ai được tìm đến nhiều, ai nối các nhóm với nhau. Cách chọn này dựa trên câu trả lời của chính nhân viên, nên không phụ thuộc vào cảm nhận của người chọn.',
+    ], links: [['Vì sao danh sách đề cử thường bỏ sót người có ảnh hưởng', '/goc-nhin/chon-change-agent/'], ['Khái niệm AI Champion', '/khai-niem/nguoi-tien-phong-ai/']] },
+    { id: 'vai-tro', eyebrow: 'Vai trò', title: 'Sáu vai trò trong mạng lưới Champion', intro: 'Hai người có cùng số kết nối vẫn có thể giữ vai trò khác nhau, tùy họ kết nối với ai và giúp theo hướng nào.', layout: 'grid', items: roles },
+    { id: 'cach-lam', eyebrow: 'Cách làm', title: 'Một chương trình AI Champion', layout: 'steps', items: steps },
+  ]}
+  band={{
+    eyebrow: 'Đã làm',
+    title: 'Chương trình Champion an ninh mạng',
+    text: 'NetIQ đã chọn 50 Champion cho một doanh nghiệp xây dựng và nội thất. Kết quả đo lại cho thấy trao đổi hai chiều tăng và mức phụ thuộc vào nhóm nhỏ giảm.',
+    stats: [
+      { value: '+256%', label: 'trao đổi hai chiều trong mạng lưới tư vấn an ninh mạng' },
+      { value: '+1.067%', label: 'trao đổi hai chiều trong mạng lưới hỗ trợ kỹ thuật' },
+      { value: '−44,5%', label: 'mức phụ thuộc vào nhóm nhỏ trong mạng lưới tư vấn' },
+    ],
+    href: '/netiq/case-study/ona-an-ninh-mang/',
+    linkLabel: 'Đọc case study',
+  }}
+  faqs={faqs}
+  faqTitle="Về chương trình AI Champion"
+  closing={{ title: 'Bạn muốn phòng ban nào cũng có người dùng AI?', text: 'Gửi vài dòng về quy mô tổ chức và kế hoạch AI hiện tại. NetIQ sẽ trao đổi cách bắt đầu.', label: 'Trao đổi với NetIQ', subject: 'AI Champion' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Chương trình AI Champion', description, NETIQ_ID)]}
+  webPageExtra={{ about: { '@id': NETIQ_ID } }}
+/>

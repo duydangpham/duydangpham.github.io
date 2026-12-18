@@ -1281,10 +1281,7 @@ const layerMeta = {
   padding: clamp(1.4rem, 4vw, 3.5rem);
   border: 1px solid rgb(255 255 255 / 0.76);
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 82% 16%, rgb(185 137 68 / 0.2), transparent 24%),
-    radial-gradient(circle at 14% 84%, rgb(116 43 57 / 0.16), transparent 30%),
-    linear-gradient(145deg, rgb(255 255 255 / 0.94), rgb(247 241 238 / 0.76));
+  background: #fff;
   box-shadow: var(--shadow-card);
 }
 
@@ -1332,9 +1329,9 @@ const layerMeta = {
   margin: 0 0 0.75rem;
   color: var(--color-primary);
   font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .ona-hook__actions {
@@ -1369,10 +1366,8 @@ const layerMeta = {
 .ona-lab,
 .section-shell {
   border: 1px solid rgb(255 255 255 / 0.7);
-  border-radius: 32px;
-  background:
-    radial-gradient(circle at top right, rgb(185 137 68 / 0.12), transparent 22%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.84), rgb(255 255 255 / 0.72));
+  border-radius: 14px;
+  background: #fff;
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
 }
@@ -1432,7 +1427,7 @@ const layerMeta = {
   background: rgb(255 255 255 / 0.72);
   color: var(--color-text-secondary);
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.01em;
   transition:
     background-color var(--transition-base),
@@ -1446,13 +1441,13 @@ const layerMeta = {
 .ona-role-tab:hover {
   border-color: rgb(116 43 57 / 0.28);
   color: var(--color-text-primary);
-  transform: translateY(-1px);
+  transform: none;
 }
 
 .ona-layer-btn.is-active,
 .ona-role-tab.is-active {
   border-color: transparent;
-  background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 76%, var(--color-accent) 24%));
+  background: var(--color-primary);
   color: #fff;
   box-shadow: 0 12px 26px rgb(116 43 57 / 0.16);
 }
@@ -1474,7 +1469,7 @@ const layerMeta = {
 
 .ona-whatif-btn.is-active {
   border-color: transparent;
-  background: linear-gradient(135deg, #b64e5c, #742b39);
+  background: var(--color-primary);
   color: #fff;
   box-shadow: 0 12px 24px rgb(116 43 57 / 0.2);
 }
@@ -1490,9 +1485,8 @@ const layerMeta = {
   overflow: hidden;
   padding: clamp(0.8rem, 2vw, 1rem);
   border: 1px solid rgb(116 43 57 / 0.1);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at top left, rgb(255 255 255 / 0.92), rgb(248 242 239 / 0.88));
+  border-radius: 14px;
+  background: transparent;
   min-height: 460px;
 }
 
@@ -1506,7 +1500,7 @@ const layerMeta = {
   max-width: 210px;
   padding: 0.8rem 0.9rem;
   border: 1px solid rgb(116 43 57 / 0.16);
-  border-radius: 16px;
+  border-radius: 14px;
   background: rgb(255 255 255 / 0.94);
   box-shadow: 0 18px 30px rgb(44 33 40 / 0.12);
   backdrop-filter: blur(12px);
@@ -1529,7 +1523,7 @@ const layerMeta = {
   margin-bottom: 0.32rem;
   color: var(--color-primary);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .ona-tooltip small {
@@ -1543,10 +1537,8 @@ const layerMeta = {
   gap: 0.9rem;
   padding: clamp(1rem, 2vw, 1.3rem);
   border: 1px solid rgb(116 43 57 / 0.1);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at top right, rgb(185 137 68 / 0.14), transparent 30%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(247 241 236 / 0.84));
+  border-radius: 14px;
+  background: #fff;
 }
 
 .ona-detail-panel h2 {
@@ -1563,9 +1555,9 @@ const layerMeta = {
 .ona-detail-panel__eyebrow {
   color: var(--color-text-muted);
   font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .ona-detail-panel__note,
@@ -1582,7 +1574,7 @@ const layerMeta = {
   background: rgb(116 43 57 / 0.08);
   color: var(--color-primary);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .ona-impact-tag.is-alert {
@@ -1643,9 +1635,7 @@ const layerMeta = {
 .ona-reveal {
   padding-block: clamp(2rem, 5vw, 4rem);
   border-left: 4px solid var(--color-primary);
-  background:
-    radial-gradient(circle at bottom right, rgb(116 43 57 / 0.12), transparent 28%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.72));
+  background: #fff;
 }
 
 .ona-reveal h2 {
@@ -1674,7 +1664,7 @@ const layerMeta = {
 .ona-question-card {
   padding: 1.2rem 1.15rem;
   border: 1px solid rgb(116 43 57 / 0.08);
-  border-radius: 24px;
+  border-radius: 14px;
   background: rgb(255 255 255 / 0.82);
 }
 
@@ -1705,7 +1695,7 @@ const layerMeta = {
 .ona-reveal__kicker {
   color: var(--color-text-primary);
   font-size: 1.08rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .ona-next__grid {
@@ -1718,14 +1708,13 @@ const layerMeta = {
   gap: 0.7rem;
   padding: 1.25rem;
   border: 1px solid rgb(116 43 57 / 0.08);
-  border-radius: 24px;
+  border-radius: 14px;
   background: rgb(255 255 255 / 0.8);
 }
 
 .ona-next-card--primary {
   border-left: 4px solid var(--color-primary);
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.88), rgb(255 247 244 / 0.86));
+  background: #fff;
 }
 
 .ona-next-card h3 {
@@ -1742,7 +1731,7 @@ const layerMeta = {
 .ona-next-card a {
   width: fit-content;
   color: var(--color-primary);
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.18em;

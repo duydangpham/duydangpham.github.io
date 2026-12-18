@@ -1,0 +1,65 @@
+---
+import SubPageV2 from '../../components/SubPageV2.astro';
+import { AMBROSIA_ID, serviceNode, type FaqItem } from '../../data/schema-pillars';
+
+const canonicalUrl = '/ambrosia/tiec-rieng-tiec-cuoi/';
+const title = 'Tiệc riêng và tiệc cưới thân mật tại Ambrosia';
+const description =
+  'Sinh nhật, kỷ niệm, tiệc tri ân, lễ gia tiên và tiệc cưới thân mật đến 100 khách trong biệt thự Đông Dương ở trung tâm Sài Gòn. Được mang agency trang trí, nhiếp ảnh và MC riêng.';
+
+const occasions = [
+  { title: 'Sinh nhật và kỷ niệm', text: 'Bữa tối cho gia đình hoặc nhóm bạn trong một phòng riêng, từ 8 khách.' },
+  { title: 'Tiệc tri ân', text: 'Cảm ơn khách hàng, nhân viên hoặc đối tác sau một năm làm việc cùng nhau.' },
+  { title: 'Lễ gia tiên', text: 'Có hoặc không kèm bữa ăn, tùy gia đình. Không gian Đông Dương hợp với nghi lễ truyền thống.' },
+  { title: 'Tiệc cưới thân mật và after party', text: 'Cho đám cưới nhỏ hoặc phần tiệc sau lễ chính, đến 100 khách.' },
+];
+
+const included = [
+  { title: 'Thực đơn riêng', text: 'Set menu, buffet hoặc cocktail, lên theo ngân sách và theo khách: ăn chay, dị ứng, kiêng theo tôn giáo đều chuẩn bị được.' },
+  { title: 'Âm thanh và nhạc', text: 'Âm thanh chất lượng cao, có thể sắp xếp DJ riêng hoặc nhạc sống.' },
+  { title: 'Đơn vị bên ngoài', text: 'Bạn được mang agency trang trí, nhiếp ảnh và MC của mình. Phần ăn uống do bếp Ambrosia phụ trách.' },
+  { title: 'Hóa đơn', text: 'Xuất hóa đơn VAT đầy đủ nếu cần.' },
+];
+
+const steps = [
+  { title: 'Gửi yêu cầu', text: 'Điền form với ngày, số khách, loại tiệc và ngân sách dự kiến.' },
+  { title: 'Nhận đề xuất', text: 'Ambrosia gợi ý phòng và thực đơn theo số khách và ngân sách.' },
+  { title: 'Đặt cọc', text: 'Đặt cọc 70% để giữ ngày. Phần còn lại 30% thanh toán ngay sau tiệc.' },
+  { title: 'Chốt chi tiết', text: 'Xác nhận số khách, món, trang trí và lịch trình buổi tiệc.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Ambrosia nhận tiệc cưới tối đa bao nhiêu khách?', answer: 'Đến 100 khách, ở phòng Diamond. Tiệc nhỏ hơn có thể dùng các phòng từ 8 đến 50 khách.' },
+  { question: 'Lễ gia tiên có cần kèm bữa ăn không?', answer: 'Tùy gia đình. Lễ gia tiên có thể kèm bữa ăn hoặc không, và có thể tổ chức thêm after party.' },
+  { question: 'Tôi có được mang người trang trí và chụp ảnh riêng không?', answer: 'Được. Agency trang trí, nhiếp ảnh và MC của bạn đều được. Phần ăn uống do bếp Ambrosia phụ trách.' },
+  { question: 'Nếu cần đổi ngày tiệc thì sao?', answer: 'Bạn báo trước ít nhất 3 ngày. Khoản cọc được giữ lại cho lần đặt sau, và hai bên cùng chọn ngày mới trong lịch còn trống.' },
+  { question: 'Có chỗ đỗ xe cho khách không?', answer: 'Có. Xe máy để ngay tại Ambrosia và các điểm giữ xe xung quanh. Ô tô có ba bãi gần đó, chỉ khoảng 5 phút đi bộ.' },
+];
+---
+
+<SubPageV2
+  pillar="ambrosia"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Ambrosia', path: '/ambrosia/' }}
+  crumbTitle="Tiệc riêng và tiệc cưới"
+  hero={{
+    eyebrow: 'Ambrosia · Tiệc riêng',
+    title: 'Sinh nhật, kỷ niệm, lễ gia tiên và tiệc cưới nhỏ',
+    lead: 'Một phòng riêng trong biệt thự cũ ở trung tâm Sài Gòn, món ăn nấu theo khách, và bạn được mang người trang trí, chụp ảnh của mình vào.',
+    image: '/images/su-kien/hero-banquet-table-720x430.jpg',
+    imageAlt: 'Bàn tiệc bày sẵn tại Ambrosia',
+  }}
+  sections={[
+    { id: 'dip', eyebrow: 'Các dịp', title: 'Bạn đang chuẩn bị tiệc gì?', layout: 'grid', items: occasions },
+    { id: 'bao-gom', eyebrow: 'Tại Ambrosia', title: 'Những gì bạn có trong buổi tiệc', layout: 'rows', items: included, tint: true },
+    { id: 'quy-trinh', eyebrow: 'Đặt chỗ', title: 'Từ lúc gửi yêu cầu đến ngày tiệc', layout: 'steps', items: steps },
+    { id: 'lien-quan', eyebrow: 'Xem thêm', title: 'Thông tin liên quan', layout: 'links', links: [['Chi tiết từng phòng', '/ambrosia/khong-gian/'], ['Ẩm thực và thực đơn', '/ambrosia/am-thuc/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Về tiệc riêng và tiệc cưới"
+  closing={{ title: 'Buổi tiệc của bạn vào ngày nào?', text: 'Điền ngày, số khách và loại tiệc. Ambrosia sẽ báo phòng còn trống và gửi thực đơn đề xuất.', label: 'Gửi yêu cầu đặt chỗ' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Tổ chức tiệc riêng và tiệc cưới thân mật', description, AMBROSIA_ID)]}
+  webPageExtra={{ about: { '@id': AMBROSIA_ID } }}
+/>

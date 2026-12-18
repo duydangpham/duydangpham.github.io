@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
+import '../styles/site-v2.css';
 import Head from '../components/Head.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import SiteHeaderV2 from '../components/SiteHeaderV2.astro';
+import SiteFooterV2 from '../components/SiteFooterV2.astro';
 import ResourceBreadcrumbs from '../components/ResourceBreadcrumbs.astro';
 import en from '../i18n/en';
 
@@ -42,6 +43,8 @@ const toCanonicalUrl = (url: string) => {
 };
 const canonicalAbsolute = toCanonicalUrl(canonicalUrl);
 const currentPath = new URL(canonicalAbsolute).pathname;
+// /tu-van/ và /su-kien/ sẽ được thay bằng /netiq/ và /ambrosia/: giữ bố cục cũ của chúng, chỉ đổi header, footer và phông chữ.
+const keepLegacyLayout = ['/tu-van/', '/su-kien/'].some((path) => currentPath.startsWith(path));
 ---
 
 <!doctype html>
@@ -56,24 +59,28 @@ const currentPath = new URL(canonicalAbsolute).pathname;
       ogImage={ogImage}
       ogType={ogType}
     />
-    <link
-      rel="preload"
-      href="/fonts/Gambetta-Italic.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+    </script>
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">{ui.skipToContent}</a>
     <div class="site-shell">
-      <Header currentPath={currentPath} />
-      <main id="main-content" class="site-main">
+      <SiteHeaderV2 currentPath={currentPath} />
+      <main id="main-content" class="site-main" data-v2-skip={keepLegacyLayout ? '' : undefined}>
         <ResourceBreadcrumbs currentPath={currentPath} title={title} />
         <slot />
       </main>
-      <Footer />
+      <SiteFooterV2 />
     </div>
+    <script>
+      import { animate, inView } from 'motion';
+      if (document.documentElement.classList.contains('js-motion')) {
+        inView('[data-reveal]', (el) => {
+          animate(el, { opacity: [0, 1], transform: ['translateY(18px)', 'none'] }, { duration: 0.7, ease: [0.22, 1, 0.36, 1] });
+        }, { amount: 0.15 });
+      }
+    </script>
   </body>
 </html>

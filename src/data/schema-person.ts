@@ -47,7 +47,6 @@ export const personSchema: Record<string, unknown> = {
     'Management Information Systems',
     'AI Strategy',
     'Betweenness Centrality',
-    'Infomap Community Detection',
   ],
   nationality: {
     '@type': 'Country',

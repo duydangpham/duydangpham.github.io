@@ -151,9 +151,7 @@ const profileLinks = [
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.72);
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 100% 0%, rgb(185 137 68 / 0.16), transparent 30%),
-    linear-gradient(135deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.72));
+  background: #fff;
   box-shadow: var(--shadow-soft);
 }
 
@@ -164,7 +162,7 @@ const profileLinks = [
   inset: 1px;
   z-index: 0;
   border-radius: calc(var(--radius-lg) - 1px);
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.72), transparent 56%);
+  background: #fff;
   pointer-events: none;
 }
 
@@ -191,9 +189,9 @@ const profileLinks = [
   margin: 0 0 0.25rem;
   color: var(--color-primary);
   font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .contact-hero h1,
@@ -227,14 +225,11 @@ const profileLinks = [
 .contact-card {
   display: grid;
   align-content: end;
-  min-height: 24rem;
+  min-height: 0;
   padding: clamp(1rem, 2.4vw, 1.5rem);
   border: 1px solid var(--color-border-subtle);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 20% 16%, rgb(116 43 57 / 0.16), transparent 30%),
-    radial-gradient(circle at 84% 12%, rgb(185 137 68 / 0.2), transparent 28%),
-    linear-gradient(145deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.38));
+  border-radius: 14px;
+  background: #fff;
 }
 
 .contact-card__label {
@@ -242,16 +237,16 @@ const profileLinks = [
   color: var(--color-primary);
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .contact-card__email {
   width: fit-content;
   color: var(--color-text-primary);
   font-size: clamp(1.35rem, 2.4vw, 2rem);
-  font-weight: 850;
+  font-weight: 500;
   line-height: 1.1;
   text-decoration-color: rgb(116 43 57 / 0.28);
   text-underline-offset: 0.16em;
@@ -267,7 +262,7 @@ const profileLinks = [
 .contact-card a,
 .location-copy a {
   color: var(--color-primary-dark);
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .contact-section {
@@ -298,7 +293,7 @@ const profileLinks = [
   min-height: 13rem;
   padding: 1rem;
   border: 1px solid rgb(20 24 33 / 0.1);
-  border-radius: 22px;
+  border-radius: 14px;
   background: rgb(255 255 255 / 0.62);
 }
 
@@ -308,9 +303,9 @@ const profileLinks = [
   color: var(--color-primary);
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .reason-card h3 {
@@ -337,7 +332,7 @@ const profileLinks = [
 }
 
 .profile-link:hover {
-  transform: translateY(-2px);
+  transform: none;
   border-color: rgb(116 43 57 / 0.24);
   box-shadow: var(--shadow-soft);
 }
@@ -346,7 +341,7 @@ const profileLinks = [
   align-self: end;
   color: var(--color-text-primary);
   font-size: clamp(1.45rem, 2.4vw, 2rem);
-  font-weight: 850;
+  font-weight: 500;
   line-height: 1.05;
 }
 
@@ -355,9 +350,7 @@ const profileLinks = [
 }
 
 .contact-section--location {
-  background:
-    radial-gradient(circle at 0% 0%, rgb(116 43 57 / 0.1), transparent 34%),
-    linear-gradient(135deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.72));
+  background: #fff;
 }
 
 .location-copy {
@@ -406,7 +399,10 @@ const profileLinks = [
   }
 
   .contact-card {
-    min-height: 18rem;
+    min-height: 0;
   }
 }
+
+/* v2 */
+.contact-card { align-self: center; }
 </style>

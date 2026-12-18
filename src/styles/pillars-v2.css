@@ -1,0 +1,160 @@
+/* Giao diện v2 cho ba trang trụ cột: tối giản, nhiều khoảng trắng, chữ lớn, ít khung viền.
+   Chỉ các trang dùng PillarLayoutV2 tải file này, nên Tailwind không chạm vào trang cũ. */
+@import 'tailwindcss';
+@import '@fontsource/be-vietnam-pro/vietnamese-300.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+@import '@fontsource/be-vietnam-pro/latin-300.css';
+@import '@fontsource/be-vietnam-pro/latin-400.css';
+@import '@fontsource/be-vietnam-pro/latin-500.css';
+@import '@fontsource/be-vietnam-pro/latin-600.css';
+@import '@fontsource-variable/fraunces/opsz.css';
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --color-paper: #fbfaf8;
+  --color-ink: #17130f;
+  --color-muted: #6c655d;
+  --color-line: #e6e1da;
+  --color-netiq: #742b39;
+  --color-coral: #c8442f;
+  --color-navy: #0f2a47;
+  --color-ambrosia: #1f4a3d;
+  --color-gold: #b8892e;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  :root {
+    --accent: var(--color-netiq);
+    --accent-soft: color-mix(in oklab, var(--accent) 8%, var(--color-paper));
+  }
+  [data-pillar='bluecoral'] { --accent: var(--color-coral); }
+  [data-pillar='ambrosia'] { --accent: var(--color-ambrosia); }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  ::selection { background: color-mix(in oklab, var(--accent) 18%, transparent); }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  strong, b { font-weight: 500; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+
+  .eyebrow {
+    @apply text-[13px] font-medium tracking-wide;
+    color: var(--accent);
+  }
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 144;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    @apply text-[clamp(2.6rem,6.4vw,5.4rem)] text-balance;
+  }
+  .h2 {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 96;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    @apply text-[clamp(1.9rem,3.6vw,3rem)] text-balance;
+  }
+  .h3 { @apply text-[1.15rem] font-medium leading-snug tracking-[-0.01em]; }
+  .lead { @apply text-[clamp(1.08rem,1.6vw,1.3rem)] leading-relaxed font-light text-muted max-w-[60ch]; }
+  .prose-muted { @apply text-muted max-w-[62ch]; }
+
+  .section { @apply border-t border-line py-20 sm:py-28; }
+  .section-grid { @apply grid gap-10 lg:grid-cols-12; }
+  .section-grid > .label { @apply lg:col-span-4; }
+  .section-grid > .body { @apply lg:col-span-8; }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition;
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn:hover { filter: brightness(1.12); }
+  .btn-quiet {
+    @apply inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[15px] font-medium transition hover:border-ink;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-medium underline decoration-1 underline-offset-[6px] transition;
+    color: var(--accent);
+    text-decoration-color: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+  .link-arrow:hover { text-decoration-color: var(--accent); }
+  .link-arrow::after { content: '→'; display: inline-block; transition: transform 200ms; }
+  .link-arrow:hover::after { transform: translateX(3px); }
+
+  .item { @apply border-t border-line pt-6; }
+  .item-num {
+    font-family: var(--font-display);
+    @apply text-[15px];
+    color: var(--accent);
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 144;
+    @apply text-[clamp(2.6rem,5vw,4rem)] leading-none tracking-[-0.03em];
+    color: var(--accent);
+  }
+
+  .figure { @apply overflow-hidden rounded-[6px] bg-line; }
+  .figure img { @apply h-full w-full object-cover; }
+
+  .faq details { @apply border-b border-line; }
+  .faq summary {
+    @apply flex cursor-pointer list-none items-start justify-between gap-6 py-6;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: '+';
+    font-family: var(--font-display);
+    @apply text-2xl leading-none transition-transform;
+    color: var(--accent);
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { @apply -mt-2 pb-7 text-muted max-w-[68ch]; }
+
+  .todo { @apply rounded bg-[#fff1a8] px-1.5 py-0.5 text-[0.9em] font-medium text-[#6b4e00]; }
+
+  .table { @apply w-full border-collapse text-left text-[15.5px]; }
+  .table th { @apply border-b border-ink/80 pb-3 pr-6 text-[13px] font-medium text-muted; }
+  .table td { @apply border-b border-line py-4 pr-6 align-top; }
+
+  .band { background: var(--accent); color: #fff; }
+  .band .lead, .band .prose-muted { color: rgb(255 255 255 / 0.8); }
+  .band .btn { background: #fff; color: var(--accent); }
+  .band .btn-quiet { border-color: rgb(255 255 255 / 0.35); color: #fff; }
+  .band .btn-quiet:hover { border-color: #fff; }
+  .band .eyebrow { color: rgb(255 255 255 / 0.75); }
+  .band .stat-value { color: #fff; }
+
+  .tint { background: var(--accent-soft); }
+
+  /* Chỉ ẩn để chờ hiệu ứng khi JavaScript đã chạy; không có JS thì nội dung hiện bình thường. */
+  .js-motion [data-reveal] { opacity: 0; transform: translateY(18px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  @view-transition { navigation: none; }
+}
