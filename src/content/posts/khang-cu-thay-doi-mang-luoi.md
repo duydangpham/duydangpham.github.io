@@ -115,7 +115,7 @@ Trong thực tế, các bối cảnh này thường chồng lên nhau, nên lờ
 
 **Thứ hai, NetIQ có những chỉ số độc quyền.** Bên cạnh các chỉ số mạng lưới thông thường, NetIQ đã phát triển thuật toán và công thức riêng để kết hợp các chỉ số cơ bản thành những chỉ số độc bản. Trong các dự án với khách hàng trước đây, những chỉ số này đã cho thấy hiệu quả cao hơn hẳn so với các chỉ số mạng lưới thông thường.
 
-Toàn bộ quá trình được tùy chỉnh theo loại thay đổi và văn hóa của từng tổ chức. Tìm hiểu thêm tại trang [Tư vấn ONA](/tu-van/). Bối cảnh rộng hơn có trong bài [ONA trong quản trị thay đổi](/goc-nhin/ona-quan-tri-thay-doi/).
+Toàn bộ quá trình được tùy chỉnh theo loại thay đổi và văn hóa của từng tổ chức. Tìm hiểu thêm tại trang [Tư vấn ONA](/netiq/). Bối cảnh rộng hơn có trong bài [ONA trong quản trị thay đổi](/goc-nhin/ona-quan-tri-thay-doi/).
 
 ## Câu hỏi thường gặp
 

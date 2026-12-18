@@ -40,7 +40,7 @@ ONA bổ sung góc nhìn thứ ba, đó là **các mối quan hệ nối cá nh�
 
 **Hiểu biết và Khả năng.** Đào tạo chính thức giúp truyền đạt kiến thức, nhưng kỹ năng thật chỉ được hình thành khi nhân viên áp dụng vào công việc hằng ngày. Vào lúc đó, khi gặp vướng mắc, họ hỏi đồng nghiệp chứ không hỏi giảng viên. ONA cho biết ai là người sẽ nhận những câu hỏi đó, để tổ chức đào tạo họ kỹ hơn và bảo đảm họ không bị quá tải.
 
-**Củng cố.** Đây là bước khó đo nhất trong ADKAR, vì hành vi mới có thể giảm dần sau khi chương trình kết thúc mà không ai nhận ra. ONA giúp đo bước này bằng con số. Ví dụ, trong case study [ứng dụng ONA trong an ninh mạng](/tu-van/#case-study-an-ninh-mang), lần đo lại cho thấy trao đổi hai chiều trong mạng lưới ảnh hưởng hành vi tăng 100%. Đây là dấu hiệu hành vi mới đang được duy trì giữa các đồng nghiệp với nhau, không chỉ được áp đặt từ trên xuống.
+**Củng cố.** Đây là bước khó đo nhất trong ADKAR, vì hành vi mới có thể giảm dần sau khi chương trình kết thúc mà không ai nhận ra. ONA giúp đo bước này bằng con số. Ví dụ, trong case study [ứng dụng ONA trong an ninh mạng](/netiq/case-study/ona-an-ninh-mang/), lần đo lại cho thấy trao đổi hai chiều trong mạng lưới ảnh hưởng hành vi tăng 100%. Đây là dấu hiệu hành vi mới đang được duy trì giữa các đồng nghiệp với nhau, không chỉ được áp đặt từ trên xuống.
 
 ## Một câu chuyện qua lăng kính ADKAR
 
@@ -105,7 +105,7 @@ Trong thực tế, một chương trình thay đổi đi qua nhiều giai đoạ
 
 **Thứ hai, NetIQ có những chỉ số độc quyền.** Bên cạnh các chỉ số mạng lưới thông thường, NetIQ đã phát triển thuật toán và công thức riêng để kết hợp các chỉ số cơ bản thành những chỉ số độc bản. Trong các dự án với khách hàng trước đây, những chỉ số này đã cho thấy hiệu quả cao hơn hẳn so với các chỉ số mạng lưới thông thường.
 
-Toàn bộ quá trình được tùy chỉnh theo từng giai đoạn và mục tiêu cụ thể của chương trình thay đổi. Tìm hiểu thêm tại trang [Tư vấn ONA](/tu-van/). Tổng quan về cách ONA hỗ trợ toàn bộ một chương trình thay đổi có trong bài [ONA trong quản trị thay đổi](/goc-nhin/ona-quan-tri-thay-doi/).
+Toàn bộ quá trình được tùy chỉnh theo từng giai đoạn và mục tiêu cụ thể của chương trình thay đổi. Tìm hiểu thêm tại trang [Tư vấn ONA](/netiq/). Tổng quan về cách ONA hỗ trợ toàn bộ một chương trình thay đổi có trong bài [ONA trong quản trị thay đổi](/goc-nhin/ona-quan-tri-thay-doi/).
 
 ## Câu hỏi thường gặp
 

@@ -91,7 +91,7 @@ Trong thực tế, một đợt tái cơ cấu thường có nhiều bối cản
 
 **Thứ hai, NetIQ có những chỉ số độc quyền.** Bên cạnh các chỉ số mạng lưới thông thường, NetIQ đã phát triển thuật toán và công thức riêng để kết hợp các chỉ số cơ bản thành những chỉ số độc bản. Trong các dự án với khách hàng trước đây, những chỉ số này đã cho thấy hiệu quả cao hơn hẳn so với các chỉ số mạng lưới thông thường.
 
-Toàn bộ quá trình được tùy chỉnh theo quy mô và tính chất của từng đợt tái cơ cấu, ở cả doanh nghiệp lẫn khu vực công. Tìm hiểu thêm tại trang [Tư vấn ONA](/tu-van/).
+Toàn bộ quá trình được tùy chỉnh theo quy mô và tính chất của từng đợt tái cơ cấu, ở cả doanh nghiệp lẫn khu vực công. Tìm hiểu thêm tại trang [Tư vấn ONA](/netiq/).
 
 ## Câu hỏi thường gặp
 

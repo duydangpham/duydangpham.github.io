@@ -131,7 +131,7 @@ Trong thực tế, những câu hỏi này thường đan xen, nên lời giải
 
 **Thứ hai, NetIQ có những chỉ số độc quyền.** Bên cạnh các chỉ số mạng lưới thông thường, NetIQ đã phát triển thuật toán và công thức riêng để kết hợp các chỉ số cơ bản thành những chỉ số độc bản. Trong các dự án với khách hàng trước đây, những chỉ số này đã cho thấy hiệu quả cao hơn hẳn so với các chỉ số mạng lưới thông thường.
 
-Toàn bộ quá trình được tùy chỉnh theo mục tiêu, quy mô và đặc thù của từng tổ chức. Tìm hiểu thêm tại trang [Tư vấn ONA](/tu-van/).
+Toàn bộ quá trình được tùy chỉnh theo mục tiêu, quy mô và đặc thù của từng tổ chức. Tìm hiểu thêm tại trang [Tư vấn ONA](/netiq/).
 
 ## Câu hỏi thường gặp
 

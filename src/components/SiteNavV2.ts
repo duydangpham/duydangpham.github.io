@@ -50,8 +50,6 @@ const sectionOf: Record<string, string> = {
   '/tai-nguyen/': '/goc-nhin/',
   '/cong-bo-khoa-hoc/': '/nghien-cuu/',
   '/truyen-thong/': '/gioi-thieu/',
-  '/tu-van/': '/netiq/',
-  '/su-kien/': '/ambrosia/',
 };
 
 const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);

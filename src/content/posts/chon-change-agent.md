@@ -113,7 +113,7 @@ Trong thực tế, một chương trình thay đổi thường có nhiều giai 
 
 **Thứ hai, NetIQ có những chỉ số độc quyền.** Bên cạnh các chỉ số mạng lưới thông thường, NetIQ đã phát triển thuật toán và công thức riêng để kết hợp các chỉ số cơ bản thành những chỉ số độc bản. Trong các dự án với khách hàng trước đây, những chỉ số này đã cho thấy hiệu quả cao hơn hẳn so với các chỉ số mạng lưới thông thường trong việc xác định những người thực sự giúp thay đổi lan tỏa.
 
-Toàn bộ quá trình được tùy chỉnh theo loại thay đổi, quy mô và đặc thù của từng tổ chức. Tìm hiểu thêm tại trang [Tư vấn ONA](/tu-van/).
+Toàn bộ quá trình được tùy chỉnh theo loại thay đổi, quy mô và đặc thù của từng tổ chức. Tìm hiểu thêm tại trang [Tư vấn ONA](/netiq/).
 
 ## Ba lưu ý trước khi chốt danh sách
 
@@ -125,7 +125,7 @@ Toàn bộ quá trình được tùy chỉnh theo loại thay đổi, quy mô v�
 
 ## Câu hỏi thường gặp
 
-**Nên có bao nhiêu change agent?** Không có con số chung. Thay vì tính theo tỷ lệ nhân viên, nên tính theo số cụm trong mạng lưới và bảo đảm mỗi cụm có người phụ trách. Case study [ứng dụng ONA trong an ninh mạng](/tu-van/#case-study-an-ninh-mang) chọn 50 Champion cho hơn 300 nhân viên văn phòng.
+**Nên có bao nhiêu change agent?** Không có con số chung. Thay vì tính theo tỷ lệ nhân viên, nên tính theo số cụm trong mạng lưới và bảo đảm mỗi cụm có người phụ trách. Case study [ứng dụng ONA trong an ninh mạng](/netiq/case-study/ona-an-ninh-mang/) chọn 50 Champion cho hơn 300 nhân viên văn phòng.
 
 **Có cần làm khảo sát ONA nếu tổ chức nhỏ?** Với nhóm dưới 30 người, quan sát và trao đổi trực tiếp có thể đủ. Từ vài chục người trở lên, hoặc khi có nhiều địa điểm, ca làm việc, khảo sát giúp tránh bỏ sót những người có ảnh hưởng ở xa tầm mắt quản lý.
 

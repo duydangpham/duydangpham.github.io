@@ -43,8 +43,7 @@ const toCanonicalUrl = (url: string) => {
 };
 const canonicalAbsolute = toCanonicalUrl(canonicalUrl);
 const currentPath = new URL(canonicalAbsolute).pathname;
-// /tu-van/ và /su-kien/ sẽ được thay bằng /netiq/ và /ambrosia/: giữ bố cục cũ của chúng, chỉ đổi header, footer và phông chữ.
-const keepLegacyLayout = ['/tu-van/', '/su-kien/'].some((path) => currentPath.startsWith(path));
+const keepLegacyLayout = false;
 ---
 
 <!doctype html>

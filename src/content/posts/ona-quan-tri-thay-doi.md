@@ -96,7 +96,7 @@ Mọi chương trình thay đổi đều tạo thêm tải cho một số ngư�
 
 ONA đo rủi ro này qua **mức độ tập trung mạng lưới (centralization)**: mức độ mà phần lớn trao đổi đi qua một vài đầu mối. Bên cạnh đó, ONA còn tìm ra các **điểm cắt**, tức là những người mà nếu họ vắng mặt thì một phần mạng lưới sẽ bị tách rời khỏi phần còn lại. Đây là những người mà tổ chức không thể để mất trong giai đoạn thay đổi, nhưng thường lại không được nhận diện cho đến khi họ nghỉ việc.
 
-Trong case study [ứng dụng ONA trong an ninh mạng](/tu-van/#case-study-an-ninh-mang), trước can thiệp, hai đầu mối IT xử lý phần lớn trao đổi về an ninh mạng trong toàn tổ chức. Đây vừa là điểm nghẽn, khiến câu hỏi của nhân viên phải xếp hàng chờ, vừa là rủi ro nếu một trong hai người nghỉ việc hoặc quá tải. Nhận diện được điều này từ dữ liệu cho phép tổ chức chủ động phân tán vai trò, thay vì phát hiện ra khi sự cố đã xảy ra.
+Trong case study [ứng dụng ONA trong an ninh mạng](/netiq/case-study/ona-an-ninh-mang/), trước can thiệp, hai đầu mối IT xử lý phần lớn trao đổi về an ninh mạng trong toàn tổ chức. Đây vừa là điểm nghẽn, khiến câu hỏi của nhân viên phải xếp hàng chờ, vừa là rủi ro nếu một trong hai người nghỉ việc hoặc quá tải. Nhận diện được điều này từ dữ liệu cho phép tổ chức chủ động phân tán vai trò, thay vì phát hiện ra khi sự cố đã xảy ra.
 
 ### 5. Thay đổi đã thấm chưa
 
@@ -125,7 +125,7 @@ ONA không thay thế các mô hình quản trị thay đổi quen thuộc như 
 
 Ý tưởng dùng mạng lưới để thúc đẩy thay đổi hành vi đã được nghiên cứu rộng rãi trong y tế công cộng và khoa học tổ chức. Valente (2012) tổng hợp bốn chiến lược can thiệp dựa trên mạng lưới: chọn cá nhân có vị trí phù hợp, chọn nhóm, khuyến khích lan truyền qua quan hệ sẵn có, và thay đổi chính cấu trúc mạng lưới. Lý thuyết khuếch tán đổi mới của Rogers cũng nhấn mạnh rằng người ta thường chấp nhận cái mới khi thấy những người gần mình đã dùng và hài lòng. Nghiên cứu của Battilana và Casciaro tại NHS, trình bày ở trên, đưa những ý tưởng này vào bối cảnh quản trị thay đổi trong tổ chức và cho thấy chúng tạo ra khác biệt đo được về tỷ lệ thành công.
 
-Trong bối cảnh Việt Nam, [case study tại một doanh nghiệp xây dựng và nội thất](/tu-van/#case-study-an-ninh-mang) với hơn 300 nhân viên văn phòng cho thấy cách tiếp cận này có thể áp dụng và đo lường được trong doanh nghiệp trong nước.
+Trong bối cảnh Việt Nam, [case study tại một doanh nghiệp xây dựng và nội thất](/netiq/case-study/ona-an-ninh-mang/) với hơn 300 nhân viên văn phòng cho thấy cách tiếp cận này có thể áp dụng và đo lường được trong doanh nghiệp trong nước.
 
 ## Năm sai lầm thường gặp
 
@@ -141,7 +141,7 @@ Không phải chương trình thay đổi nào cũng cần một dự án ONA qu
 
 Phía sau ba định hướng đó là nhiều quyết định chuyên môn: chọn câu hỏi khảo sát phù hợp với mục tiêu, bảo đảm tỷ lệ phản hồi và tính bảo mật, chọn chỉ số và thuật toán đúng với loại thay đổi, đọc kết quả trong bối cảnh văn hóa của từng tổ chức, và chuyển kết quả thành quyết định mà lãnh đạo có thể hành động. Làm sai ở bất kỳ khâu nào cũng có thể dẫn đến kết luận sai về con người, điều mà tổ chức khó sửa lại sau đó.
 
-**NetIQ** có thể thực hiện trọn vẹn toàn bộ quy trình ONA cho doanh nghiệp, từ thiết kế khảo sát, thu thập và phân tích dữ liệu, đến diễn giải kết quả và đề xuất can thiệp. Mỗi dự án được tùy chỉnh theo mục tiêu, quy mô và đặc thù của từng tổ chức, thay vì áp một khuôn mẫu chung. Tìm hiểu thêm tại trang [Tư vấn ONA](/tu-van/). Nếu chương trình thay đổi của bạn liên quan đến AI, bài [AI Champion](/khai-niem/nguoi-tien-phong-ai/) giới thiệu cách tiếp cận chương trình người tiên phong AI.
+**NetIQ** có thể thực hiện trọn vẹn toàn bộ quy trình ONA cho doanh nghiệp, từ thiết kế khảo sát, thu thập và phân tích dữ liệu, đến diễn giải kết quả và đề xuất can thiệp. Mỗi dự án được tùy chỉnh theo mục tiêu, quy mô và đặc thù của từng tổ chức, thay vì áp một khuôn mẫu chung. Tìm hiểu thêm tại trang [Tư vấn ONA](/netiq/). Nếu chương trình thay đổi của bạn liên quan đến AI, bài [AI Champion](/khai-niem/nguoi-tien-phong-ai/) giới thiệu cách tiếp cận chương trình người tiên phong AI.
 
 ## Câu hỏi thường gặp
 

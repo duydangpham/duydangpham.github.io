@@ -98,7 +98,7 @@ Với việc đo lường thay đổi trong doanh nghiệp, nghiên cứu này m
 
 ## Từ thực tế tư vấn
 
-Trong một dự án tư vấn của chúng tôi với một doanh nghiệp xây dựng và nội thất (hơn 300 nhân viên văn phòng và hơn 1.000 công nhân kỹ thuật), chương trình an ninh mạng với 50 Champion được đánh giá đúng theo cách này. Kết quả so sánh trước và sau, theo số liệu đã công bố trong [case study tại trang Tư vấn](/tu-van/#case-study-an-ninh-mang), như sau:
+Trong một dự án tư vấn của chúng tôi với một doanh nghiệp xây dựng và nội thất (hơn 300 nhân viên văn phòng và hơn 1.000 công nhân kỹ thuật), chương trình an ninh mạng với 50 Champion được đánh giá đúng theo cách này. Kết quả so sánh trước và sau, theo số liệu đã công bố trong [case study tại trang Tư vấn](/netiq/case-study/ona-an-ninh-mang/), như sau:
 
 - Trao đổi hai chiều trong mạng lưới tư vấn tăng **256%**.
 - Trao đổi trong mạng lưới hỗ trợ kỹ thuật tăng **1.067%**.
@@ -145,7 +145,7 @@ Trong thực tế, một chương trình thường có nhiều mục tiêu cùng
 
 Để phân tách hai cơ chế này, NetIQ sử dụng các thuật toán và phương pháp phân tích chuyên sâu về sự thay đổi đồng thời của mạng lưới và hành vi theo thời gian. Phương pháp này cần dữ liệu mạng lưới và dữ liệu hành vi của cùng một nhóm người ở ít nhất hai thời điểm. Đó cũng chính là lý do việc thiết lập đường cơ sở T0 ngay từ đầu lại quan trọng đến vậy. Với dữ liệu đó, NetIQ ước lượng riêng biệt mức độ mà mọi người chọn kết nối với nhau dựa trên hành vi sẵn có, và mức độ mà hành vi của mỗi người thay đổi theo hành vi của những người họ kết nối. Nhờ vậy, NetIQ có thể trả lời bằng con số câu hỏi mà mọi nhà lãnh đạo đầu tư vào chương trình Champion đều muốn biết: những người được chọn làm Champion có thực sự làm thay đổi môi trường làm việc xung quanh họ hay không.
 
-Toàn bộ quá trình, từ thiết lập đường cơ sở, đo lại, đến phân tích so sánh và báo cáo cho ban lãnh đạo, được tùy chỉnh theo mục tiêu và nhịp triển khai của từng dự án. Tìm hiểu thêm tại trang [Tư vấn ONA](/tu-van/).
+Toàn bộ quá trình, từ thiết lập đường cơ sở, đo lại, đến phân tích so sánh và báo cáo cho ban lãnh đạo, được tùy chỉnh theo mục tiêu và nhịp triển khai của từng dự án. Tìm hiểu thêm tại trang [Tư vấn ONA](/netiq/).
 
 ## Câu hỏi thường gặp
 
@@ -165,7 +165,7 @@ Toàn bộ quá trình, từ thiết lập đường cơ sở, đo lại, đến
 - Đo lại sau 6 đến 12 tháng, và diễn giải cùng dữ liệu vận hành.
 - Khi đánh giá chương trình Champion, cần tách bạch hiệu ứng lựa chọn và hiệu ứng lan tỏa, để biết Champion có thực sự làm thay đổi môi trường làm việc hay chỉ thu hút những người vốn đã sẵn sàng.
 
-**Bạn đang chuẩn bị một dự án chuyển đổi và muốn thiết lập đường cơ sở cho mạng lưới ngay từ đầu?** NetIQ có thể đồng hành cùng bạn từ lần đo đầu tiên. [Liên hệ để trao đổi](/tu-van/).
+**Bạn đang chuẩn bị một dự án chuyển đổi và muốn thiết lập đường cơ sở cho mạng lưới ngay từ đầu?** NetIQ có thể đồng hành cùng bạn từ lần đo đầu tiên. [Liên hệ để trao đổi](/netiq/).
 
 Đọc bài tổng quan về [ONA trong quản trị thay đổi](/goc-nhin/ona-quan-tri-thay-doi/).
 
