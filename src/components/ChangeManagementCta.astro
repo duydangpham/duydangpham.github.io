@@ -1,9 +1,12 @@
+---
+const en = Astro.url.pathname.startsWith('/en/');
+---
 <section class="change-management-cta" aria-labelledby="change-management-cta-title">
   <div>
-    <h2 id="change-management-cta-title">Chương trình thay đổi của bạn đang vướng ở đâu?</h2>
-    <p>Trao đổi về cách đo mạng lưới tổ chức của bạn trước khi triển khai.</p>
+    <h2 id="change-management-cta-title">{en ? 'Where is your change program getting stuck?' : 'Chương trình thay đổi của bạn đang vướng ở đâu?'}</h2>
+    <p>{en ? 'Let’s talk about how to map your organization’s network before you roll out the change.' : 'Trao đổi về cách đo mạng lưới tổ chức của bạn trước khi triển khai.'}</p>
   </div>
-  <a class="btn btn--light" href="/netiq/">Liên hệ tư vấn</a>
+  <a class="btn btn--light" href={en ? '/en/netiq/' : '/netiq/'}>{en ? 'Talk to a consultant' : 'Liên hệ tư vấn'}</a>
 </section>
 
 <style>

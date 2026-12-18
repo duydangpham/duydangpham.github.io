@@ -1,0 +1,72 @@
+---
+import '../../../../styles/ona-series.css';
+import ChangeManagementLinks from '../../../../components/ChangeManagementLinks.astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import {
+  getOnaArticlesEn as getOnaArticles,
+  getOnaArticlePathEn as getOnaArticlePath,
+  getOnaBreadcrumbSchemaEn as getOnaBreadcrumbSchema,
+  onaLevelsEn as onaLevels,
+  onaSeriesPathEn as onaSeriesPath,
+  onaSeriesTitleEn as onaSeriesTitle,
+} from '../../../../utils/ona';
+
+const title = onaSeriesTitle;
+const description = 'Density, centralization, dyads, triads, cliques and centrality, explained through one change management example: rolling out a ticketing system.';
+const articles = await getOnaArticles();
+const site = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(onaSeriesPath, site).href;
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': canonicalUrl,
+  name: title,
+  description,
+  inLanguage: 'en',
+  url: canonicalUrl,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: articles.map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: article.data.title,
+      url: new URL(getOnaArticlePath(article.id), site).href,
+    })),
+  },
+};
+const jsonLd = [collectionSchema, getOnaBreadcrumbSchema(site)];
+---
+
+<BaseLayout title={title} description={description} canonicalUrl={onaSeriesPath} jsonLd={jsonLd}>
+  <div class="container ona-series">
+    <header class="ona-series-panel ona-series-hero">
+      <h1>{title}</h1>
+      <p>A company moves from email to a ticketing system. Work inside each department runs smoothly, so why are handovers between two departments still slow? These six articles use this hypothetical scenario to show how to read a network and choose the right intervention.</p>
+      <nav class="ona-series-links" aria-label="Levels of analysis">
+        {onaLevels.map((level) => <a href={`#${level.id}`}>{level.label}</a>)}
+      </nav>
+    </header>
+
+    {onaLevels.map((level) => (
+      <section class="ona-series-panel ona-series-group" id={level.id} aria-labelledby={`heading-${level.id}`}>
+        <header>
+          <p class="ona-series-label">{level.english}</p>
+          <h2 id={`heading-${level.id}`}>{level.label}</h2>
+          <p>{level.question}</p>
+        </header>
+        <ul class="ona-series-list">
+          {articles.filter((article) => article.data.level === level.id).map((article) => (
+            <li>
+              <a href={getOnaArticlePath(article.id)}>{article.data.title}</a>
+              <p>{article.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <p class="ona-series-note">You can explore three layers of relationships, advice, trust and collaboration, in the <a href="/en/concepts/organizational-network-analysis/">interactive ONA demo</a>.</p>
+    <ChangeManagementLinks orders={[1]} />
+
+  </div>
+</BaseLayout>

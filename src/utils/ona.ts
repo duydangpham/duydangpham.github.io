@@ -37,3 +37,40 @@ export function getOnaBreadcrumbSchema(site: URL, article?: { title: string; pat
     })),
   };
 }
+
+// ── Bản tiếng Anh ──
+export const onaSeriesPathEn = '/en/concepts/ona/';
+export const onaSeriesTitleEn = 'ONA concepts at three levels';
+
+export const onaLevelsEn = [
+  { id: 'network', label: 'The whole network', english: 'Network', question: 'How are relationships spread across the whole organization?' },
+  { id: 'subgroup', label: 'Pairs and small groups', english: 'Dyads, triads and cliques', question: 'Who works directly with whom, and which groups are close-knit?' },
+  { id: 'node', label: 'Individuals', english: 'Node', question: 'How does a person’s position help them support the change?' },
+] as const;
+
+export const getOnaArticlePathEn = (slug: string) => `${onaSeriesPathEn}${slug}/`;
+
+export async function getOnaArticlesEn() {
+  const articles = await getCollection('onaEn');
+  return articles.sort((a, b) => a.data.order - b.data.order);
+}
+
+export function getOnaBreadcrumbSchemaEn(site: URL, article?: { title: string; path: string }) {
+  const trail = [
+    { title: 'Resources', path: '/en/resources/' },
+    { title: 'Concepts', path: '/en/concepts/' },
+    { title: onaSeriesTitleEn, path: onaSeriesPathEn },
+  ];
+  if (article) trail.push(article);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(({ title, path }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: title,
+      item: new URL(path, site).href,
+    })),
+  };
+}

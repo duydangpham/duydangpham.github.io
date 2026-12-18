@@ -1,12 +1,16 @@
 ---
 import { getChangeManagementPosts, getPostUrl, getPublishedPosts } from '../utils/posts';
+import { getChangeManagementPostsEn, getPostUrlEn, getPublishedPostsEn } from '../utils/posts-en';
 
 interface Props {
   orders: number[];
   title?: string;
 }
-const { orders, title = 'Ứng dụng trong quản trị thay đổi' } = Astro.props;
-const posts = getChangeManagementPosts(await getPublishedPosts());
+const en = Astro.url.pathname.startsWith('/en/');
+const { orders, title = en ? 'Applying this to change management' : 'Ứng dụng trong quản trị thay đổi' } = Astro.props;
+const posts = en
+  ? getChangeManagementPostsEn(await getPublishedPostsEn()).map((post) => ({ data: post.data, url: getPostUrlEn(post) }))
+  : getChangeManagementPosts(await getPublishedPosts()).map((post) => ({ data: post.data, url: getPostUrl(post) }));
 const relatedPosts = orders
   .map((order) => posts.find((post) => post.data.changeManagementOrder === order))
   .filter((post) => post !== undefined);
@@ -17,7 +21,7 @@ const relatedPosts = orders
     <h2>{title}</h2>
     <ul>
       {relatedPosts.map((post) => (
-        <li><a href={getPostUrl(post)}>{post.data.seoTitle ?? post.data.title}</a></li>
+        <li><a href={post.url}>{post.data.seoTitle ?? post.data.title}</a></li>
       ))}
     </ul>
   </nav>
