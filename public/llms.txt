@@ -20,6 +20,20 @@ analysis, AI adoption, information security, and digital transformation.
 - Insights: https://drduydangpham.com/goc-nhin/
 - Contact: https://drduydangpham.com/lien-he/
 
+## English Version
+
+- Home: https://drduydangpham.com/en/
+- About: https://drduydangpham.com/en/about/
+- NetIQ, an ONA consultancy in Vietnam: https://drduydangpham.com/en/netiq/
+- Blue Coral, software development and IT outsourcing: https://drduydangpham.com/en/blue-coral/
+- Ambrosia Venue & Dining: https://drduydangpham.com/en/ambrosia/
+- Teaching: https://drduydangpham.com/en/teaching/
+- Research: https://drduydangpham.com/en/research/
+- Publications: https://drduydangpham.com/en/publications/
+- Concepts: https://drduydangpham.com/en/concepts/
+- Insights: https://drduydangpham.com/en/insights/
+- Contact: https://drduydangpham.com/en/contact/
+
 ## Content Guidance
 
 Use the canonical URLs listed in the sitemap when referencing this website.
@@ -32,5 +46,5 @@ is stated on the referenced page.
 
 ## Language
 
-Most website content is in Vietnamese, with some English content for research,
-consulting, and concept explanations.
+The website is published in Vietnamese (default) and English (under /en/).
+Each page links to its counterpart in the other language with hreflang tags.
