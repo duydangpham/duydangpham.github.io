@@ -3,6 +3,7 @@
 // Mỗi trang chỉ khai báo dữ liệu; bố cục, schema và CTA dựng ở đây cho đồng nhất.
 import PillarLayoutV2 from '../layouts/PillarLayoutV2.astro';
 import AmbrosiaBookingDialogV2 from './AmbrosiaBookingDialogV2.astro';
+import { langFromPath } from '../i18n/routes';
 import { breadcrumbNode, faqNode, graph, isFilled, webPageNode, type FaqItem } from '../data/schema-pillars';
 
 export interface SubItem {
@@ -64,12 +65,16 @@ const {
   sections,
   band,
   faqs = [],
-  faqTitle = 'Câu hỏi thường gặp',
+  faqTitle,
   closing,
   schemaNodes = [],
   webPageExtra = {},
 } = Astro.props;
 
+const en = langFromPath(canonicalUrl) === 'en';
+const t = en
+  ? { faq: 'Frequently asked questions', back: `Back to ${parent.title}`, more: 'Read more' }
+  : { faq: 'Câu hỏi thường gặp', back: `Về trang ${parent.title}`, more: 'Đọc thêm' };
 const crumbs = [parent, { title: crumbTitle, path: canonicalUrl }];
 const titleSuffix = '';
 const isBooking = pillar === 'ambrosia';
@@ -96,7 +101,7 @@ const jsonLd = graph([
         ) : (
           <a class="btn" href={mailHref}>{closing.label}</a>
         )}
-        <a class="link-arrow" href={parent.path}>Về trang {parent.title}</a>
+        <a class="link-arrow" href={parent.path}>{t.back}</a>
       </div>
     </div>
     {hero.image && (
@@ -122,7 +127,7 @@ const jsonLd = graph([
                 {item.tag && <p class="eyebrow">{item.tag}</p>}
                 <h3 class:list={['h3', item.tag ? 'mt-3' : '']}>{item.title}</h3>
                 <p class="prose-muted mt-3">{item.text}</p>
-                {item.href && <a class="link-arrow mt-4" href={item.href}>{item.linkLabel ?? 'Đọc thêm'}</a>}
+                {item.href && <a class="link-arrow mt-4" href={item.href}>{item.linkLabel ?? t.more}</a>}
               </div>
             ))}
           </div>
@@ -138,7 +143,7 @@ const jsonLd = graph([
                 </div>
                 <div>
                   <p class="prose-muted">{item.text}</p>
-                  {item.href && <a class="link-arrow mt-3" href={item.href}>{item.linkLabel ?? 'Đọc thêm'}</a>}
+                  {item.href && <a class="link-arrow mt-3" href={item.href}>{item.linkLabel ?? t.more}</a>}
                 </div>
               </div>
             ))}
@@ -222,8 +227,8 @@ const jsonLd = graph([
   {faqs.length > 0 && (
     <section class="section wrap section-grid !border-t-0" aria-labelledby="faq">
       <div class="label" data-reveal>
-        <p class="eyebrow">Câu hỏi thường gặp</p>
-        <h2 id="faq" class="h2 mt-4">{faqTitle}</h2>
+        <p class="eyebrow">{t.faq}</p>
+        <h2 id="faq" class="h2 mt-4">{faqTitle ?? t.faq}</h2>
       </div>
       <div class="body faq border-t border-line" data-reveal>
         {faqs.map((f, i) => (
@@ -253,5 +258,5 @@ const jsonLd = graph([
     </div>
   </section>
 
-  {isBooking && <AmbrosiaBookingDialogV2 />}
+  {isBooking && <AmbrosiaBookingDialogV2 lang={en ? 'en' : 'vi'} />}
 </PillarLayoutV2>

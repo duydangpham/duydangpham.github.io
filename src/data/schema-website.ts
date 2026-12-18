@@ -7,6 +7,6 @@ export const websiteSchema: Record<string, unknown> = {
   url: 'https://drduydangpham.com',
   description:
     'Personal website of Dr. Duy Dang-Pham — Senior Lecturer at RMIT University Vietnam and Co-founder & CEO of NetIQ.',
-  inLanguage: ['vi'],
+  inLanguage: ['vi', 'en'],
   author: { '@id': 'https://drduydangpham.com/#person' },
 };

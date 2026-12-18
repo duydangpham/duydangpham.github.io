@@ -109,8 +109,10 @@ export const ambrosiaNode = {
   })),
 };
 
+const isEnPath = (path: string) => path.startsWith('/en/');
+
 export function breadcrumbNode(pageUrl: string, trail: { title: string; path: string }[]) {
-  const items = [{ title: 'Trang chủ', path: '/' }, ...trail];
+  const items = [isEnPath(pageUrl) ? { title: 'Home', path: '/en/' } : { title: 'Trang chủ', path: '/' }, ...trail];
   return {
     '@type': 'BreadcrumbList',
     '@id': `${abs(pageUrl)}#breadcrumb`,
@@ -147,7 +149,7 @@ export function webPageNode(
     url: abs(pageUrl),
     name,
     description,
-    inLanguage: 'vi',
+    inLanguage: isEnPath(pageUrl) ? 'en' : 'vi',
     isPartOf: { '@id': WEBSITE_ID },
     breadcrumb: { '@id': `${abs(pageUrl)}#breadcrumb` },
     ...extra,
@@ -167,7 +169,7 @@ export function serviceNode(
     name,
     description,
     provider: { '@id': providerId },
-    areaServed: { '@type': 'Country', name: 'Việt Nam' },
+    areaServed: { '@type': 'Country', name: isEnPath(pageUrl) ? 'Vietnam' : 'Việt Nam' },
   };
 }
 
@@ -177,3 +179,56 @@ export function graph(nodes: Record<string, unknown>[]) {
 
 /** Ẩn câu trả lời còn chờ Duy bổ sung khỏi schema, để máy đọc không gặp chữ giữ chỗ. */
 export const isFilled = (item: FaqItem) => !item.answer.includes('[DUY BỔ SUNG SAU]');
+
+// ── Bản tiếng Anh của các node (cùng @id, mô tả bằng tiếng Anh cho trang /en/). ──
+export const netiqNodeEn = {
+  ...netiqNode,
+  alternateName: 'NetIQ Vietnam',
+  description:
+    'NetIQ is an organizational network analysis (ONA) and AI training consultancy in Vietnam. It uses data to map the relationships inside an organization, so companies can choose who should lead a change, design AI training programs and measure whether the change has taken hold.',
+  disambiguatingDescription:
+    'An ONA and AI training consultancy in Vietnam; not related to the NetIQ identity and access management software from OpenText.',
+  areaServed: { '@type': 'Country', name: 'Vietnam' },
+  knowsAbout: [
+    'Organizational Network Analysis',
+    'Change Management',
+    'Corporate AI Training',
+    'AI Champion Programs',
+    'Measuring Organizational Change',
+  ],
+};
+
+export const blueCoralNodeEn = {
+  ...blueCoralNode,
+  description:
+    'Blue Coral is a software development and IT outsourcing brand based in Ho Chi Minh City, with more than seven years in business and a team of 30+ specialists. It builds software, business systems, data platforms and AI applications, and works with NetIQ on projects that need both people change and new systems.',
+  areaServed: { '@type': 'Country', name: 'Vietnam' },
+  knowsAbout: [
+    'Custom Software Development',
+    'Enterprise Resource Planning (ERP) Systems',
+    'Enterprise Data Platforms',
+    'Data Integration',
+    'AI for Business Operations',
+    'Managed IT Services',
+  ],
+};
+
+export const ambrosiaNodeEn = {
+  ...ambrosiaNode,
+  alternateName: 'Ambrosia Saigon',
+  description:
+    'An Indochine-style villa in central Saigon with four private spaces for meetings, conferences, client dinners and parties of 8 to 100 guests, and contemporary Vietnamese cuisine.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '29/9 D-E-F Nguyen Binh Khiem',
+    addressLocality: 'Sai Gon Ward',
+    addressRegion: 'Ho Chi Minh City',
+    addressCountry: 'VN',
+  },
+  containsPlace: ambrosiaRooms.map((room) => ({
+    '@type': 'Place',
+    '@id': `${AMBROSIA_ID}-${room.slug}`,
+    name: `${room.name} Room`,
+    maximumAttendeeCapacity: room.max,
+  })),
+};

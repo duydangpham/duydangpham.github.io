@@ -1,0 +1,264 @@
+---
+import { homeSchema } from '../../data/schema-home';
+import { getPostUrlEn, getPublishedPostsEn } from '../../utils/posts-en';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { hasProfilePortrait, profilePortraitSrc } from '../../utils/portrait';
+
+const title = 'Home';
+const latestPosts = (await getPublishedPostsEn()).filter((post) => post.data.listed).slice(0, 3);
+const description =
+  'Dr. Duy Dang-Pham teaches and researches information systems in Vietnam and co-founded NetIQ, an organizational network analysis (ONA) consultancy. Training, consulting, research and events.';
+const canonicalUrl = '/en/';
+
+const pillars = [
+  {
+    name: 'NetIQ',
+    summary:
+      'Organizational network analysis (ONA) that measures how people actually work together, plus AI training for companies.',
+    href: '/en/netiq/',
+    cta: 'Explore NetIQ',
+  },
+  {
+    name: 'Blue Coral',
+    summary:
+      'A software development and IT outsourcing brand that works alongside NetIQ when a company needs new systems built.',
+    href: '/en/blue-coral/',
+    cta: 'Explore Blue Coral',
+  },
+  {
+    name: 'Ambrosia',
+    summary: 'Meeting rooms, conference space and private dining in an Indochine villa in the heart of Saigon.',
+    href: '/en/ambrosia/',
+    cta: 'Explore Ambrosia',
+  },
+  {
+    name: 'Teaching',
+    summary: 'University teaching, talks and corporate training on AI, digital transformation and information security.',
+    href: '/en/teaching/',
+    cta: 'See programs',
+  },
+  {
+    name: 'Research',
+    summary: 'Research and data analysis on how organizations put technology to work.',
+    href: '/en/research/',
+    cta: 'Read the research',
+  },
+];
+
+const supportingLinks = [
+  {
+    label: 'Research areas',
+    href: '/en/research/',
+    kicker: 'Academic grounding',
+    text: 'Information systems, organizational networks, AI and digital transformation.',
+  },
+  {
+    label: 'Publications',
+    href: '/en/publications/',
+    kicker: 'Published work',
+    text: 'Peer-reviewed journal articles, book chapters and conference papers.',
+  },
+];
+
+const ecosystemTiles = [
+  {
+    title: 'Training grounded in practice',
+    text: 'Participants take the ideas straight into real situations from their own work.',
+    image: '/images/home/ecosystem-training-720x480.jpg',
+    alt: 'An AI training session',
+    tone: 'scholar',
+  },
+  {
+    title: 'From analysis to action',
+    text: 'NetIQ maps working relationships to find the influencers, the collaboration bottlenecks and the teams that need support during change.',
+    image: '/images/home/ecosystem-consulting-720x480.jpg',
+    alt: 'A consulting and digital transformation program',
+    tone: 'network',
+  },
+  {
+    title: 'Meeting at Ambrosia',
+    text: 'Private meeting rooms, conference space and dining tables in central Saigon.',
+    image: '/images/home/ecosystem-ambrosia-720x480.jpg',
+    alt: 'The Ambrosia venue set up for a formal gathering',
+    tone: 'venue',
+  },
+  {
+    title: 'Research that starts in the field',
+    text: 'I use data to test the questions that come up in my teaching and consulting work.',
+    image: '/images/home/ecosystem-research-720x480.jpg',
+    alt: 'Research themes in information systems and organizations',
+    tone: 'research',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  jsonLd={homeSchema}
+>
+  <section class="hh">
+    <div class="container hh__grid">
+      <div class="hh__copy">
+        <p class="v2-eyebrow">Information systems · Organizational networks · AI</p>
+        <h1 class="hh__title">Dr. Duy Dang-Pham</h1>
+        <p class="hh__lead">
+          I teach and research information systems, and I co-founded NetIQ, an organizational network analysis (ONA) consultancy in Vietnam.
+        </p>
+        <div class="hh__actions">
+          <a class="btn btn--primary" href="/en/contact/">Get in touch</a>
+          <a class="btn btn--secondary" href="/en/about/">About me</a>
+          <a class="v2-link" href="/en/insights/">Read the Insights</a>
+        </div>
+      </div>
+      <div class="hh__media">
+        {hasProfilePortrait && profilePortraitSrc ? (
+          <img src={profilePortraitSrc} alt="Portrait of Dr. Duy Dang-Pham" width="560" height="700" loading="eager" />
+        ) : (
+          <div class="hh__fallback" aria-hidden="true">DD</div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="hs" aria-labelledby="focus">
+    <div class="container">
+      <div class="hs__head">
+        <p class="v2-eyebrow">Focus areas</p>
+        <h2 id="focus">What I work on</h2>
+      </div>
+      <ol class="hp">
+        {pillars.map((pillar, index) => (
+          <li data-reveal>
+            <a class="hp__row" href={pillar.href}>
+              <span class="hp__num">{String(index + 1).padStart(2, '0')}</span>
+              <span class="hp__name">{pillar.name}</span>
+              <span class="hp__text">{pillar.summary}</span>
+              <span class="hp__cta">{pillar.cta}<span aria-hidden="true"> →</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="hs hs--tint" aria-labelledby="ecosystem">
+    <div class="container">
+      <div class="hs__head">
+        <p class="v2-eyebrow">One ecosystem</p>
+        <h2 id="ecosystem">From the classroom to the field</h2>
+        <p class="hs__intro">Consulting projects and classes keep raising new questions for my research.</p>
+      </div>
+      <div class="he">
+        {ecosystemTiles.map((item, index) => (
+          <article class="he__item" data-reveal>
+            <div class="he__img"><img src={item.image} alt={item.alt} loading="lazy" width="720" height="480" /></div>
+            <span class="hp__num">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hs" aria-labelledby="foundations">
+    <div class="container hg">
+      <div>
+        <p class="v2-eyebrow">Research foundations</p>
+        <h2 id="foundations">People and technology in organizations</h2>
+        <p class="hs__intro">I study how colleagues share knowledge, adopt AI and practice information security.</p>
+      </div>
+      <ul class="hl">
+        {supportingLinks.map((item) => (
+          <li data-reveal>
+            <a href={item.href}>
+              <span class="hl__kicker">{item.kicker}</span>
+              <strong>{item.label}</strong>
+              <span class="hl__text">{item.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {latestPosts.length > 0 && (
+    <section class="hs" aria-labelledby="latest-insights">
+      <div class="container">
+        <div class="hs__head hs__head--row">
+          <h2 id="latest-insights">Latest insights</h2>
+          <a class="v2-link" href="/en/insights/">All articles</a>
+        </div>
+        <div class="hn">
+          {latestPosts.map((post) => (
+            <a class="hn__item" href={getPostUrlEn(post)} data-reveal>
+              <strong>{post.data.title}</strong>
+              <span>{post.data.description}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .hh { padding: clamp(2.5rem, 6vw, 5.5rem) 0 clamp(3rem, 6vw, 5rem); }
+  .hh__grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .hh__grid { grid-template-columns: 7fr 4fr; gap: 5rem; } }
+  .hh__title {
+    margin: 1rem 0 0;
+    font-size: clamp(2.8rem, 7vw, 5.6rem);
+    line-height: 1.02;
+  }
+  .hh__lead { max-width: 34ch; margin: 1.75rem 0 0; color: var(--v2-muted); font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 300; line-height: 1.55; }
+  .hh__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 2.25rem; }
+  .hh__media img, .hh__fallback { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; background: #eee9e2; }
+  .hh__fallback { display: grid; place-items: center; font: 400 4rem/1 var(--font-display); color: var(--v2-muted); }
+
+  .hs { padding: clamp(3.5rem, 8vw, 7rem) 0; border-top: 1px solid var(--v2-line); }
+  .hs--tint { background: #f5f2ee; border-top: 0; }
+  .hs__head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .hs__head h2 { margin: 0.75rem 0 0; }
+  .hs__head--row { display: flex; max-width: none; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .hs__head--row h2 { margin: 0; }
+  .hs__intro { margin: 1.25rem 0 0; color: var(--v2-muted); font-size: 1.1rem; font-weight: 300; max-width: 52ch; }
+
+  .hp { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v2-line); }
+  .hp li { border-bottom: 1px solid var(--v2-line); }
+  .hp__row { display: grid; gap: 0.35rem 1.5rem; padding: 1.6rem 0; color: var(--v2-ink); }
+  @media (min-width: 900px) { .hp__row { grid-template-columns: 3.5rem 12rem 1fr auto; align-items: baseline; } }
+  .hp__num { color: var(--v2-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .hp__name { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -0.015em; line-height: 1.2; }
+  .hp__text { color: var(--v2-muted); max-width: 58ch; }
+  .hp__cta { font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .hp__row:hover .hp__name, .hp__row:hover .hp__cta { color: var(--v2-accent); }
+
+  .he { display: grid; gap: 3rem 2.5rem; }
+  @media (min-width: 768px) { .he { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .he__img { overflow: hidden; border-radius: 12px; margin-bottom: 1.25rem; }
+  .he__img img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  .he__item:hover .he__img img { transform: scale(1.03); }
+  .he__item h3 { margin: 0.4rem 0 0.5rem; font-size: 1.2rem; }
+  .he__item p { margin: 0; color: var(--v2-muted); max-width: 52ch; }
+
+  .hg { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .hg { grid-template-columns: 5fr 7fr; gap: 4rem; } }
+  .hg h2 { margin: 0.75rem 0 0; }
+  .hl { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v2-line); }
+  .hl li { border-bottom: 1px solid var(--v2-line); }
+  .hl a { display: grid; gap: 0.3rem; padding: 1.5rem 0; color: var(--v2-ink); }
+  .hl__kicker { color: var(--v2-accent); font-size: 13px; font-weight: 500; }
+  .hl strong { font-size: 1.25rem; font-weight: 500; }
+  .hl__text { color: var(--v2-muted); }
+  .hl a:hover strong { color: var(--v2-accent); }
+
+  .hn { display: grid; gap: 2rem; }
+  @media (min-width: 768px) { .hn { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .hn__item { display: grid; align-content: start; gap: 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--v2-ink); color: var(--v2-ink); }
+  .hn__item strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1.25; }
+  .hn__item span { color: var(--v2-muted); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .hn__item:hover strong { color: var(--v2-accent); }
+</style>

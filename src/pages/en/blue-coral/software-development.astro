@@ -1,0 +1,58 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { BLUE_CORAL_ID, serviceNode, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/blue-coral/software-development/';
+const title = 'Custom software development: websites, apps and ERP';
+const description =
+  'Blue Coral builds websites, web and mobile apps, and enterprise resource planning (ERP) systems around each company’s workflows. Send enquiries to hello@netiq.vn.';
+
+const services = [
+  { title: 'Websites and web apps', text: 'Company websites, booking portals and internal admin tools. For example: a single booking website for Silverland Hospitality’s eight boutique hotels.' },
+  { title: 'Mobile apps', text: 'Apps for customers or for staff who work away from the office, connected to the systems you already have.' },
+  { title: 'Enterprise resource planning (ERP)', text: 'Sales, finance, HR and inventory in a single system. For example: Yoshita ERP, connected to point-of-sale (POS) terminals.' },
+  { title: 'Integration with existing systems', text: 'New software rarely stands alone. Blue Coral connects it to the accounting, CRM or data warehouse you already use.', href: '/en/blue-coral/data-integration/', linkLabel: 'Data integration' },
+];
+
+const costFactors = [
+  { title: 'Feature scope', text: 'How many user groups and workflows there are, and which workflows need to come first.' },
+  { title: 'Systems to connect', text: 'Every existing system that needs to read or write data adds integration and testing work.' },
+  { title: 'Security requirements', text: 'Access rights, audit trails, where the data lives and any industry regulations you need to follow.' },
+  { title: 'Engagement model', text: 'A fixed-scope project, or a phased approach that adjusts as user feedback comes in.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'How long does custom software take and how much does it cost?', answer: 'It depends on feature scope, the number of systems to connect, security requirements and the engagement model. The quickest way to get a realistic figure is to send a short description of your needs to hello@netiq.vn.' },
+  { question: 'What is included in the handover?', answer: 'Assets, access rights and operating guides are handed over as agreed between both parties.' },
+  { question: 'Who runs the system after handover?', answer: 'You can run it yourself, or use Blue Coral’s monthly managed service of 40 to more than 160 hours.' },
+  { question: 'Which clients has Blue Coral worked with?', answer: 'Blue Coral has had the pleasure of working with Yoshita on its ERP system, Silverland Hospitality on a shared booking website for its hotels, as well as Übank and many other companies.' },
+];
+---
+
+<SubPageV2
+  pillar="bluecoral"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Blue Coral', path: '/en/blue-coral/' }}
+  crumbTitle="Software development"
+  hero={{
+    eyebrow: 'Blue Coral · Custom software development',
+    title: 'Software built around the way you already work',
+    lead: 'Blue Coral builds websites, web and mobile apps, and enterprise resource planning (ERP) systems. The software is designed around how your team works, so nobody has to change their habits just to suit a tool.',
+    image: '/images/tu-van/software-custom-solutions-720x480.jpg',
+    imageAlt: 'A software development team at work',
+  }}
+  sections={[
+    { id: 'services', eyebrow: 'Services', title: 'What Blue Coral builds', layout: 'grid', items: services },
+    { id: 'cost', eyebrow: 'Cost and timeline', title: 'What drives price and timeline?', layout: 'rows', items: costFactors },
+    { id: 'adoption', eyebrow: 'With NetIQ', title: 'When new software needs users, too', layout: 'prose', paragraphs: [
+      'A new system usually touches the habits of several departments. On projects like these, NetIQ finds the people colleagues already go to, so they can use it first and show everyone else, while Blue Coral takes care of the system.',
+    ], links: [['ONA consulting for change management', '/en/netiq/ona-consulting/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Before you start"
+  closing={{ title: 'What do you need software for?', text: 'Send a short description of the workflow, the number of users and the systems you already have. You’ll hear back through NetIQ.', label: 'Send an enquiry', subject: 'Software development' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Custom software development', description, BLUE_CORAL_ID)]}
+  webPageExtra={{ about: { '@id': BLUE_CORAL_ID } }}
+/>

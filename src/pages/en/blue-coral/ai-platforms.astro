@@ -1,0 +1,49 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { BLUE_CORAL_ID, serviceNode, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/blue-coral/ai-platforms/';
+const title = 'AI platforms and applications for business';
+const description =
+  'Blue Coral builds AI assistants, AI agents and automated workflows for businesses, on top of well-organized data and clear access rights. Send enquiries to hello@netiq.vn.';
+
+const order = [
+  { title: 'Tidy up the data', text: 'Decide which data the AI can read, where it lives and who is responsible for keeping it accurate.' },
+  { title: 'Set access rights', text: 'From day one, the AI assistant only shows people the information they are allowed to see.' },
+  { title: 'Pick the first task', text: 'A repetitive, time-consuming process you can measure before and after, such as searching internal documents or approving paperwork.' },
+  { title: 'Scale up', text: 'Once the first task runs smoothly, Blue Coral works with you to extend AI agents and automation to other processes.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Is company data safe when using AI?', answer: 'Yes. Blue Coral sets up the data platform and access rights for AI from the very start, on the principle that AI supports the work while people keep the final say.' },
+  { question: 'Where should we start with AI?', answer: 'With one specific task that repeats and can be measured. Starting small lets you see the impact clearly before you scale up.' },
+  { question: 'Do employees need training?', answer: 'Yes. AI tools only help when people know when to use them and when to double-check. NetIQ provides AI training built around each team’s roles and workflows.' },
+];
+---
+
+<SubPageV2
+  pillar="bluecoral"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Blue Coral', path: '/en/blue-coral/' }}
+  crumbTitle="AI platforms"
+  hero={{
+    eyebrow: 'Blue Coral · AI platforms and applications',
+    title: 'AI assistants for your business, built on data you can trust',
+    lead: 'Blue Coral builds AI assistants, AI agents and automated workflows for businesses, along with the foundation that keeps AI accurate: tidy data, clear access rights and the right task to start with.',
+    image: '/images/tu-van/software-ai-applications-720x480.jpg',
+    imageAlt: 'AI applied to business operations',
+  }}
+  sections={[
+    { id: 'steps', eyebrow: 'Approach', title: 'Four steps to rolling out AI', layout: 'steps', items: order },
+    { id: 'adoption', eyebrow: 'With NetIQ', title: 'The tool is ready. Who will show everyone else?', layout: 'prose', paragraphs: [
+      'Whether AI catches on depends a lot on whether each team has someone willing to try it first and show the others. NetIQ trains the team and chooses AI Champions using network data, while Blue Coral builds the system.',
+    ], links: [['Corporate AI training', '/en/netiq/ai-training/'], ['AI Champion programs', '/en/netiq/ai-champion/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Before you start with AI"
+  closing={{ title: 'Which part of your work would you like AI to take off your hands?', text: 'Send a short description of the workflow and the data you have. You’ll hear back through NetIQ.', label: 'Send an enquiry', subject: 'AI platforms' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'AI platforms and applications for business', description, BLUE_CORAL_ID)]}
+  webPageExtra={{ about: { '@id': BLUE_CORAL_ID } }}
+/>

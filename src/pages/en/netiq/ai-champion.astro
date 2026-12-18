@@ -1,0 +1,71 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { NETIQ_ID, serviceNode, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/netiq/ai-champion/';
+const title = 'AI Champion programs: choosing who spreads AI with network data';
+const description =
+  'NetIQ chooses AI Champions by how often colleagues seek them out, not by job title or self-nomination, then measures how far AI has spread through the organization.';
+
+const roles = [
+  { title: 'Expert', text: 'The person colleagues go to when they need advice they can trust.' },
+  { title: 'Connector', text: 'Carries information between groups that rarely work together.' },
+  { title: 'Silo Buster', text: 'Actively opens up collaboration between groups that work in isolation.' },
+  { title: 'Amplifier', text: 'Spreads a new way of working quickly within a close-knit group.' },
+  { title: 'Local Expert', text: 'Trusted for their expertise within a particular team or area of work.' },
+  { title: 'Mentor', text: 'Often guides and supports colleagues, even without a management role.' },
+];
+
+const steps = [
+  { title: 'Map the network', text: 'Survey who people ask for advice about their work and about AI, and who shapes how colleagues work.' },
+  { title: 'Choose the Champions', text: 'Select by how often people seek them out and where they sit in the network, so every team has someone to ask.' },
+  { title: 'Equip and roll out', text: 'Train the Champions first, then let them support colleagues in their day-to-day work.' },
+  { title: 'Measure again', text: 'Three to six months later, measure a second time to see how far AI has spread and whether the organization relies less on a few people.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Who are AI Champions?', answer: 'AI Champions are the people colleagues turn to when they get stuck with AI. They are not necessarily managers or the most tech-savvy people in the room, but people who are trusted and like helping others.' },
+  { question: 'Why not choose by nomination or self-nomination?', answer: 'Nominations tend to favor people who speak well and are known to senior managers. Self-nomination favors people who love technology. Both can miss the person colleagues actually ask.' },
+  { question: 'How many Champions does a program need?', answer: 'It depends on the size and shape of the network. The aim is for every team to have someone to ask; in the cybersecurity case study, a company with over 300 office staff chose 50 Champions.' },
+  { question: 'How do you know the program is working?', answer: 'Compare the network before and after: have two-way exchanges increased, and does the organization depend less on a small group? NetIQ can also separate the change driven by Champions from what was already there.' },
+];
+---
+
+<SubPageV2
+  pillar="netiq"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'NetIQ', path: '/en/netiq/' }}
+  crumbTitle="AI Champions"
+  hero={{
+    eyebrow: 'NetIQ · AI Champions',
+    title: 'When your people get stuck with AI, who will they ask?',
+    lead: 'AI spreads through a company along its relationships, just like any other new way of working. NetIQ’s AI Champion program picks the people colleagues already go to, equips them first, then measures how far AI has travelled.',
+  }}
+  sections={[
+    { id: 'why', eyebrow: 'The problem', title: 'Choosing by job title often picks the wrong people', layout: 'prose', paragraphs: [
+      'When a company needs people to lead on AI, it often picks team leaders or whoever is most comfortable with technology. Yet the person colleagues message with "how do I do this?" might be someone in accounting, or a colleague in the admin team.',
+      'NetIQ chooses Champions using network data: who gets sought out most, and who links groups together. Because it is based on employees’ own answers, the choice doesn’t depend on the impressions of whoever is doing the choosing.',
+    ], links: [['Why nomination lists miss the real influencers', '/en/insights/choosing-change-agents/'], ['What is an AI Champion?', '/en/concepts/ai-champions/']] },
+    { id: 'roles', eyebrow: 'Roles', title: 'Six roles in a Champion network', intro: 'Two people with the same number of connections can still play different roles, depending on who they connect with and how they help.', layout: 'grid', items: roles },
+    { id: 'approach', eyebrow: 'Approach', title: 'How an AI Champion program runs', layout: 'steps', items: steps },
+  ]}
+  band={{
+    eyebrow: 'In practice',
+    title: 'A cybersecurity Champion program',
+    text: 'NetIQ chose 50 Champions for a construction and interior fit-out company. The follow-up measurement showed more two-way exchanges and less reliance on a small group.',
+    stats: [
+      { value: '+256%', label: 'more two-way exchanges in the cybersecurity advice network' },
+      { value: '+1,067%', label: 'more two-way exchanges in the technical support network' },
+      { value: '−44.5%', label: 'less reliance on a small group in the advice network' },
+    ],
+    href: '/en/netiq/case-study/ona-cybersecurity/',
+    linkLabel: 'Read the case study',
+  }}
+  faqs={faqs}
+  faqTitle="About AI Champion programs"
+  closing={{ title: 'Want someone using AI in every department?', text: 'Send us a few lines about the size of your organization and your current AI plans. NetIQ will talk you through how to get started.', label: 'Talk to NetIQ', subject: 'AI Champion' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'AI Champion program', description, NETIQ_ID)]}
+  webPageExtra={{ about: { '@id': NETIQ_ID } }}
+/>

@@ -1,13 +1,16 @@
 ---
 // Footer v2 dùng chung (CSS thuần, scoped) cho mọi trang.
-import { footerColsV2 } from './SiteNavV2';
+import { getFooterCols } from './SiteNavV2';
+import { langFromPath } from '../i18n/routes';
+const lang = langFromPath(Astro.url.pathname);
+const footerColsV2 = getFooterCols(lang);
 ---
 
 <footer class="v2f">
   <div class="v2f__grid">
     <div>
-      <a href="/" class="v2f__brand">Dr. Duy Đặng</a>
-      <p class="v2f__tag">Phân tích mạng lưới tổ chức, đào tạo AI và chuyển đổi số.</p>
+      <a href={lang === 'en' ? '/en/' : '/'} class="v2f__brand">{lang === 'en' ? 'Dr. Duy Dang' : 'Dr. Duy Đặng'}</a>
+      <p class="v2f__tag">{lang === 'en' ? 'Organizational network analysis, AI training and digital transformation.' : 'Phân tích mạng lưới tổ chức, đào tạo AI và chuyển đổi số.'}</p>
     </div>
     {footerColsV2.map((col) => (
       <div>
@@ -22,7 +25,7 @@ import { footerColsV2 } from './SiteNavV2';
       </div>
     ))}
   </div>
-  <div class="v2f__bottom">© 2026 Duy Đặng Phạm</div>
+  <div class="v2f__bottom">{lang === 'en' ? '© 2026 Duy Dang-Pham' : '© 2026 Duy Đặng Phạm'}</div>
 </footer>
 
 <style>

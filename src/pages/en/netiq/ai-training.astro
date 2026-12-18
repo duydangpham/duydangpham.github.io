@@ -1,0 +1,59 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { NETIQ_ID, serviceNode, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/netiq/ai-training/';
+const title = 'AI training for companies and office teams';
+const description =
+  'NetIQ designs AI training around each company’s roles and workflows: AI for leaders, process automation, information security when using AI, and leading the change.';
+
+const topics = [
+  { tag: 'Strategy', title: 'AI for leaders', text: 'Pick the problems worth solving first, see how ready the organization really is, and agree on how to measure results before you invest.' },
+  { tag: 'Hands-on', title: 'AI and process automation', text: 'Work on participants’ own day-to-day tasks, from writing prompts to designing automated workflows and trying out AI agents.' },
+  { tag: 'Security', title: 'Information security when using AI', text: 'Which data can go into AI tools and which can’t, plus a set of usage guidelines that fits how each team works.' },
+  { tag: 'Change management', title: 'Leading the change when AI comes in', text: 'Use organizational network analysis (ONA) to find the people colleagues trust, then build a support network around them.', href: '/en/netiq/ai-champion/', linkLabel: 'AI Champion programs' },
+];
+
+const formats = [
+  { title: 'Half-day workshop', text: 'For leadership teams, or a team that needs a quick start on one specific topic.' },
+  { title: 'Multi-session program', text: 'For teams that need regular practice, with each session built around a workflow already running in the company.' },
+  { title: 'On site or at Ambrosia', text: 'Training at your office, or at Ambrosia, where NetIQ has held training sessions and topical workshops.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'How is NetIQ’s AI training different from other AI courses?', answer: 'The content follows each company’s roles and workflows instead of a generic syllabus. And with ONA, NetIQ can also measure whether AI know-how spreads beyond the classroom after the course.' },
+  { question: 'Who is the training for?', answer: 'Leadership teams deciding where to take AI, and office teams who want to use AI in their daily work. Small companies usually start with training; mid-sized and large companies often combine training with ONA.' },
+  { question: 'Do participants need to know how to code?', answer: 'No. Participants work with AI tools and their own workflows. The AI agent and automation sessions are designed for non-technical people.' },
+  { question: 'How do you know the training worked?', answer: 'Beyond the usual post-session feedback, NetIQ can measure the network before and after to see who has become the person colleagues ask about AI.' },
+  { question: 'Can the training be held at Ambrosia?', answer: 'Yes. NetIQ has held training sessions and topical workshops at Ambrosia, an Indochine-style villa in central Saigon.' },
+];
+---
+
+<SubPageV2
+  pillar="netiq"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'NetIQ', path: '/en/netiq/' }}
+  crumbTitle="AI training"
+  hero={{
+    eyebrow: 'NetIQ · AI training',
+    title: 'AI training built on your team’s actual work',
+    lead: 'Every program starts from the participants’ roles and workflows. After the course, NetIQ can measure whether AI know-how is spreading through the company or staying in the training room.',
+    image: '/images/dao-tao/hero-workshop-720x900.jpg',
+    imageAlt: 'A corporate AI training workshop',
+  }}
+  sections={[
+    { id: 'topics', eyebrow: 'Topics', title: 'Four training topics', intro: 'Content and exercises are adapted to participants’ roles, their current workflows and the company’s goals.', layout: 'grid', items: topics },
+    { id: 'formats', eyebrow: 'Formats', title: 'How long, and where', layout: 'rows', items: formats },
+    { id: 'impact', eyebrow: 'Measuring impact', title: 'After the course, is anyone new using AI?', layout: 'prose', paragraphs: [
+      'Most classes have a few enthusiasts, and plenty of people who drift back to their old habits within a week. What a company needs to know is whether those enthusiasts can bring their colleagues along.',
+      'NetIQ measures the network before and after the program to see who has become the go-to person for AI questions, and which teams the know-how has reached.',
+    ], links: [['What is an AI Champion?', '/en/concepts/ai-champions/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="Before you sign up"
+  closing={{ title: 'What does your team want to use AI for?', text: 'Send us a few lines about your team and the work they do today. NetIQ will suggest the right topics and format.', label: 'Talk to NetIQ', subject: 'AI training' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Corporate AI training', description, NETIQ_ID)]}
+  webPageExtra={{ about: { '@id': NETIQ_ID } }}
+/>

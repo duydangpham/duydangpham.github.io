@@ -1,0 +1,388 @@
+---
+import PillarLayoutV2 from '../../../layouts/PillarLayoutV2.astro';
+import {
+  BLUE_CORAL_ID,
+  NETIQ_ID,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  netiqNodeEn,
+  serviceNode,
+  webPageNode,
+  type FaqItem,
+} from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/netiq/';
+const title = 'NetIQ: ONA consulting and AI training for organizations';
+const description =
+  'NetIQ uses data to map the relationships inside your organization, finds out who really has influence, and starts change and AI training programs with those people.';
+const crumbs = [{ title: 'NetIQ', path: canonicalUrl }];
+const netiqWebsite = 'https://www.netiq.vn';
+
+const services = [
+  {
+    tag: 'Change management',
+    title: 'ONA consulting for change management',
+    text: 'For mid-sized and large companies going through digital transformation, restructuring, a merger or any other major change program.',
+    questions: [
+      'Who do colleagues trust enough to follow through a change?',
+      'Which connections is resistance spreading through?',
+      'Which key connections are at risk of being cut in a restructure?',
+    ],
+    href: '/en/netiq/ona-consulting/',
+    link: 'See ONA consulting',
+  },
+  {
+    tag: 'AI training',
+    title: 'AI training and AI Champion programs',
+    text: 'For companies that want people to use AI in their everyday work, and want to know whether AI use spreads beyond the people who attended the course.',
+    questions: [
+      'Who do people turn to when they get stuck with AI?',
+      'What training fits the roles and workflows of each team?',
+      'After the course, is anyone new using AI, or only the people who attended?',
+    ],
+    href: '/en/netiq/ai-training/',
+    link: 'See AI training',
+    extraHref: '/en/netiq/ai-champion/',
+    extraLink: 'AI Champion programs',
+  },
+];
+
+const onaQuestions = [
+  {
+    q: 'Who do new hires go to for help?',
+    a: 'ONA shows who new employees actually ask in their first few months. Often it is not the assigned buddy, but a friendly colleague sitting nearby who is happy to show them the ropes.',
+  },
+  {
+    q: 'Which departments rarely work together?',
+    a: 'The network map shows tight-knit clusters that keep to themselves, and the few individuals quietly holding those clusters together. That is where information tends to get stuck once a change begins.',
+  },
+  {
+    q: 'If a key person leaves, which connections go with them?',
+    a: 'Some people act as bridges in ways their job title never shows. ONA measures how much the organization depends on them, so you can prepare before a restructure or a resignation.',
+  },
+  {
+    q: 'Who do colleagues trust to lead a change?',
+    a: 'Influential people are the ones many colleagues go to for advice, and they are not necessarily managers. ONA counts this from data instead of relying on nominations.',
+  },
+];
+
+const caseStats = [
+  { value: '+256%', label: 'more two-way exchanges in the cybersecurity advice network' },
+  { value: '+1,067%', label: 'more two-way exchanges in the technical support network' },
+  { value: '−44.5%', label: 'less reliance on a small group in the advice network' },
+];
+
+const differences = [
+  {
+    title: 'Measured with data',
+    text: 'NetIQ builds the relationship map from employees’ own answers about who they ask for advice and who they trust. People with real influence but no formal title show up on the map too.',
+  },
+  {
+    title: 'Metrics chosen for each change',
+    text: 'There is no single set of metrics that fits every organization. A digital transformation, a merger and a cybersecurity program each call for a different kind of influence, so NetIQ chooses the metrics case by case.',
+  },
+  {
+    title: 'Our own metrics and algorithms',
+    text: 'On top of the standard ONA metrics, NetIQ has developed its own metrics and algorithms, which have outperformed the standard ones in past projects.',
+  },
+  {
+    title: 'Knowing where the change came from',
+    text: 'When we measure before and after, NetIQ can separate two things: people who were already close to colleagues like themselves, and people who changed because of a Champion. The numbers in the report are not inflated.',
+  },
+];
+
+const steps = [
+  { title: 'Clarify the goal', text: 'Agree with leadership on what needs to change and which questions the ONA must answer.' },
+  { title: 'Map the network', text: 'Collect relationship data and build a map of how the organization really works.' },
+  { title: 'Recommend and roll out', text: 'Choose who leads, which groups need support and how the change should spread.' },
+  { title: 'Measure again', text: 'Compare the network before and after to see whether the change has taken hold.' },
+];
+
+const library = [
+  {
+    title: 'Change management',
+    items: [
+      ['ONA for change management: a complete guide for leaders', '/en/insights/ona-for-change-management/'],
+      ['Choosing change agents: why nomination lists miss the real influencers', '/en/insights/choosing-change-agents/'],
+      ['The informal organization: the layer of relationships your org chart doesn’t show', '/en/insights/informal-organization/'],
+      ['Who does resistance to change spread through?', '/en/insights/resistance-to-change-networks/'],
+      ['Combining ONA with ADKAR and Kotter’s 8-step model', '/en/insights/ona-adkar-kotter/'],
+      ['Mergers and restructuring: using ONA to keep your key connections', '/en/insights/mergers-restructuring-ona/'],
+      ['Has the change stuck? Measuring it by comparing the network before and after', '/en/insights/measuring-change-before-after/'],
+    ],
+  },
+  {
+    title: 'Core concepts',
+    items: [
+      ['What is organizational network analysis (ONA)?', '/en/concepts/organizational-network-analysis/'],
+      ['ONA concepts at three levels', '/en/concepts/ona/'],
+      ['Centrality: four ways to read a person’s position', '/en/concepts/ona/centrality/'],
+      ['AI Champions', '/en/concepts/ai-champions/'],
+    ],
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What does NetIQ do?',
+    answer:
+      'NetIQ is an organizational network analysis (ONA) and AI training consultancy in Vietnam. We help companies find out who really has influence inside the organization, so that change programs and AI rollouts start with those people. NetIQ is not related to the OpenText identity management software of the same name.',
+  },
+  {
+    question: 'How is organizational network analysis (ONA) different from an employee engagement survey?',
+    answer:
+      'An engagement survey asks each person how they feel about their work. ONA asks each person who they go to, who they trust and who they talk to, then puts the answers together into a map of the whole organization. That shows where influence sits, which no individual survey can reveal.',
+  },
+  {
+    question: 'How big does a company need to be for ONA?',
+    answer:
+      'ONA works best in organizations with 50 or more employees, where the network is large enough for influencers, working clusters and bottlenecks to stand out in the data. For companies with fewer than 50 people, NetIQ offers in-depth advisory based on qualitative research, such as interviews and observation.',
+  },
+  {
+    question: 'How long does an ONA project take?',
+    answer:
+      'A single snapshot of the network takes about a month of work. If you want to know whether a change has taken hold, NetIQ runs a longitudinal analysis: one measurement before the intervention and one after, three to six months apart.',
+  },
+  {
+    question: 'How is employee data protected?',
+    answer:
+      'Employee data is stored and secured in line with the regulations of the country where the client operates. For companies in Vietnam, that means the current personal data protection regulations.',
+  },
+  {
+    question: 'How is NetIQ’s AI training different from other AI courses?',
+    answer:
+      'The content is built around your company’s real roles and workflows rather than a generic syllabus. And because NetIQ also does ONA, we can measure whether AI know-how actually spreads through the organization after the course.',
+  },
+  {
+    question: 'Who are AI Champions and how are they chosen?',
+    answer:
+      'AI Champions are the people colleagues turn to when they get stuck with AI. NetIQ picks them using network data, not job titles or self-nomination, because only people who are trusted can bring their colleagues along.',
+  },
+  {
+    question: 'How do you know a change has taken hold?',
+    answer:
+      'Measure the network again after the intervention and compare it with the first measurement. If two-way exchanges go up, teams rely less on a handful of go-to people, and new know-how reaches the less connected clusters, the change is taking hold.',
+  },
+];
+
+const jsonLd = graph([
+  webPageNode(canonicalUrl, title, description, {
+    about: { '@id': NETIQ_ID },
+    mentions: [{ '@id': BLUE_CORAL_ID }, { '@id': 'https://ambrosia.vn/#venue' }],
+  }),
+  netiqNodeEn,
+  serviceNode(
+    canonicalUrl,
+    'ona-consulting',
+    'Organizational network analysis (ONA) consulting for change management',
+    'Mapping the relationships inside an organization to choose who leads a change, spot bottlenecks and measure whether the change has taken hold.',
+    NETIQ_ID,
+  ),
+  serviceNode(
+    canonicalUrl,
+    'ai-training',
+    'Corporate AI training and AI Champion programs',
+    'AI training built around the company’s roles and workflows, AI Champions chosen with network data, and measurement of how AI use spreads after training.',
+    NETIQ_ID,
+  ),
+  { '@type': 'Organization', '@id': BLUE_CORAL_ID, name: 'Blue Coral' },
+  breadcrumbNode(canonicalUrl, crumbs),
+  faqNode(canonicalUrl, faqs),
+]);
+---
+
+<PillarLayoutV2 title={title} description={description} canonicalUrl={canonicalUrl} crumbs={crumbs} jsonLd={jsonLd} pillar="netiq">
+  <section class="wrap grid items-end gap-12 pb-20 pt-12 lg:grid-cols-12 lg:pt-20">
+    <div class="lg:col-span-7" data-reveal>
+      <p class="eyebrow">NetIQ · ONA consulting and AI training</p>
+      <h1 class="display mt-5">In your company, who goes to whom for advice?</h1>
+      <p class="lead mt-7">
+        NetIQ is an organizational network analysis (ONA) and AI training consultancy in Vietnam. We measure who asks whom for advice, who is trusted and where information flows, then use that data to choose who leads the change, design AI training programs and check whether the change has taken hold.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <a class="btn" href="mailto:hello@netiq.vn?subject=Talk%20to%20NetIQ">Talk to NetIQ</a>
+        <a class="link-arrow" href={netiqWebsite} target="_blank" rel="noopener">NetIQ website</a>
+      </div>
+      <p class="mt-4 text-[14px] text-muted">hello@netiq.vn</p>
+    </div>
+    <figure class="figure aspect-[4/5] lg:col-span-5" data-reveal>
+      <img src="/images/tu-van/hero-ona-network-720x900.jpg" alt="A map of the relationships inside an organization, where each dot is an employee" loading="eager" />
+    </figure>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="services">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Services</p>
+      <h2 id="services" class="h2 mt-4">Two lines of work</h2>
+    </div>
+    <div class="body grid gap-12 sm:grid-cols-2">
+      {services.map((s) => (
+        <article class="item flex flex-col" data-reveal>
+          <p class="eyebrow">{s.tag}</p>
+          <h3 class="h3 mt-3 !text-[1.35rem]">{s.title}</h3>
+          <p class="prose-muted mt-3">{s.text}</p>
+          <ul class="mt-5 space-y-2.5 text-[15.5px]">
+            {s.questions.map((q) => <li class="flex gap-3"><span aria-hidden="true" class="text-muted">—</span>{q}</li>)}
+          </ul>
+          <div class="mt-7 flex flex-col items-start gap-3">
+            <a class="link-arrow" href={s.href}>{s.link}</a>
+            {s.extraHref && <a class="link-arrow" href={s.extraHref}>{s.extraLink}</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="ona-answers">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Organizational network analysis</p>
+      <h2 id="ona-answers" class="h2 mt-4">What questions does ONA answer?</h2>
+      <p class="prose-muted mt-5">An org chart tells you who reports to whom. It says nothing about who people actually go to when something gets difficult. That is exactly what ONA measures.</p>
+    </div>
+    <div class="body grid gap-x-12 gap-y-10 sm:grid-cols-2">
+      {onaQuestions.map((item) => (
+        <div class="item" data-reveal>
+          <h3 class="h3">{item.q}</h3>
+          <p class="prose-muted mt-3">{item.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="quantitative">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Quantitative</p>
+      <h2 id="quantitative" class="h2 mt-4">Why measure, instead of asking managers?</h2>
+    </div>
+    <div class="body space-y-6 text-[1.12rem] leading-relaxed" data-reveal>
+      <p>When a company needs people to lead a change, it usually asks department heads for nominations. Those lists tend to be full of hard-working, articulate people their bosses trust. Yet the person colleagues actually turn to when they are stuck may be a quiet specialist in another department whose name is on no list at all.</p>
+      <p class="text-muted">ONA measures influence quantitatively, from employees’ own answers about who they ask and who they trust. The result does not hinge on the impressions of a few managers.</p>
+      <a class="link-arrow" href="/en/insights/choosing-change-agents/">Why nomination lists miss the real influencers</a>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="case-study">
+    <div class="wrap py-24 sm:py-32">
+      <div class="max-w-[54rem]" data-reveal>
+        <p class="eyebrow">Case study</p>
+        <h2 id="case-study" class="h2 mt-4">A construction contractor picks 50 cybersecurity Champions using network data</h2>
+        <p class="lead mt-6">
+          This construction and interior fit-out company has more than 300 office staff, over 1,000 technical workers, two offices and three factories. Every cybersecurity question ended up with the same two people in IT. NetIQ surveyed the network, chose 50 Champions based on how often colleagues sought them out, then measured again after the program.
+        </p>
+      </div>
+      <dl class="mt-16 grid gap-10 border-t border-white/25 pt-10 sm:grid-cols-3">
+        {caseStats.map((s) => (
+          <div data-reveal>
+            <dt class="sr-only">{s.label}</dt>
+            <dd class="stat-value">{s.value}</dd>
+            <dd class="mt-3 max-w-[24ch] text-[15px] text-white/80">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+      <a class="btn mt-14" href="/en/netiq/case-study/ona-cybersecurity/">Read the full case study</a>
+    </div>
+  </section>
+
+  <section class="section wrap section-grid !border-t-0" aria-labelledby="how-we-work">
+    <div class="label" data-reveal>
+      <p class="eyebrow">How NetIQ works</p>
+      <h2 id="how-we-work" class="h2 mt-4">End to end, with metrics chosen for each problem</h2>
+      <p class="prose-muted mt-5">From survey design and data collection to analysis, recommendations and a follow-up measurement after the intervention. You don’t need an in-house analytics team.</p>
+    </div>
+    <div class="body grid gap-x-12 gap-y-10 sm:grid-cols-2">
+      {differences.map((d) => (
+        <div class="item" data-reveal>
+          <h3 class="h3">{d.title}</h3>
+          <p class="prose-muted mt-3">{d.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="process">
+    <div class="max-w-[46rem]" data-reveal>
+      <p class="eyebrow">Process</p>
+      <h2 id="process" class="h2 mt-4">What does a project with NetIQ look like?</h2>
+      <p class="prose-muted mt-5">A single network snapshot takes about a month of work. If you need to know whether the change has taken hold, a second measurement follows three to six months later.</p>
+    </div>
+    <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s, i) => (
+        <li class="item" data-reveal>
+          <span class="item-num">{i + 1}</span>
+          <h3 class="h3 mt-3">{s.title}</h3>
+          <p class="prose-muted mt-2 text-[15.5px]">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="library">
+    <div class="label" data-reveal>
+      <p class="eyebrow">ONA library</p>
+      <h2 id="library" class="h2 mt-4">Read before you start</h2>
+      <p class="prose-muted mt-5">A series on ONA in change management, digital transformation and AI, plus the core concepts.</p>
+    </div>
+    <div class="body space-y-14">
+      {library.map((group) => (
+        <div data-reveal>
+          <h3 class="text-[13px] font-medium text-muted">{group.title}</h3>
+          <ul class="mt-4 border-t border-line">
+            {group.items.map(([label, href]) => (
+              <li class="border-b border-line">
+                <a href={href} class="group flex items-baseline justify-between gap-6 py-4 transition hover:pl-1">
+                  <span class="group-hover:underline underline-offset-4">{label}</span>
+                  <span aria-hidden="true" class="text-muted transition group-hover:translate-x-1" style="color:var(--accent)">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="text-[15px] text-muted" data-reveal>Coming soon: digital transformation and AI (7 articles) and ONA in practice (5 articles).</p>
+    </div>
+  </section>
+
+  <section class="tint" aria-labelledby="ecosystem">
+    <div class="wrap grid gap-12 py-24 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow">When change needs a new system</p>
+        <h2 id="ecosystem" class="h2 mt-4">NetIQ × Blue Coral</h2>
+        <p class="prose-muted mt-5">Many change programs come with new software, a data platform or an AI assistant. NetIQ works with Blue Coral, a software development and IT outsourcing brand. NetIQ takes care of the people side and how the change spreads through the organization, Blue Coral builds and runs the system, and you deal with a single point of contact.</p>
+        <a class="link-arrow mt-6" href="/en/blue-coral/">About Blue Coral</a>
+      </div>
+      <div data-reveal>
+        <p class="eyebrow">Training and workshops</p>
+        <h2 class="h2 mt-4">At Ambrosia</h2>
+        <p class="prose-muted mt-5">NetIQ has held training sessions and topical workshops at Ambrosia, an Indochine-style villa in central Saigon with private spaces for 8 to 100 guests.</p>
+        <a class="link-arrow mt-6" href="/en/ambrosia/corporate-events/">Training spaces at Ambrosia</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap section-grid !border-t-0" aria-labelledby="faq">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Frequently asked questions</p>
+      <h2 id="faq" class="h2 mt-4">Before you start an ONA</h2>
+    </div>
+    <div class="body faq border-t border-line" data-reveal>
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary><h3 class="h3">{f.question}</h3></summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap pb-28" aria-labelledby="cta">
+    <div class="max-w-[52rem]" data-reveal>
+      <h2 id="cta" class="display !text-[clamp(2.2rem,5vw,4rem)]">Where is your change program getting stuck?</h2>
+      <p class="lead mt-6">Send us a few lines about your organization and what you want to change. NetIQ will get back to you to talk through the right approach.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <a class="btn" href="mailto:hello@netiq.vn?subject=Talk%20to%20NetIQ">Talk to NetIQ</a>
+        <span class="text-[15px] text-muted">hello@netiq.vn</span>
+      </div>
+    </div>
+  </section>
+</PillarLayoutV2>

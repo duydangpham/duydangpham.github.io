@@ -1,0 +1,300 @@
+---
+// Content boundaries (mandatory): Blue Coral is a software development and IT outsourcing brand that works with NetIQ.
+// Never write or imply that NetIQ owns Blue Coral (no "NetIQ's", no "by NetIQ", no parentOrganization/brand in schema).
+// No Blue Coral links or contact details, including in schema. All enquiries go to hello@netiq.vn.
+import PillarLayoutV2 from '../../../layouts/PillarLayoutV2.astro';
+import {
+  BLUE_CORAL_ID,
+  NETIQ_ID,
+  blueCoralNodeEn,
+  breadcrumbNode,
+  faqNode,
+  graph,
+  serviceNode,
+  webPageNode,
+  type FaqItem,
+} from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/blue-coral/';
+const title = 'Blue Coral: Software development and IT outsourcing';
+const description =
+  'Blue Coral specializes in software development and IT outsourcing, with 7+ years and 50+ major projects in ERP, data and AI. It works with NetIQ when a project needs both the system and the people using it.';
+const crumbs = [{ title: 'Blue Coral', path: canonicalUrl }];
+
+const stats = [
+  { value: '7+', label: 'years in business' },
+  { value: '50+', label: 'major projects' },
+  { value: '30+', label: 'specialists' },
+];
+
+const services = [
+  {
+    key: 'software-development',
+    title: 'Custom software development',
+    en: 'Software development',
+    text: 'Websites, web and mobile apps, and enterprise resource planning (ERP) systems, designed around the way your team already works every day.',
+    example: 'For example: an ERP system that brings sales, finance, HR and inventory together in one place.',
+    image: '/images/tu-van/software-custom-solutions-720x480.jpg',
+    alt: 'A team designing the interface of a business management system',
+    href: '/en/blue-coral/software-development/',
+  },
+  {
+    key: 'it-outsourcing',
+    title: 'Outsourced development and system operations',
+    en: 'IT outsourcing',
+    text: 'Monthly managed service packages from 40 to more than 160 hours, covering system health checks, cost reviews and planning the next round of improvements.',
+    example: 'A good fit when you want your systems running smoothly and a technical team by your side for the long term.',
+    image: '/images/tu-van/software-digital-platforms-720x480.jpg',
+    alt: 'A dashboard monitoring system health',
+    href: '/en/blue-coral/it-outsourcing/',
+  },
+  {
+    key: 'ai-platforms',
+    title: 'AI platforms and applications',
+    en: 'AI platforms',
+    text: 'AI assistants, AI agents and automated workflows, built into specific business tasks on top of well-organized data and clear access rights.',
+    example: 'For example: an assistant for searching internal documents, or automating a document approval workflow.',
+    image: '/images/tu-van/software-ai-applications-720x480.jpg',
+    alt: 'An AI assistant interface for searching internal documents',
+    href: '/en/blue-coral/ai-platforms/',
+  },
+  {
+    key: 'data-integration',
+    title: 'Data integration and data platforms',
+    en: 'Data integration',
+    text: 'Connecting scattered systems into one governed platform, so reporting, analytics and AI all work from the same definitions.',
+    example: 'For example: a data platform for an investment management and real estate development company.',
+    image: '/images/tu-van/software-data-platforms-720x480.jpg',
+    alt: 'A diagram of data sources connected to a shared platform',
+    href: '/en/blue-coral/data-integration/',
+  },
+];
+
+const flow = [
+  { title: 'Understand the people', who: 'NetIQ', text: 'Who will use the system, who they go to for help and how they actually get work done.' },
+  { title: 'Build the system', who: 'Blue Coral', text: 'Design and build the system around the way the team already works.' },
+  { title: 'Spread it and measure use', who: 'NetIQ', text: 'Roll the system out through the right people and measure whether it is actually being used.' },
+];
+
+const howTheyWork = [
+  {
+    q: 'Where do we start?',
+    a: 'With your business goals. The first conversation is about what you want to achieve, and only then does Blue Coral propose a technical solution.',
+  },
+  {
+    q: 'What does AI need in place first?',
+    a: 'AI assistants and automated workflows work best when the data is in order and access rights are clear. Blue Coral helps you get that foundation right, then brings AI into the tasks your team does every day.',
+  },
+  {
+    q: 'What is included in the handover?',
+    a: 'Assets, access rights and operating guides are handed over as agreed between both parties.',
+  },
+  {
+    q: 'Who runs the system after handover?',
+    a: 'You can run it yourself, or use Blue Coral’s monthly managed service, which comes with regular check-ups and an improvement plan.',
+  },
+];
+
+const projects = [
+  {
+    client: 'VinaCapital',
+    kind: 'Data platform',
+    text: 'A data platform for one of Vietnam’s leading investment management and real estate development companies.',
+  },
+  {
+    client: 'Yoshita ERP',
+    kind: 'Business system',
+    text: 'An ERP system that brings sales, finance, HR and inventory together in one place, connected to point-of-sale (POS) terminals.',
+  },
+  {
+    client: 'Silverland Hospitality',
+    kind: 'Digital product',
+    text: 'A single booking website for eight boutique hotels in central Saigon.',
+  },
+];
+
+const otherClients = 'Talentnet Group, Vikki, Übank, FE Credit, The Shilla Hotels & Resorts and L7 West Lake Hanoi by Lotte';
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What is Blue Coral?',
+    answer:
+      'Blue Coral is a software development and IT outsourcing brand in Ho Chi Minh City, with more than seven years in business and over 30 specialists. It builds software, business systems, data platforms and AI applications, and works with NetIQ on projects that need both people change and new systems.',
+  },
+  {
+    question: 'How do Blue Coral and NetIQ work together?',
+    answer:
+      'The two brands split the work by strength within the same project. NetIQ handles organizational analysis, change management and AI training; Blue Coral builds, integrates and runs the systems. Clients send their enquiry through NetIQ and can use either part or both.',
+  },
+  {
+    question: 'Which companies has Blue Coral worked with?',
+    answer:
+      'Blue Coral has had the pleasure of working with VinaCapital on its data platform, Yoshita on its ERP system and Silverland Hospitality on its booking website, as well as Talentnet Group, Vikki, Übank and many others.',
+  },
+  {
+    question: 'How long does custom software take, and what drives the cost?',
+    answer:
+      'Time and cost depend on the feature scope, the number of systems to integrate, security requirements and the engagement model. The quickest way to get a realistic figure is to send a short description of your needs to hello@netiq.vn.',
+  },
+  {
+    question: 'Who runs and supports the system after handover?',
+    answer:
+      'Blue Coral offers monthly managed service packages from 40 to more than 160 hours, covering system health checks, cost reviews and an improvement plan.',
+  },
+  {
+    question: 'Is company data safe when using AI?',
+    answer:
+      'Blue Coral puts the data platform and access rights in place before bringing AI in, on the principle that AI supports the work while people remain accountable.',
+  },
+  {
+    question: 'Why don’t employees use the new system, even after training?',
+    answer:
+      'There are usually two reasons. The system doesn’t fit the way people work day to day. And during rollout, the person showing everyone how it works is not the person colleagues usually turn to when they are stuck. NetIQ and Blue Coral work together precisely to deal with both.',
+  },
+];
+
+const jsonLd = graph([
+  webPageNode(canonicalUrl, title, description, { about: { '@id': BLUE_CORAL_ID }, mentions: [{ '@id': NETIQ_ID }] }),
+  blueCoralNodeEn,
+  ...services.map((s) => serviceNode(canonicalUrl, s.key, s.title, s.text, BLUE_CORAL_ID)),
+  { '@type': 'ProfessionalService', '@id': NETIQ_ID, name: 'NetIQ', email: 'hello@netiq.vn' },
+  breadcrumbNode(canonicalUrl, crumbs),
+  faqNode(canonicalUrl, faqs),
+]);
+---
+
+<PillarLayoutV2 title={title} description={description} canonicalUrl={canonicalUrl} crumbs={crumbs} jsonLd={jsonLd} pillar="bluecoral" titleSuffix="">
+  <section class="wrap grid items-end gap-14 pb-20 pt-12 lg:grid-cols-12 lg:pt-20">
+    <div class="lg:col-span-8" data-reveal>
+      <p class="eyebrow">Blue Coral · Software development and IT outsourcing</p>
+      <h1 class="display mt-5">Software for businesses, from websites to ERP and data platforms</h1>
+      <p class="lead mt-7">
+        Blue Coral is a software development and IT outsourcing brand with more than 30 specialists in Ho Chi Minh City. It builds software, business systems, data platforms and AI applications, and has worked with clients such as VinaCapital, Talentnet, Silverland Hospitality and the digital bank Vikki. When a company needs a new system and a team that will actually use it, Blue Coral and NetIQ work together.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <a class="btn" href="mailto:hello@netiq.vn?subject=Technology%20enquiry">Send an enquiry</a>
+        <a class="link-arrow" href="#services">Four services</a>
+      </div>
+      <p class="mt-4 text-[14px] text-muted">Enquiries are handled through hello@netiq.vn</p>
+    </div>
+    <dl class="grid gap-8 border-t border-line pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0" data-reveal>
+      {stats.map((s) => (
+        <div>
+          <dt class="sr-only">{s.label}</dt>
+          <dd class="stat-value">{s.value}</dd>
+          <dd class="mt-1 text-[15px] text-muted">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="services" class="section wrap" aria-labelledby="services-title">
+    <div class="max-w-[46rem]" data-reveal>
+      <p class="eyebrow">Services</p>
+      <h2 id="services-title" class="h2 mt-4">Four technology services</h2>
+    </div>
+    <div class="mt-14 grid gap-x-10 gap-y-16 sm:grid-cols-2">
+      {services.map((s) => (
+        <article class="flex flex-col" data-reveal>
+          <figure class="figure aspect-[3/2]"><img src={s.image} alt={s.alt} loading="lazy" /></figure>
+          <p class="eyebrow mt-6">{s.en}</p>
+          <h3 class="h3 mt-2 !text-[1.35rem]">{s.title}</h3>
+          <p class="prose-muted mt-3">{s.text}</p>
+          <p class="mt-3 text-[15px] italic text-muted">{s.example}</p>
+          <a class="link-arrow mt-5" href={s.href}>Learn more</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="tint" aria-labelledby="why">
+    <div class="wrap py-24 sm:py-28">
+      <div class="max-w-[50rem]" data-reveal>
+        <p class="eyebrow">NetIQ × Blue Coral</p>
+        <h2 id="why" class="h2 mt-4">Building the system is only half the job</h2>
+        <p class="prose-muted mt-5">It is a familiar story: the system works, the training is done, and a few months later everyone is back on their old Excel files. The problem is rarely the code. More often the system doesn’t fit how people work, and during rollout nobody noticed who in each team colleagues actually go to for help. NetIQ understands the people side and how change spreads through an organization; Blue Coral builds the system. For projects that need both, the two brands work to a single process and you have one point of contact.</p>
+      </div>
+      <ol class="mt-14 grid gap-10 md:grid-cols-3">
+        {flow.map((f, i) => (
+          <li class="item !border-ink/15" data-reveal>
+            <span class="item-num">{i + 1}</span>
+            <p class="mt-3 text-[13px] font-medium text-muted">{f.who}</p>
+            <h3 class="h3 mt-1">{f.title}</h3>
+            <p class="prose-muted mt-2 text-[15.5px]">{f.text}</p>
+          </li>
+        ))}
+      </ol>
+      <a class="link-arrow mt-12" href="/en/netiq/">About NetIQ</a>
+    </div>
+  </section>
+
+  <section class="section wrap section-grid !border-t-0" aria-labelledby="approach">
+    <div class="label" data-reveal>
+      <p class="eyebrow">How we work</p>
+      <h2 id="approach" class="h2 mt-4">AI starts with your data</h2>
+    </div>
+    <div class="body grid gap-x-12 gap-y-10 sm:grid-cols-2">
+      {howTheyWork.map((item) => (
+        <div class="item" data-reveal>
+          <h3 class="h3">{item.q}</h3>
+          <p class="prose-muted mt-3">{item.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap section-grid" aria-labelledby="clients">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Clients</p>
+      <h2 id="clients" class="h2 mt-4">Clients who have trusted Blue Coral</h2>
+    </div>
+    <div class="body" data-reveal>
+      <ul class="border-t border-line">
+        {projects.map((p) => (
+          <li class="grid gap-2 border-b border-line py-7 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-8">
+            <div>
+              <p class="text-[1.2rem] font-medium">{p.client}</p>
+              <p class="eyebrow mt-1">{p.kind}</p>
+            </div>
+            <p class="prose-muted">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-7 text-[15px] text-muted">Blue Coral has also had the pleasure of working with {otherClients}.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="principle">
+    <div class="wrap py-24 sm:py-32" data-reveal>
+      <p class="eyebrow">Our principle for AI</p>
+      <h2 id="principle" class="display mt-5 max-w-[18ch] !text-[clamp(2.2rem,5vw,4.2rem)]">AI supports the work. People stay accountable.</h2>
+      <p class="lead mt-7">This is the principle Blue Coral follows when bringing AI into a business, and it is how NetIQ talks about AI in its training programs too.</p>
+    </div>
+  </section>
+
+  <section class="section wrap section-grid !border-t-0" aria-labelledby="faq">
+    <div class="label" data-reveal>
+      <p class="eyebrow">Frequently asked questions</p>
+      <h2 id="faq" class="h2 mt-4">Before you start a project</h2>
+    </div>
+    <div class="body faq border-t border-line" data-reveal>
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary><h3 class="h3">{f.question}</h3></summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap pb-28" aria-labelledby="cta">
+    <div class="max-w-[52rem]" data-reveal>
+      <h2 id="cta" class="display !text-[clamp(2.2rem,5vw,4rem)]">Tell us what you need</h2>
+      <p class="lead mt-6">Send a short description of the system you need, the data you already have and your ideal timeline. You’ll hear back through NetIQ, and the Blue Coral team joins in when the project calls for it.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <a class="btn" href="mailto:hello@netiq.vn?subject=Technology%20enquiry">Send an enquiry</a>
+        <span class="text-[15px] text-muted">hello@netiq.vn</span>
+      </div>
+    </div>
+  </section>
+</PillarLayoutV2>

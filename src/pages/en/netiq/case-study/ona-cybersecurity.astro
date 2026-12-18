@@ -1,0 +1,84 @@
+---
+import SubPageV2 from '../../../../components/SubPageV2.astro';
+import { NETIQ_ID, PERSON_ID, SITE, type FaqItem } from '../../../../data/schema-pillars';
+
+const canonicalUrl = '/en/netiq/case-study/ona-cybersecurity/';
+const title = 'Case study: choosing 50 cybersecurity Champions with organizational network analysis';
+const description =
+  'A construction and interior fit-out contractor used ONA to choose 50 cybersecurity Champions. Two-way exchanges rose by up to 1,067%, and reliance on a small group fell by up to 44.5%.';
+
+const questions = [
+  { title: 'Who has influence?', text: 'Colleagues are more likely to follow advice from people in informal roles than from an announcement.' },
+  { title: 'Which way does information flow?', text: 'Everyday relationships show how new knowledge and habits are going to spread.' },
+  { title: 'Where are the bottlenecks?', text: 'Some departments are barely connected to the rest, which makes sharing information and working together harder.' },
+  { title: 'Who should we start with?', text: 'Pick people who can pass on knowledge and are happy to support their colleagues.' },
+];
+
+const steps = [
+  { title: 'Map the relationships', text: 'Survey more than 300 office staff: who people ask about cybersecurity, and who shapes how their colleagues work.' },
+  { title: 'Compare several kinds of relationship', text: 'Each kind of relationship (advice, technical support, influence on behavior) gets its own map so they can be compared.' },
+  { title: 'Choose 50 Champions', text: 'Combine how often people are asked for advice, how connected they are and their ties to other influential people, using NetIQ’s own scoring.' },
+  { title: 'Roll out and measure again', text: 'The program ran through the Champions, and NetIQ then measured the network several times to see what had changed.' },
+];
+
+const results = [
+  { title: 'Two-way exchanges', tag: '+256% · +1,067% · +100%', text: 'In the cybersecurity advice network, the technical support network and the behavioral influence network respectively.' },
+  { title: 'Reliance on a small group', tag: '−44.5% · −42.2% · −31.6%', text: 'In the advice, technical support and behavioral influence networks respectively. Employees now have more people to ask when a go-to person is away.' },
+  { title: 'Cybersecurity awareness', tag: 'Rising across measurements', text: 'Colleagues connected to a Champion improved steadily from one measurement to the next.' },
+];
+
+const networks = [
+  { title: 'Before the program', text: 'Two IT contacts handled most of the exchanges. Many departments were barely connected to each other, and information struggled to reach the less connected groups.', image: '/images/tu-van/case-study/network-before.jpg', imageAlt: 'The cybersecurity advice network before the program, clustered around two IT contacts' },
+  { title: 'After the program', text: 'Many departments now have someone on hand to help. Exchanges flow along more paths, and there are more connections between departments.', image: '/images/tu-van/case-study/network-after.jpg', imageAlt: 'The cybersecurity advice network after the program, with support contacts spread across departments' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Who is the company in this case study?', answer: 'A construction and interior fit-out contractor in Vietnam, with more than 300 office staff, over 1,000 technical workers, two offices and three factories. The company’s name is kept confidential.' },
+  { question: 'How do you know the results came from the Champions?', answer: 'NetIQ separated two possibilities: that Champions were already linked to highly aware people from the start, or that Champions helped colleagues improve. The data did not support the first, and colleagues connected to Champions improved across the measurements.' },
+  { question: 'What predicts who will be influential?', answer: 'The strongest predictor is being sought out by colleagues for advice. Being in the same department, or slightly more senior or longer-serving, also makes advice easier to accept.' },
+];
+
+const article = {
+  '@type': 'Article',
+  '@id': `${SITE}${canonicalUrl}#article`,
+  headline: title,
+  description,
+  inLanguage: 'en',
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': NETIQ_ID },
+  about: { '@id': NETIQ_ID },
+  image: `${SITE}/images/tu-van/case-study/network-after.jpg`,
+  mainEntityOfPage: `${SITE}${canonicalUrl}`,
+};
+---
+
+<SubPageV2
+  pillar="netiq"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'NetIQ', path: '/en/netiq/' }}
+  crumbTitle="Cybersecurity case study"
+  hero={{
+    eyebrow: 'Case study · ONA and cybersecurity',
+    title: 'Every cybersecurity question ended up with the same two people',
+    lead: 'A construction and interior fit-out contractor in Vietnam has more than 300 office staff, over 1,000 technical workers, two offices and three factories. The company wanted its people to be more careful about cybersecurity, but every question landed on two people in IT. NetIQ used organizational network analysis (ONA) to find people who could share that load.',
+    image: '/images/tu-van/case-study/network-before.jpg',
+    imageAlt: 'The cybersecurity advice network before the program',
+  }}
+  sections={[
+    { id: 'challenge', eyebrow: 'The challenge', title: 'Who will cybersecurity know-how spread through?', layout: 'grid', items: questions },
+    { id: 'approach', eyebrow: 'Approach', title: 'Map the network, choose Champions, measure again', layout: 'steps', items: steps },
+    { id: 'networks', eyebrow: 'How the network changed', title: 'Before and after the program', layout: 'cards', imageAspect: 'aspect-square', items: networks },
+    { id: 'results', eyebrow: 'Measured results', title: 'More exchanges, less reliance on a few contacts', layout: 'rows', items: results },
+    { id: 'verification', eyebrow: 'Checking the result', title: 'Was it really the Champions?', layout: 'prose', paragraphs: [
+      'One possibility had to be ruled out: perhaps the Champions were simply people who were already highly aware, surrounded by others just like them. In that case, the good numbers would say nothing about the program.',
+      'NetIQ tracked awareness over several measurements and separated these two possibilities. The data showed no sign that Champions favored people who were already highly aware. Instead, Champions shared more knowledge, and the colleagues connected to them improved steadily over time.',
+    ], links: [['Measuring change by comparing the network before and after', '/en/insights/measuring-change-before-after/'], ['AI Champion programs', '/en/netiq/ai-champion/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="About this case study"
+  closing={{ title: 'Is your organization relying on just a few people?', text: 'Send us a few lines about the program you want to roll out. NetIQ will talk you through how to find the right people to spread it.', label: 'Talk to NetIQ', subject: 'ONA case study' }}
+  schemaNodes={[article]}
+  webPageExtra={{ about: { '@id': NETIQ_ID } }}
+/>

@@ -1,0 +1,52 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { BLUE_CORAL_ID, serviceNode, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/blue-coral/data-integration/';
+const title = 'Data integration and enterprise data platforms';
+const description =
+  'Blue Coral connects scattered systems into one governed data platform, so every department works from the same definitions. Send enquiries to hello@netiq.vn.';
+
+const items = [
+  { title: 'Bring the data together', text: 'Sales, accounting, HR and inventory often live in different software. Blue Coral connects them to a shared platform.' },
+  { title: 'One way to calculate the numbers', text: 'Revenue, customers and stock are defined once, so reports from different departments finally match.' },
+  { title: 'Data quality', text: 'Catch duplicates, gaps and errors as data comes in, instead of fixing them by hand in the report file.' },
+  { title: 'Access rights', text: 'Everyone sees exactly the data they need. This is also the foundation for bringing in AI later.', href: '/en/blue-coral/ai-platforms/', linkLabel: 'AI platforms and applications' },
+];
+
+const projects = [
+  { title: 'VinaCapital', tag: 'Data platform', text: 'A data platform for one of Vietnam’s leading investment management and real estate development companies.' },
+  { title: 'Yoshita ERP', tag: 'Business system', text: 'Sales, finance, HR and inventory in a single system, connected to point-of-sale (POS) terminals.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Why do reports from different departments never match?', answer: 'Because each department pulls data from a different system and calculates it a different way. Integrating the data and agreeing on shared definitions fixes the root of the problem.' },
+  { question: 'Do we have to replace all our existing software?', answer: 'Usually not. The data platform reads from the systems you already have; any software that does need replacing is discussed separately.' },
+  { question: 'Which clients has Blue Coral worked with on data?', answer: 'Blue Coral has had the pleasure of building a data platform with VinaCapital and an ERP system with Yoshita.' },
+];
+---
+
+<SubPageV2
+  pillar="bluecoral"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Blue Coral', path: '/en/blue-coral/' }}
+  crumbTitle="Data integration"
+  hero={{
+    eyebrow: 'Blue Coral · Data integration and data platforms',
+    title: 'When every department reports a different revenue figure',
+    lead: 'Blue Coral connects scattered systems into one governed data platform. Departments share the same way of calculating the numbers, and reporting, analytics and AI all read from the same source.',
+    image: '/images/tu-van/software-data-platforms-720x480.jpg',
+    imageAlt: 'An enterprise data dashboard',
+  }}
+  sections={[
+    { id: 'services', eyebrow: 'Services', title: 'What data integration covers', layout: 'grid', items },
+    { id: 'clients', eyebrow: 'Clients', title: 'Clients who have trusted Blue Coral', layout: 'rows', items: projects },
+  ]}
+  faqs={faqs}
+  faqTitle="About data integration"
+  closing={{ title: 'How many places does your data live in?', text: 'Send a short description of the systems you use and the reports you need. You’ll hear back through NetIQ.', label: 'Send an enquiry', subject: 'Data integration' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Data integration and enterprise data platforms', description, BLUE_CORAL_ID)]}
+  webPageExtra={{ about: { '@id': BLUE_CORAL_ID } }}
+/>

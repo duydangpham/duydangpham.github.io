@@ -20,9 +20,7 @@ const publications = defineCollection({
   }),
 });
 
-const posts = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
-  schema: z.object({
+const postSchema = z.object({
     title: z.string(),
     date: z.date(),
     updatedDate: z.date().optional(),
@@ -37,23 +35,43 @@ const posts = defineCollection({
     lang: z.enum(['en', 'vi']).default('vi'),
     listed: z.boolean().default(true),
     changeManagementOrder: z.number().int().positive().optional(),
-  }),
+  });
+
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
+  schema: postSchema,
 });
 
-const ona = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/ona' }),
-  schema: z.object({
+// Bản tiếng Anh của bài Góc nhìn (đường dẫn /en/insights/...).
+const postsEn = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/en/posts' }),
+  schema: postSchema,
+});
+
+const onaSchema = z.object({
     title: z.string(),
     description: z.string(),
     level: z.enum(['network', 'subgroup', 'node']),
     order: z.number().int().positive(),
     published: z.date(),
     image: z.string().startsWith('/images/ona-series/'),
-  }),
+  });
+
+const ona = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/ona' }),
+  schema: onaSchema,
+});
+
+// Bản tiếng Anh của series khái niệm ONA (đường dẫn /en/concepts/ona/...).
+const onaEn = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/en/ona' }),
+  schema: onaSchema,
 });
 
 export const collections = {
   publications,
   posts,
+  postsEn,
   ona,
+  onaEn,
 };

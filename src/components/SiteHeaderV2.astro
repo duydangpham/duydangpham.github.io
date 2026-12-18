@@ -1,18 +1,27 @@
 ---
 // Header v2 dùng chung (CSS thuần, scoped) cho mọi trang.
-import { navV2, activeNavHref, isCurrent } from './SiteNavV2';
+import { getNav, activeNavHref, isCurrent } from './SiteNavV2';
+import { alternatePath, langFromPath } from '../i18n/routes';
 
 interface Props {
   currentPath: string;
 }
 const { currentPath } = Astro.props;
 const active = activeNavHref(currentPath);
+const lang = langFromPath(currentPath);
+const navV2 = getNav(lang);
+const home = lang === 'en' ? '/en/' : '/';
+const otherLang = lang === 'en' ? 'vi' : 'en';
+const switchHref = alternatePath(currentPath) ?? (otherLang === 'en' ? '/en/' : '/');
+const t = lang === 'en'
+  ? { nav: 'Main menu', overview: 'Overview:', switchLabel: 'Đọc bằng tiếng Việt', switchText: 'VI' }
+  : { nav: 'Menu chính', overview: 'Tổng quan', switchLabel: 'Read in English', switchText: 'EN' };
 ---
 
 <header class="v2h">
   <div class="v2h__inner">
-    <a href="/" class="v2h__brand">Dr. Duy Đặng</a>
-    <nav aria-label="Menu chính" class="v2h__desktop">
+    <a href={home} class="v2h__brand">{lang === 'en' ? 'Dr. Duy Dang' : 'Dr. Duy Đặng'}</a>
+    <nav aria-label={t.nav} class="v2h__desktop">
       <ul>
         {navV2.map((item) => (
           <li class:list={{ 'v2h__item--sub': !!item.children }}>
@@ -22,7 +31,7 @@ const active = activeNavHref(currentPath);
             {item.children && (
               <div class="v2h__drop">
                 <ul>
-                  <li><a href={item.href} class="v2h__droplink v2h__droplink--parent">Tổng quan {item.label}</a></li>
+                  <li><a href={item.href} class="v2h__droplink v2h__droplink--parent">{t.overview} {item.label}</a></li>
                   {item.children.map((c) => (
                     <li><a href={c.href} class:list={['v2h__droplink', { 'is-active': isCurrent(currentPath, c.href) }]} aria-current={isCurrent(currentPath, c.href) ? 'page' : undefined}>{c.label}</a></li>
                   ))}
@@ -31,11 +40,14 @@ const active = activeNavHref(currentPath);
             )}
           </li>
         ))}
+        <li><a href={switchHref} class="v2h__lang" hreflang={otherLang} lang={otherLang} aria-label={t.switchLabel} title={t.switchLabel}>{t.switchText}</a></li>
       </ul>
     </nav>
+    <div class="v2h__mobilebar">
+    <a href={switchHref} class="v2h__lang" hreflang={otherLang} lang={otherLang} aria-label={t.switchLabel} title={t.switchLabel}>{t.switchText}</a>
     <details class="v2h__mobile">
       <summary>Menu <span aria-hidden="true">+</span></summary>
-      <nav aria-label="Menu chính" class="v2h__panel">
+      <nav aria-label={t.nav} class="v2h__panel">
         <ul>
           {navV2.map((item) => (
             <li>
@@ -52,6 +64,7 @@ const active = activeNavHref(currentPath);
         </ul>
       </nav>
     </details>
+    </div>
   </div>
 </header>
 
@@ -126,8 +139,15 @@ const active = activeNavHref(currentPath);
   .v2h__panel .v2h__sub a.is-active { color: #17130f; }
   .v2h__panel { max-height: calc(100vh - 6rem); overflow-y: auto; }
   @media (prefers-reduced-motion: reduce) { .v2h__drop, .v2h__caret { transition: none; } }
+  .v2h__mobilebar { display: flex; align-items: center; gap: 1.25rem; }
+  .v2h__lang {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; height: 1.75rem; padding: 0 0.5rem;
+    border: 1px solid #e6e1da; border-radius: 999px; color: #17130f; font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; transition: border-color 0.2s;
+  }
+  .v2h__lang:hover, .v2h__lang:focus-visible { border-color: #17130f; }
   @media (min-width: 1024px) {
     .v2h__desktop { display: block; }
-    .v2h__mobile { display: none; }
+    .v2h__mobilebar { display: none; }
   }
 </style>

@@ -4,6 +4,7 @@
 import '../styles/pillars-v2.css';
 import SiteHeaderV2 from '../components/SiteHeaderV2.astro';
 import SiteFooterV2 from '../components/SiteFooterV2.astro';
+import { langFromPath, pagePair } from '../i18n/routes';
 
 export interface Crumb {
   title: string;
@@ -38,6 +39,12 @@ const canonicalAbsolute = new URL(canonicalUrl, site).toString();
 const currentPath = new URL(canonicalAbsolute).pathname;
 const fullTitle = `${title}${titleSuffix}`;
 const resolvedOgImage = new URL(ogImage, site).toString();
+const lang = langFromPath(currentPath);
+const en = lang === 'en';
+const pair = pagePair(currentPath);
+const hreflangs = pair.vi && pair.en
+  ? [['vi', pair.vi], ['en', pair.en], ['x-default', pair.vi]].map(([code, path]) => [code, new URL(path!, site).toString()])
+  : [];
 const GA_MEASUREMENT_ID = 'G-C8WPJ7CPWS';
 const shouldLoadAnalytics = import.meta.env.PROD;
 
@@ -45,7 +52,7 @@ const shouldLoadAnalytics = import.meta.env.PROD;
 ---
 
 <!doctype html>
-<html lang="vi" data-pillar={pillar}>
+<html lang={lang} data-pillar={pillar}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -56,12 +63,13 @@ const shouldLoadAnalytics = import.meta.env.PROD;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalAbsolute} />
+    {hreflangs.map(([code, href]) => <link rel="alternate" hreflang={code} href={href} />)}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalAbsolute} />
     <meta property="og:image" content={resolvedOgImage} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:locale" content={en ? 'en_US' : 'vi_VN'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -84,13 +92,13 @@ const shouldLoadAnalytics = import.meta.env.PROD;
     <link rel="sitemap" href="/sitemap.xml" />
   </head>
   <body>
-    <a href="#noi-dung" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">Bỏ qua để đến nội dung</a>
+    <a href="#noi-dung" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">{en ? 'Skip to content' : 'Bỏ qua để đến nội dung'}</a>
 
     <SiteHeaderV2 currentPath={currentPath} />
 
-    <nav aria-label="Đường dẫn" class="wrap pt-6 text-[13px] text-muted">
+    <nav aria-label={en ? 'Breadcrumb' : 'Đường dẫn'} class="wrap pt-6 text-[13px] text-muted">
       <ol class="flex flex-wrap gap-2">
-        <li><a href="/" class="hover:text-ink">Trang chủ</a></li>
+        <li><a href={en ? '/en/' : '/'} class="hover:text-ink">{en ? 'Home' : 'Trang chủ'}</a></li>
         {crumbs.map((crumb, index) => (
           <li class="flex gap-2">
             <span aria-hidden="true">/</span>

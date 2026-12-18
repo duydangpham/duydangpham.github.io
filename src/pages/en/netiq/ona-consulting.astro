@@ -1,0 +1,78 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { NETIQ_ID, serviceNode, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/netiq/ona-consulting/';
+const title = 'Organizational network analysis (ONA) consulting for change management';
+const description =
+  'NetIQ maps the relationships inside your company to choose who should lead a change, find collaboration bottlenecks and measure whether the change has taken hold.';
+
+const situations = [
+  { tag: 'Digital transformation', title: 'Rolling out a new system', text: 'New software only gets used when someone in each team is willing to show their colleagues how. ONA tells you who those people are and where they sit.', href: '/en/insights/ona-for-change-management/', linkLabel: 'ONA for change management' },
+  { tag: 'Choosing who leads', title: 'Choosing change agents', text: 'Lists nominated by managers usually miss the people colleagues actually turn to. ONA chooses with data, not gut feel.', href: '/en/insights/choosing-change-agents/', linkLabel: 'Why nomination lists miss people' },
+  { tag: 'Resistance', title: 'When a change meets quiet pushback', text: 'Skepticism travels through relationships like any other information. ONA shows who it is passing through, so you can talk to the right people at the right time.', href: '/en/insights/resistance-to-change-networks/', linkLabel: 'Who does resistance spread through?' },
+  { tag: 'Mergers and restructuring', title: 'Keeping the connections that aren’t on the chart', text: 'Some people quietly link two departments together. Cut their role by mistake in a restructure and work slows down, and nobody can quite say why.', href: '/en/insights/mergers-restructuring-ona/', linkLabel: 'ONA in mergers and restructuring' },
+  { tag: 'Collaboration', title: 'Departments working in silos', text: 'The network map shows which teams keep to themselves, who is single-handedly linking groups together, and where new lines of communication would help most.', href: '/en/insights/informal-organization/', linkLabel: 'The informal organization' },
+  { tag: 'Measuring results', title: 'Knowing whether the change has stuck', text: 'Measure the network before and after the program, three to six months apart, to see whether people talk to each other more and whether the organization relies less on a handful of people.', href: '/en/insights/measuring-change-before-after/', linkLabel: 'Measuring change before and after' },
+];
+
+const deliverables = [
+  { title: 'Network map', text: 'A picture of who asks whom for advice, who trusts whom and who works with whom, broken down by department and location.' },
+  { title: 'Change leaders', text: 'The people colleagues go to most and the people who link groups together, with the role that suits each of them.' },
+  { title: 'Bottlenecks and risks', text: 'Poorly connected groups, go-to people whose absence would hit a whole team, and the places where information tends to get stuck.' },
+  { title: 'Rollout recommendations', text: 'Which group to start with, who should talk to whom and when to measure again, all tied to the change goal agreed at the start.' },
+];
+
+const steps = [
+  { title: 'Clarify the goal', text: 'Agree with leadership on what needs to change and which questions the ONA must answer.' },
+  { title: 'Map the network', text: 'A short survey on who each person goes to for advice and who they trust. One measurement takes about a month of work.' },
+  { title: 'Analyze and recommend', text: 'Choose metrics for the problem at hand, then walk department heads through the results and the rollout plan.' },
+  { title: 'Measure again', text: 'Three to six months later, measure a second time and compare with the first to see how far the change has come.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'What does NetIQ’s ONA consulting include?', answer: 'The whole process, from survey design and data collection to analysis, recommendations and a follow-up measurement after the intervention. You receive a network map, a list of change leaders, the bottlenecks to watch and a rollout plan.' },
+  { question: 'How big does a company need to be for ONA?', answer: 'ONA works best in organizations with 50 or more employees. For companies with fewer than 50 people, NetIQ offers in-depth advisory based on qualitative research, such as interviews and observation.' },
+  { question: 'How long does an ONA project take?', answer: 'A single network snapshot takes about a month of work. If you want to measure change, a second measurement follows three to six months later.' },
+  { question: 'What do employees need to do?', answer: 'Each person answers a short survey about who they usually go to for advice, who they trust and who they work with.' },
+  { question: 'How is employee data protected?', answer: 'Data is stored and secured in line with the regulations of the country where the client operates. For companies in Vietnam, that means the current personal data protection regulations.' },
+  { question: 'How is ONA different from an employee engagement survey?', answer: 'An engagement survey asks each person how they feel. ONA asks each person who they turn to, then combines the answers into a map of the whole organization, so you can see where influence actually sits.' },
+];
+---
+
+<SubPageV2
+  pillar="netiq"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'NetIQ', path: '/en/netiq/' }}
+  crumbTitle="ONA consulting"
+  hero={{
+    eyebrow: 'NetIQ · ONA consulting',
+    title: 'Know who brings the rest of the organization along, before the change begins',
+    lead: 'Organizational network analysis (ONA) measures who employees go to for advice, who they trust and who they work with. NetIQ uses that data to choose who leads, find the bottlenecks and measure how far the change has spread. Best suited to companies with 50 or more employees.',
+    image: '/images/tu-van/hero-ona-network-720x900.jpg',
+    imageAlt: 'A map of the relationships inside an organization',
+  }}
+  sections={[
+    { id: 'situations', eyebrow: 'When you need ONA', title: 'Six situations companies often face', layout: 'grid', items: situations },
+    { id: 'results', eyebrow: 'What you get', title: 'What an ONA project delivers', intro: 'Every result is calculated from employees’ own answers, so it doesn’t hinge on the impressions of a few managers.', layout: 'rows', items: deliverables },
+    { id: 'process', eyebrow: 'Process', title: 'Four steps, about a month per measurement', layout: 'steps', items: steps },
+    { id: 'data-security', eyebrow: 'Data', title: 'Keeping employee data safe', layout: 'prose', paragraphs: [
+      'Network data describes relationships between people, so it needs careful handling. NetIQ stores and secures employee data in line with the regulations of the country where the client operates.',
+      'How the data will be used, and who gets to see the results, is agreed with the client before the survey goes out.',
+    ] },
+  ]}
+  band={{
+    eyebrow: 'Case study',
+    title: '50 cybersecurity Champions, chosen with network data',
+    text: 'At a construction and interior fit-out contractor, every cybersecurity question ended up with the same two people in IT. After the program, two-way exchanges in the cybersecurity advice network rose by 256%.',
+    href: '/en/netiq/case-study/ona-cybersecurity/',
+    linkLabel: 'Read the case study',
+  }}
+  faqs={faqs}
+  faqTitle="Before you start an ONA"
+  closing={{ title: 'Where is your change program getting stuck?', text: 'Send us a few lines about your organization and what you want to change. NetIQ will get back to you to talk through the right approach.', label: 'Talk to NetIQ', subject: 'ONA consulting' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Organizational network analysis (ONA) consulting', description, NETIQ_ID)]}
+  webPageExtra={{ about: { '@id': NETIQ_ID } }}
+/>

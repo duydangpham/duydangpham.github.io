@@ -5,7 +5,7 @@ import Head from '../components/Head.astro';
 import SiteHeaderV2 from '../components/SiteHeaderV2.astro';
 import SiteFooterV2 from '../components/SiteFooterV2.astro';
 import ResourceBreadcrumbs from '../components/ResourceBreadcrumbs.astro';
-import en from '../i18n/en';
+import { langFromPath } from '../i18n/routes';
 
 interface Props {
   title: string;
@@ -23,14 +23,12 @@ const {
   title,
   seoTitle,
   description,
-  lang = 'en',
   canonicalUrl,
   jsonLd,
   ogImage,
   ogType,
 } = Astro.props;
 
-const ui = en;
 const siteOrigin = Astro.site ?? new URL('https://drduydangpham.com');
 const toCanonicalUrl = (url: string) => {
   const absoluteUrl = new URL(url, siteOrigin);
@@ -43,6 +41,7 @@ const toCanonicalUrl = (url: string) => {
 };
 const canonicalAbsolute = toCanonicalUrl(canonicalUrl);
 const currentPath = new URL(canonicalAbsolute).pathname;
+const lang = Astro.props.lang ?? langFromPath(currentPath);
 const keepLegacyLayout = false;
 ---
 
@@ -64,7 +63,7 @@ const keepLegacyLayout = false;
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">{ui.skipToContent}</a>
+    <a class="skip-link" href="#main-content">{lang === 'en' ? 'Skip to main content' : 'Bỏ qua để đến nội dung'}</a>
     <div class="site-shell">
       <SiteHeaderV2 currentPath={currentPath} />
       <main id="main-content" class="site-main" data-v2-skip={keepLegacyLayout ? '' : undefined}>

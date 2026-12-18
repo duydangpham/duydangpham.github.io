@@ -1,0 +1,52 @@
+---
+import SubPageV2 from '../../../components/SubPageV2.astro';
+import { BLUE_CORAL_ID, serviceNode, type FaqItem } from '../../../data/schema-pillars';
+
+const canonicalUrl = '/en/blue-coral/it-outsourcing/';
+const title = 'IT outsourcing: outsourced development and system operations';
+const description =
+  'Blue Coral’s monthly managed service, from 40 to more than 160 hours: system health checks, cost reviews and an improvement plan. Send enquiries to hello@netiq.vn.';
+
+const when = [
+  { title: 'Outsource when', text: 'Your systems need to run reliably but there isn’t enough work to justify a dedicated technical team, or you need extra hands for a short period.' },
+  { title: 'While you build an in-house team', text: 'If software is your core product and you want your own team, Blue Coral helps you get going quickly, works alongside your team and hands over gradually.' },
+];
+
+const monthly = [
+  { title: 'System health checks', text: 'Keeping an eye on how the system is running, handling incidents and applying regular updates.' },
+  { title: 'Cost reviews', text: 'Reviewing infrastructure and service costs every month, so you never pay for what you don’t use.' },
+  { title: 'Improvement plan', text: 'Agreeing on next month’s work, based on your priorities.' },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'How many hours does the monthly package include?', answer: 'From 40 to more than 160 hours a month, depending on the size of the system and how much change you need.' },
+  { question: 'Will Blue Coral run a system someone else built?', answer: 'Send a description of your current system to hello@netiq.vn. Blue Coral will review the source code, infrastructure and documentation before making a proposal.' },
+  { question: 'How is this different from hiring a freelance developer?', answer: 'The managed service comes with regular check-ups, cost reviews and a monthly improvement plan, so your system never depends on a single person.' },
+];
+---
+
+<SubPageV2
+  pillar="bluecoral"
+  canonicalUrl={canonicalUrl}
+  title={title}
+  description={description}
+  parent={{ title: 'Blue Coral', path: '/en/blue-coral/' }}
+  crumbTitle="IT outsourcing"
+  hero={{
+    eyebrow: 'Blue Coral · IT outsourcing',
+    title: 'Someone looking after your systems every month, without hiring a tech team',
+    lead: 'Blue Coral develops and runs systems on a monthly package of 40 to more than 160 hours. Every month includes a system health check, a cost review and a plan for what comes next.',
+    image: '/images/tu-van/software-digital-platforms-720x480.jpg',
+    imageAlt: 'A system operations monitoring screen',
+  }}
+  sections={[
+    { id: 'when', eyebrow: 'Options', title: 'Fully outsourced, or alongside your own team?', layout: 'grid', items: when },
+    { id: 'monthly', eyebrow: 'Managed service', title: 'What Blue Coral does each month', layout: 'rows', items: monthly },
+    { id: 'related', eyebrow: 'See also', title: 'Related services', layout: 'links', links: [['Custom software development', '/en/blue-coral/software-development/'], ['Data integration and data platforms', '/en/blue-coral/data-integration/']] },
+  ]}
+  faqs={faqs}
+  faqTitle="About the managed service"
+  closing={{ title: 'Who is looking after your systems today?', text: 'Send a short description of your system and the work it needs each month. You’ll hear back through NetIQ.', label: 'Send an enquiry', subject: 'IT outsourcing' }}
+  schemaNodes={[serviceNode(canonicalUrl, 'service', 'Outsourced development and system operations (IT outsourcing)', description, BLUE_CORAL_ID)]}
+  webPageExtra={{ about: { '@id': BLUE_CORAL_ID } }}
+/>
