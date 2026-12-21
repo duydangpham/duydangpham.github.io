@@ -17,6 +17,16 @@ Nếu email lỗi (ví dụ hết hạn mức trong ngày), dòng trong Sheet v�
 
 Khi sửa `Code.gs` sau này: **Triển khai → Quản lý triển khai → sửa (bút chì) → Phiên bản: Phiên bản mới**, để giữ nguyên URL.
 
+## Chống spam
+
+- Bắt buộc: tên, số điện thoại hợp lệ (số Việt Nam bắt đầu bằng 0, hoặc số quốc tế có dấu +), và yêu cầu dài ít nhất 10 ký tự. Website và script đều kiểm tra.
+- Ô bẫy ẩn (honeypot) và thời gian điền tối thiểu 3 giây: bot bị loại mà không biết mình bị chặn.
+- Yêu cầu chứa hơn 2 đường link bị bỏ qua.
+- Mỗi số điện thoại chỉ gửi được 1 yêu cầu trong 10 phút; mỗi trình duyệt phải đợi 2 phút giữa hai lần gửi.
+- Tối đa 20 yêu cầu mỗi giờ cho toàn bộ form, để không ai làm cạn hạn mức email trong ngày.
+
+Các ngưỡng nằm ở đầu `Code.gs` (`MIN_FILL_MS`, `PHONE_COOLDOWN_S`, `MAX_PER_HOUR`, `MAX_LINKS`).
+
 ## Hạn mức
 
 Email gửi bằng Apps Script: 100 người nhận/ngày với tài khoản Gmail cá nhân, 1.500/ngày với Google Workspace.

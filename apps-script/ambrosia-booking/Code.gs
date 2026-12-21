@@ -5,6 +5,10 @@
  *   1. appended as a row to the "Bookings" sheet (kept permanently), and
  *   2. emailed to BOOKING_EMAIL with the subject "[Duy] Booking DUY-YYMMDD-XXXX · Name".
  *
+ * Anti-spam (see doPost): honeypot field, minimum fill time, required + validated fields,
+ * too many links, one booking per phone number per 10 minutes, and an hourly cap on emails.
+ * Spam that trips the silent checks gets a normal "ok" reply so bots do not learn to adapt.
+ *
  * Setup: see README.md in this folder.
  */
 
@@ -14,6 +18,10 @@ const SHEET_NAME = 'Bookings';
 const TIMEZONE = 'Asia/Ho_Chi_Minh';
 const HEADERS = ['Thời gian', 'Mã booking', 'Tên', 'Số điện thoại', 'Email', 'Yêu cầu', 'Trang gửi', 'Email đã gửi'];
 const ID_PATTERN = /^DUY-\d{6}-[A-Z0-9]{4}$/;
+const MIN_FILL_MS = 3000; // people need more than 3 seconds to fill the form
+const PHONE_COOLDOWN_S = 10 * 60; // same phone number: one booking per 10 minutes
+const MAX_PER_HOUR = 20; // all bookings: at most 20 per hour (protects the daily email quota)
+const MAX_LINKS = 2;
 
 /** Run once from the editor to create the sheet header and grant permissions. */
 function setup() {
@@ -23,16 +31,30 @@ function setup() {
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
-  if (p._gotcha) return json_({ ok: true }); // honeypot: bots fill this hidden field
+  const id = ID_PATTERN.test(p.booking_id || '') ? p.booking_id : makeId_();
+  const silentOk = json_({ ok: true, id });
+
+  // 1. Honeypot: a hidden field that only bots fill in.
+  if (p._gotcha) return silentOk;
+  // 2. Too fast: bots submit instantly. Missing "elapsed" also means the request did not come from the form.
+  const elapsed = Number(p.elapsed);
+  if (!(elapsed >= MIN_FILL_MS)) return silentOk;
 
   const name = clean_(p.preferred_name, 120);
   const phone = clean_(p.phone, 40);
   const email = clean_(p.email, 120);
   const request = clean_(p.request, 4000);
   const page = clean_(p.page, 300);
-  if (!name || (!phone && !email)) return json_({ ok: false, error: 'missing_fields' });
+  // 3. Required fields: name, a valid phone number and a request of at least 10 characters.
+  if (!name || !phoneOk_(phone) || request.length < 10) return json_({ ok: false, error: 'missing_fields' });
+  // 4. Link spam.
+  if ((request.match(/https?:\/\/|www\./gi) || []).length > MAX_LINKS) return silentOk;
 
-  const id = ID_PATTERN.test(p.booking_id || '') ? p.booking_id : makeId_();
+  // 5. Same phone number again within 10 minutes: treat as a duplicate.
+  const cache = CacheService.getScriptCache();
+  const phoneKey = 'phone:' + phone.replace(/\D/g, '');
+  if (cache.get(phoneKey)) return silentOk;
+
   const subject = `${SUBJECT_TAG} Booking ${id} · ${name}`;
   const now = new Date();
 
@@ -40,8 +62,16 @@ function doPost(e) {
   lock.waitLock(20000);
   let row;
   try {
+    // 6. Hourly cap on all bookings, so a flood cannot use up the email quota.
+    const hourKey = 'hour:' + Utilities.formatDate(now, TIMEZONE, 'yyyyMMddHH');
+    const count = Number(cache.get(hourKey) || 0);
+    if (count >= MAX_PER_HOUR) return json_({ ok: false, error: 'rate_limited' });
+    cache.put(hourKey, String(count + 1), 3600);
+    cache.put(phoneKey, '1', PHONE_COOLDOWN_S);
+
     const sheet = getSheet_();
-    sheet.appendRow([now, id, name, phone, email, request, page, '']);
+    // Leading ' keeps the phone as text, so Sheets does not drop the leading 0.
+    sheet.appendRow([now, id, name, phone.startsWith("'") ? phone : "'" + phone, email, request, page, '']);
     row = sheet.getLastRow();
   } finally {
     lock.releaseLock();
@@ -83,6 +113,11 @@ function getSheet_() {
     sheet.setFrozenRows(1);
   }
   return sheet;
+}
+
+function phoneOk_(value) {
+  const d = String(value || '').replace(/[\s.\-()]/g, '');
+  return /^'?0\d{9,10}$/.test(d) || /^'?\+\d{8,15}$/.test(d);
 }
 
 function makeId_() {

@@ -26,23 +26,23 @@ const field = 'mt-2 w-full rounded-md border border-line bg-white px-4 py-3 text
       <input type="hidden" name="_subject" value="[Duy] Booking" />
       <input type="hidden" name="booking_id" value="" />
       <input type="hidden" name="source" value="drduydangpham.com" />
+      <input type="hidden" name="elapsed" value="" />
+      <!-- Bẫy chống spam: người thật không thấy ô này, bot thường tự điền vào. -->
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
       <label class="block text-[14px] font-medium">Tên của bạn *
         <input id="booking-name" type="text" name="preferred_name" autocomplete="name" required placeholder="Tên hoặc cách xưng hô" class={field} />
       </label>
       <div class="grid gap-5 sm:grid-cols-2">
-        <label class="block text-[14px] font-medium">Số điện thoại
-          <input id="booking-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="090 123 4567" class={field} />
+        <label class="block text-[14px] font-medium">Số điện thoại *
+          <input id="booking-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="090 123 4567" class={field} />
         </label>
-        <label class="block text-[14px] font-medium">Email
+        <label class="block text-[14px] font-medium">Email <span class="font-normal text-muted">(không bắt buộc)</span>
           <input id="booking-email" type="email" name="email" autocomplete="email" placeholder="name@example.com" class={field} />
         </label>
       </div>
-      <p class="text-[13.5px] text-muted" data-contact-hint>Nhập số điện thoại hoặc email để Ambrosia liên hệ.</p>
-      <p class="text-[13.5px] text-[#b42318]" data-contact-error hidden>Hãy nhập số điện thoại hoặc email để Ambrosia có thể liên hệ với bạn.</p>
-      <label class="block text-[14px] font-medium">Yêu cầu <span class="font-normal text-muted">(không bắt buộc)</span>
-        <textarea id="booking-request" name="request" rows="4" placeholder="Ví dụ: tiệc tất niên 40 khách, tối 15/1" class={field}></textarea>
+      <label class="block text-[14px] font-medium">Yêu cầu *
+        <textarea id="booking-request" name="request" rows="4" required minlength="10" placeholder="Ví dụ: tiệc tất niên 40 khách, tối 15/1" class={field}></textarea>
       </label>
       <p class="text-[13px] text-muted">Thông tin này chỉ được dùng để phản hồi yêu cầu đặt lịch của bạn.</p>
       <p class="text-[14px] text-[#b42318]" data-booking-status role="status" aria-live="polite"></p>
@@ -72,7 +72,6 @@ const field = 'mt-2 w-full rounded-md border border-line bg-white px-4 py-3 text
   const form = document.querySelector<HTMLFormElement>('[data-booking-form]');
   const success = document.querySelector<HTMLElement>('[data-booking-success]');
   const status = document.querySelector<HTMLElement>('[data-booking-status]');
-  const contactError = document.querySelector<HTMLElement>('[data-contact-error]');
   const submit = document.querySelector<HTMLButtonElement>('[data-booking-submit]');
   const bookingIdOut = document.querySelector<HTMLElement>('[data-booking-id]');
   const fallback = document.querySelector<HTMLElement>('[data-booking-fallback]');
@@ -90,42 +89,59 @@ const field = 'mt-2 w-full rounded-md border border-line bg-white px-4 py-3 text
     return `DUY-${ymd}-${tail}`;
   };
 
-  if (dialog && form && success && status && contactError && submit) {
+  if (dialog && form && success && status && submit) {
     const phone = form.elements.namedItem('phone') as HTMLInputElement;
-    const email = form.elements.namedItem('email') as HTMLInputElement;
+    const nameInput = form.elements.namedItem('preferred_name') as HTMLInputElement;
+    const request = form.elements.namedItem('request') as HTMLTextAreaElement;
+    const COOLDOWN_MS = 2 * 60 * 1000; // một trình duyệt chỉ gửi lại sau 2 phút
+    let openedAt = Date.now();
     const reset = () => {
       form.reset();
       form.hidden = false;
       success.hidden = true;
-      contactError.hidden = true;
       if (fallback) fallback.hidden = true;
       status.textContent = '';
       submit.disabled = false;
       submit.textContent = 'Gửi yêu cầu';
     };
-    const hasContact = () => {
-      const ok = Boolean(phone.value.trim() || email.value.trim());
-      contactError.hidden = ok;
-      return ok;
+    // Số Việt Nam (0 + 9–10 số) hoặc số quốc tế (+ và 8–15 số); bỏ qua khoảng trắng, dấu chấm, gạch.
+    const phoneOk = (v: string) => {
+      const d = v.replace(/[\s.\-()]/g, '');
+      return /^0\d{9,10}$/.test(d) || /^\+\d{8,15}$/.test(d);
+    };
+    const validate = () => {
+      nameInput.setCustomValidity(nameInput.value.trim() ? '' : 'Vui lòng nhập tên của bạn.');
+      phone.setCustomValidity(
+        !phone.value.trim() ? 'Vui lòng nhập số điện thoại.' : phoneOk(phone.value) ? '' : 'Số điện thoại chưa đúng, ví dụ 090 123 4567.',
+      );
+      request.setCustomValidity(
+        request.value.trim().length >= 10 ? '' : 'Vui lòng ghi yêu cầu, ví dụ loại sự kiện, ngày và số khách.',
+      );
     };
 
     document.querySelectorAll('[data-event-booking-open]').forEach((b) =>
       b.addEventListener('click', () => {
         reset();
+        openedAt = Date.now();
         dialog.showModal();
         setTimeout(() => form.querySelector<HTMLInputElement>('[name="preferred_name"]')?.focus(), 50);
       }),
     );
     document.querySelectorAll('[data-booking-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-    phone.addEventListener('input', hasContact);
-    email.addEventListener('input', hasContact);
+    [nameInput, phone, request].forEach((el) => el.addEventListener('input', validate));
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       status.textContent = '';
-      if (!form.checkValidity() || !hasContact()) {
+      validate();
+      if (!form.checkValidity()) {
         form.reportValidity();
+        return;
+      }
+      const last = Number(localStorage.getItem('ambrosiaBookingSentAt') || 0);
+      if (Date.now() - last < COOLDOWN_MS) {
+        status.textContent = 'Bạn vừa gửi một yêu cầu. Vui lòng đợi vài phút trước khi gửi tiếp.';
         return;
       }
       submit.disabled = true;
@@ -135,6 +151,7 @@ const field = 'mt-2 w-full rounded-md border border-line bg-white px-4 py-3 text
       const name = value('preferred_name');
       const subject = `[Duy] Booking ${clientId}${name ? ` · ${name}` : ''}`;
       (form.elements.namedItem('booking_id') as HTMLInputElement).value = clientId;
+      (form.elements.namedItem('elapsed') as HTMLInputElement).value = String(Date.now() - openedAt);
       (form.elements.namedItem('_subject') as HTMLInputElement).value = subject;
       const data = new FormData(form);
       data.set('page', location.href);
@@ -146,12 +163,19 @@ const field = 'mt-2 w-full rounded-md border border-line bg-white px-4 py-3 text
           data.forEach((v, k) => { if (typeof v === 'string' && k !== '_subject') body.append(k, v); });
           const response = await fetch(form.action, { method: 'POST', body });
           const result = await response.json();
+          if (result?.error === 'rate_limited') {
+            status.textContent = 'Hệ thống đang nhận quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.';
+            submit.disabled = false;
+            submit.textContent = 'Gửi yêu cầu';
+            return;
+          }
           if (!result?.ok) throw new Error('failed');
           bookingId = result.id || clientId;
         } else {
           const response = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
           if (!response.ok) throw new Error('failed');
         }
+        localStorage.setItem('ambrosiaBookingSentAt', String(Date.now()));
         if (bookingIdOut) bookingIdOut.textContent = bookingId;
         form.hidden = true;
         success.hidden = false;
