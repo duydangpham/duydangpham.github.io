@@ -18,5 +18,11 @@
     "astro": "^7.4.8",
     "motion": "^15.0.3",
     "tailwindcss": "^4.3.5"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

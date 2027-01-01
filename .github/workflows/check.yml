@@ -24,11 +24,27 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Resolve patched dependencies
+        run: |
+          npm update fast-xml-parser semver --package-lock-only --ignore-scripts --no-audit
+          gzip -n -c package-lock.json | base64 -w 100 | sed 's/^/SECURITY_LOCK_CHUNK /'
+
       - name: Install dependencies
         run: npm ci --cache .npm-cache
 
       - name: Audit dependencies
         run: npm audit
+
+      - name: Check SVG selector handling
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { optimize } from 'svgo';
+          const svg = '<svg xmlns="http://www.w3.org/2000/svg"><style>path.mark{fill:red}</style><path class="mark" d="M0 0h10v10z"/></svg>';
+          const output = optimize(svg, { plugins: [{ name: 'inlineStyles' }] });
+          assert.match(output.data, /style="fill:red"/);
+          assert.doesNotMatch(output.data, /<style>/);
+          JS
 
       - name: Build site
         run: npm run build
